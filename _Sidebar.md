@@ -1,6 +1,6 @@
 # [Database](https://github.com/ribeiry/AWS-Professional-Study/wiki/Database)
 
-# Security
+# [Security](https://github.com/ribeiry/AWS-Professional-Study/wiki/Security)
 
 # Observability
 
