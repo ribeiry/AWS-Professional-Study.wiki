@@ -68,3 +68,90 @@ Suporte a dois tipos de federação :
 Com ele você não tem a necessidade de criar um mecanismo de login, você pode utilizar Identity Providers como Facebook, Google ou Open Connect ID.
 Você recebe um token de autenticação que pode ser exportado e gerado credenciais temporarias com roles no IAM para acesso a recursos específicos
 Habilita o sign-on(SSO) e habilita também o SAML
+
+## Cognito
+Cognito prove um Web Identity Federation que manipula interações entre sua aplicação e o Web ID Providers, agindo como um broker de identidade entre eles.
+O usuário Autentica primeiro com o Web ID provider e recebe um token de autenticação que é trocado por uma credencial aws temporária permitindo que eles assumam um IAM Role
+* User Pool é baseado no usuário, ele manipula coisas como registro de usuario, autenticação e recovery de contas
+* Identity Pool autoriza acesso aos recursos AWS.
+* Disponivel Web e Mobile
+
+## Single Sinig On ( SSO )
+Serviço que ajuda a gerenciar de forma centralizada acesso à contas AWS e aplicações de negocio que pode ser (Git Hug, G-Suite, Drop Box etc.).		- Pode gerenciar o acesso de usuário através de todas as aplicações da organização com o AWS Organization, também pode ser integrado ao Microsoft AD ou qualquer outro provedor de identidade SAML 2.0, por exemplo Azure AD.
+* Qualquer questão no exame que se refere a SAML 2.0 provavelmente estará associada a SSO
+* Não pode ser usado para aplicações mobile
+
+## SAML
+SAML ou Security Assertation Markup Language é um padrão que permite usuários efetuarem o logon baseado em suas sessões vindas de um outro contexto. Ex.: Microsoft AD é um contexto e um outro contexto pode ser sua aplicação de negócio como o G-SUITE, Office 365 etc. SAML permite vc logar no G-SUITE usando o seu contexto AD. Portanto SAML é o padrão utilizado no processo de Singl Sign On.
+
+## AWS Managed Microsoft AD
+Cria seu próprio AD na AWS, gerencia usuarios localmente, suporta MFA.
+* Estabelece uma conexão confiável com o seu AD On-Premise
+* Estratrégia de Resilencia:
+    * Faça uma replicação do AD em uma instancia EC2 com o mesmo dominio aonde o Microsoft Managed AD confie em sua replica EC2
+
+## AD Connector 
+* Gateway de Diretório (proxy) para redirecionar para o AD On-Premise
+* Usuários são gerenciados no AD On-Premise	
+* Não suporta SQL Server
+* Necessita de uma VPN ou Direct Connect para efetuar a conexão com o On-premise
+		
+## Simple AD
+* Diretório gerenciado compatível com AD na AWS
+* Não pode ser juntado com o AD On-Premise
+* Não suporta MFA, SQL Server, AWS SSO
+* Baixo custo
+* Compativel com AD e LDAP
+		
+## GuardDuty
+É um serviço de deteção de ameças que monitora os eventos do CloudTrail Logs ou  VPC Flow Logs, GuardDuty monitora para maliciosos não autorizados. O serviço usa machine leraning para indentificação de ameaças identificando através de atividades usual ou não autorizadas como uma mineração de criptomoedas ou até um deploy em uma região que nunca foi utilizada.
+
+## KMS
+É um serviço que centraliza todas as suas chaves de criptografia.
+
+Com ele voce pode:
+* Criar;
+* Rotacionar as chaves;
+* Desabilitar as chaves;
+* Deletar as chaves;
+* Auditar o uso da criptografia
+Não é permitido 
+* Importar chaves default em uma Custom Keys 
+* Migrar de Default Key para Custom Key.
+			
+### Tipos de Chave do KMS
+		
+#### AWS owned CMKs (Serviço Default Gerenciado pela AWS)
+CMKs de propriedade da AWS são uma coleção de CMKs que um serviço da AWS possui e gerencia para uso em várias contas da AWS. Embora as CMKs de propriedade da AWS não estejam em sua conta da AWS, um serviço da AWS pode usar as CMKs de propriedade da AWS para proteger os recursos em sua conta.
+	
+Não é necessário criar ou gerenciar CMKs de propriedade da AWS. No entanto, não é possível exibi-las, usá-las, rastreá-las ou auditá-las. Não é cobrada taxa mensal nem taxa de uso pelo uso de CMKs de propriedade da AWS e elas não são contabilizadas com base nos Cotas do AWS KMS para sua conta.
+		
+#### AWS managed CMKs (Chave criada pelo usuário no KMS)
+CMKs gerenciadas pela AWS, As CMKs em sua conta que são criadas, gerenciadas e usadas em seu nome por um Serviço da AWS integrado ao AWS KMS. Alguns serviços da AWS são compatíveis apenas com um CMK gerenciado pela AWS. Outros usam um CMK de propriedade da AWS ou oferecem uma escolha de CMKs.
+Você pode Exibir CMKs gerenciadas pela AWS em sua conta,ver suas principais políticas, e auditar seu uso em logs do AWS CloudTrail. No entanto, não é possível gerenciar essas CMKs, alterná-las ou alterar suas políticas de chaves. Além disso, você não pode usar CMKs gerenciadas pela AWS em operações criptográficas de forma direta; o serviço que as cria, usa-as em seu nome.
+			
+#### Customer managed CMKs (Chave importada pelo usuário (deve ser chave simétrica de 256-bit))
+CMKs gerenciadas pelo cliente As CMKs em sua conta da AWS que você as cria, as detém e as gerencia. Você tem controle total sobre esses CMKs, incluindo o estabelecimento e manutenção de suas principais políticas, políticas do IAM e subvenções,Ativação e desativação deles,girando seu material criptográfico,Adição de tags,Criar alias que se referem ao CMK, e agendando os CMKs para exclusão.		
+
+
+## Secrets Manager
+Protege as suas aplicações e serviços. habilita a rotação e gerencialmento de credenciais de bando de dados.Chaves de API's atraves do ciclo de vida.
+Usuarios e aplicações eliminam a necessidade de inserir as senhas via hardcode em arquivos de texto.
+
+## Parameter Store
+Prove a segurança hierarquica de armazenamento de configuração de dados e gerenciamentos. VOce pode armazenar como senhas, string de conexões, Id de instancias EC2, AMI Id's e licencas de codigos.
+Voce pode armazena via codigo ou encriptografa-los via KMS .Voce usar via CLI ou via SDK 
+
+## AWS CloudHSM
+É um hardware de modulo de segurança  (Hardware Security Module), que permite voce gerar as suas chaves de criptografia facilmente na AWS.
+Compativel com :
+* JCE(Java Criptography Extensions)
+* Microsoft CryptoNG
+* PKCS
+Os HSMs no seu cluster do AWS CloudHSM oferecem suporte à autenticação de quorum, também conhecida como controle de acesso M de N. Com a autenticação de quorum, nenhum usuário único no HSM pode fazer operações controladas pelo quorum no HSM. Em vez disso, um número mínimo de usuários do HSM (pelo menos 2) deve cooperar para realizar essas operações. Com a autenticação de quorum, você pode adicionar uma camada adicional de proteção, exigindo aprovação de mais de um usuário do HSM.
+A autenticação de quorum pode controlar as seguintes operações:
+* Gerenciamento de usuários do HSM poroficiais de criptografia (CoS)— Criar e excluir usuários do HSM e alterar a senha de um usuário do HSM diferente.
+	
+## Perfect Forward Secrecy
+É uma feature que prevê segurança adicionais contra espionagem de dados através do uso de uma chave de sessão randomica. Ele preve o decoding de captura do dado mesmo se o secret long-term key é comprometido
+Elastic Load Balancer e Cloud Front são serviços AWS que suportam essa feature.
