@@ -155,3 +155,28 @@ A autenticação de quorum pode controlar as seguintes operações:
 ## Perfect Forward Secrecy
 É uma feature que prevê segurança adicionais contra espionagem de dados através do uso de uma chave de sessão randomica. Ele preve o decoding de captura do dado mesmo se o secret long-term key é comprometido
 Elastic Load Balancer e Cloud Front são serviços AWS que suportam essa feature.
+
+## ACM
+* Provisiona e gerencia certificados SSL/TLS públicos e privados.
+* ACM é um serviço Regional
+* Possibilita criar certificados publicos e privados
+* Possibilita efetuar a renovação de certificado
+* Integrações com :
+     * Load Balancer
+     * CloudFront
+     * API's hospeda no API GATEWAY
+
+## Trusted Advisor
+Trusted Advisor é um recurso online para ajudá-lo a reduzir custos, aumentar o desempenho e melhorar a segurança, otimizando seu ambiente AWS. O Trusted Advisor fornece orientação em tempo real para ajudá-lo a provisionar seus recursos de acordo com as práticas recomendadas da AWS.
+O AWS Trusted Advisor oferece uma verificação de Limites de serviço (na categoria Desempenho) que exibe seu uso e limites para alguns aspectos de alguns serviços.
+		
+## Teste de Penetração 
+Os clientes da AWS podem realizar avaliações de segurança ou testes de penetração em sua infraestrutura da AWS sem aprovação prévia em oito serviços
+Instâncias do Amazon EC2, NAT Gateways e Elastic Load Balancers
+* Amazon RDS
+* Amazon CloudFront
+* Amazon Aurora
+* Amazon API Gateway
+* AWS Lambda e funções do Lambda Edge
+* Recursos do Amazon Lightsail
+* Ambientes do Amazon Elastic Beanstalk
