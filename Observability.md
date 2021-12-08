@@ -17,11 +17,12 @@ Registra chamadas de API feitas por meio de:
   * Serviços AWS de nível superior (como CloudFormation).
 	
 O CloudTrail registra atividades de conta e eventos de serviço da maioria dos serviços AWS e faz os seguintes registro :
-    * A identidade do chamador da API.
-    * A hora da chamada API.
-    * O endereço IP de origem do chamador da API.
-    * Os parâmetros do pedido.
-    * Os elementos de resposta retornados pelo serviço AWS.
+
+   * A identidade do chamador da API.
+   * A hora da chamada API.
+   * O endereço IP de origem do chamador da API.
+   * Os parâmetros do pedido.
+   * Os elementos de resposta retornados pelo serviço AWS.
 
 Trilhas podem ser configuradas para registrar eventos de dados e eventos de gerenciamento:
   * Eventos de dados: esses eventos fornecem informações sobre as operações de recursos realizadas em ou dentro de um recurso. Também são conhecidas como operações de plano de dados.
@@ -37,6 +38,52 @@ Você pode consolidar registros de várias contas usando um intervalo S3:
 * Ligue o CloudTrail na conta de pagamento.
 * Crie uma política de intervalo que permite o acesso entre contas.
 * Ative o CloudTrail nas outras contas e use o balde na conta de pagamento.
+
+## CloudWatch
+Opções de Acesso
+* Console do Amazon CloudWatch
+* CLI da AWS 
+* API do CloudWatch
+* AWS SDKs
+		
+Serviços que são usados com o Cloud Watch
+* Amazon Simple Notification Service (Amazon SNS)
+* Amazon EC2 Auto Scaling
+* O AWS CloudTrail
+* AWS Identity and Access Management (IAM)
+	
+### Cloudwatch Metrics : 
+São dados sobre o desempenho de seus sistemas (métricas de aplicativo e métricas de recurso da AWS fornecidas por você) 
+### Métricas Default : 
+Fornecida por padrão em muitos serviços, de forma gratuíta	
+### Custom Métricas : 
+São métricas coletadas através do Cloud Watch Agent, uma vez instalado, ele coleta métricas a nível de sistema e envia para o Cloud Watch Logs, essas métricas são cobradas como custom métricas,
+				
+* Coleta metricas internas a nivel de sistema do EC2 atraves do Sistema Operacional. 
+* Coleta métricas a nível de sistema em servidores On premise ou na Cloud, cuja sistemas podem ser Linux ou Windows.
+* Recupere métricas personalizadas de seus aplicativos ou serviços usando os protocolos StatsD e CollectD. O StatsD é compatível com os servidores Linux e com os servidores que executam o Windows Server. O CollectD é compatível somente com servidores Linux.
+	
+### Cloudwatch Logs: 
+Centraliza os logs de todos os sistemas, aplicativos e serviços da AWS que você usa em um único serviço altamente escalável. Nele é possível fazer pesquisa por padrão ou código de erro, filtros com base em campos específicos etc.
+* Tempo : por padrão nunca expiram, mas você pode ajustar a política de retenção para cada grupo de logs, mantendo a retenção indefinida ou 	escolhendo um período de retenção entre um dia e 10 anos.
+* Armazena os logs dentro do bucket S3
+* O bucket deve ser criptografado com AES-256
+* O log pode demorar mais que 12 horas para começar a ser analisados
+* A API pode chamar a tarefa CreateExportTask
+		
+### Cloudwatch Events : 
+Observa as alterações nos recursos da Amazon Web Services (AWS). O Eventos do CloudWatch responde a essas alterações operacionais e executa a ação corretiva conforme necessário, enviando mensagens para responder ao ambiente, ativando funções, fazendo alterações e capturando informações de estado. Com regras configurável, é possível associar eventos e roteá-los para um ou mais fluxos ou funções de destino.
+
+### Cloud Watch Alarme :
+Há duas opções de Alarme no CloudWatch :
+			
+* Métrica : Olha para uma única métrica e realiza uma ou mais ações com base no valor da métrica ou na expressão relativa a um limite em alguns períodos. A ação pode enviar uma notificação para um Amazon SNS tópico, executar uma ação no Amazon EC2 ou uma ação Auto Scaling ou criar um Systems Manager OpsItem.
+			
+* Composto : Inclui uma expressão de regra que leva em conta os estados de outros alarmes que você criou. O alarme composto entrará no estado ALARM somente se todas as condições da regra forem atendidas.
+
+#### Recovery de Instancias : 
+Você pode criar um alarme do Amazon CloudWatch que monitore uma instância do Amazon EC2 e recupere-a automaticamente se ocorrer um problema devido a uma falha de hardware subjacente ou um problema que exija o envolvimento da AWS para repará-lo. Instâncias encerradas não podem ser recuperadas.
+Uma instância recuperada é idêntica à instância original, incluindo o ID da instância, endereços IP privados, endereços IP elásticos e todos os metadados de instância. Se a instância prejudicada tiver um endereço IPv4 público, ela reterá esse endereço após a recuperação. Se a instância danificada estiver em um placement group, a instância recuperada será executada no placement group.
 
 ## X-Ray
 O AWS X-Ray ajuda os desenvolvedores a analisar e depurar a produção, aplicativos distribuídos, como aqueles criados usando uma arquitetura de microsserviços. Com o X-Ray, você pode entender o desempenho de seu aplicativo e de seus serviços subjacentes para identificar e solucionar a causa raiz de erros e problemas de desempenho. O X-Ray fornece uma visão ponta a ponta das solicitações conforme elas passam pelo seu aplicativo e mostra um mapa dos componentes subjacentes do seu aplicativo. Você pode usar o X-Ray para coletar dados em contas AWS. O agente do X-Ray pode assumir a função de publicar dados em uma conta diferente daquela em que está sendo executado. Isso permite que você publique dados de vários componentes de seu aplicativo em uma conta central.
