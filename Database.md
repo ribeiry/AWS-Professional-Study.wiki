@@ -69,3 +69,36 @@ Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguin
     * Built-in Reader
 		Built-in Reader é o endpoint de leitura que balanceia a carga de leitura entre as Read Réplicas do cluster aurora, caso não haja Read Replicas definidas esse endpoint passa a consumir os dados da Instancia primária. 
 ## DynamoDb
+DynamoDb é um banco de dados NoSQL do tipo chave valor, algumas curiosidades sobre o DynamoDb:
+* O consumo de throughput units e gargalos de IO é medido em termo de carga em cada partição
+* Multi AZ por default
+* A essência de uma instalação stateless é que os componentes escaláveis são descartáveis e a configuração é armazenada longe dos componentes descartáveis
+* O DynamoDB permite usar TTL (time to Live) pré definido na tabela é posivel setar via cli e via console
+* Headers Atributtes DynamoDB :
+    * POST / HTTP/1.1
+    * Host: dynamodb.<region>.<domain>;
+    * Accept-Encoding: identity
+    * Content-Length: <PayloadSizeBytes>
+    * User-Agent: <UserAgentString>
+    * Content-Type: application/x-amz-json-1.0
+    * Authorization: AWS4-HMAC-SHA256 Credential=<Credential>, SignedHeaders=<Headers>, Signature=<Signature>
+    * X-Amz-Date: <Date> 
+    * X-Amz-Target: DynamoDB_20120810.GetItem
+
+### Tipos de Leituras do DynamoDB
+* Leitura consitente:  O DynamoDB é por default deployado em multiplas AZs, quando uma escrita em uma tabela tem o status code 200, significa que o dado está eventualmente consistente através de todas as storage location, usualmente dentro de um minuto ou menos.			
+* Leitura eventualmente consistente : Leitura que pode não obter o dado mais atualizado.
+* Leitura fortemente consistente : Requisição de leitura com consistencia forte trará o dado mais atualizado entre as AZs, embora isso pode trazer alguns efetios colaterais como : 
+    * Maior latencia;
+    * Maior throughput;
+    * Pode eventualmente tomar um time out de rede etc.
+### DynamoDB Stream & DAX
+* DynamoDb
+    Captura eventos temporais de uma tabela, e armazena essas informações em Log, que fica disponivel por 24 horas
+* DAX
+    O Amazon DynamoDB Accelerator (DAX) é um cache de memória totalmente gerenciado e altamente disponível para o Amazon DynamoDB que oferece um ganho de performance de 10 vezes (de milissegundos para microssegundos).
+
+### Dynamo Global Tables
+As tabelas globais do Amazon DynamoDB fornecem uma solução totalmente gerenciada para a implantação de um banco de dados multi-regional e multimaster. Esta é a única solução apresentada que fornece uma configuração ativo-ativo em que leituras e gravações podem ocorrer em várias regiões com sincronização bidirecional completa.
+Obs : Necessário habilitar DynamoDB Streams para pegar a alteração e usar para replicação do dado across regions
+
