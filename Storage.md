@@ -1,6 +1,4 @@
-Storage :		
-		
-			Instance Store
+## Instance Store
 				Uma instancia que fornece armazenamento temporário em nível de bloco para a instância. Esse armazenamento está localizado em discos que estão anexados fisicamente ao computador host. O Instance Store é ideal para o armazenamento temporário de informações que são alteradas frequentemente, como buffers, caches, dados de rascunho e outros conteúdos temporários ou para dados replicados em um conjunto de instâncias, como um grupo com balanceamento de carga de servidores Web.
 				
 				Características chaves de um Instance Store :
@@ -9,7 +7,7 @@ Storage :
 					- Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
 					- Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
 			
-			EBS:	
+## EBS:	
 				Criptografia
 					- EBS encryptado os dados são encryptados em transito e em repouso
 					- EBS não pode encryptar um volume existente
@@ -67,8 +65,7 @@ Storage :
 					- Através de um snapshot é possivel se criar uma imagem de AMI
 					- O Snapshot é salvo automaticamente em um S3
 	
-			File Store	
-				S3
+## S3
 				
 					Características do Serviço	
 						- SaaS - escala automaticamente
@@ -213,7 +210,7 @@ Storage :
 						- WebSite com conteudos Dinamicos
 						- Features de buscas e queries, rapidamente alterando o dado
 				
-				Amazon EFS	
+## Amazon EFS	
 					- Elastic File System (Utilizado para Linux NFS)
 					- Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
 					- Precisa estar na mesma zona de disponibilidade que as instancias
@@ -249,7 +246,7 @@ Storage :
 					AFTER_60_DAYS
 					AFTER_90_DAYS
 					
-				Amzon FSx
+## Amzon FSx
 					- FSx - File Server para Windows, mesmas capacidades do EFS, exceto que nele eu tenho a opção de escolher single AZ enquanto o EFS é multi AZ por default.
 					- É necessario efetuar o provisionamento de capacidade
 					
