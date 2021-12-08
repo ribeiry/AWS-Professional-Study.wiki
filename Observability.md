@@ -33,7 +33,7 @@ Trilhas podem ser configuradas para registrar eventos de dados e eventos de gere
 * Você também pode habilitar a criptografia usando SSE KMS para segurança adicional.
 * Uma única chave KMS pode ser usada para criptografar arquivos de log para trilhas aplicadas a todas as regiões.
 
-### Consolidação de Logs : 
+### Consolidação de Logs
 Você pode consolidar registros de várias contas usando um intervalo S3:
 * Ligue o CloudTrail na conta de pagamento.
 * Crie uma política de intervalo que permite o acesso entre contas.
@@ -52,18 +52,18 @@ Serviços que são usados com o Cloud Watch
 * O AWS CloudTrail
 * AWS Identity and Access Management (IAM)
 	
-### Cloudwatch Metrics : 
+### Cloudwatch Metrics  
 São dados sobre o desempenho de seus sistemas (métricas de aplicativo e métricas de recurso da AWS fornecidas por você) 
-### Métricas Default : 
+### Métricas Default 
 Fornecida por padrão em muitos serviços, de forma gratuíta	
-### Custom Métricas : 
+### Custom Métricas 
 São métricas coletadas através do Cloud Watch Agent, uma vez instalado, ele coleta métricas a nível de sistema e envia para o Cloud Watch Logs, essas métricas são cobradas como custom métricas,
 				
 * Coleta metricas internas a nivel de sistema do EC2 atraves do Sistema Operacional. 
 * Coleta métricas a nível de sistema em servidores On premise ou na Cloud, cuja sistemas podem ser Linux ou Windows.
 * Recupere métricas personalizadas de seus aplicativos ou serviços usando os protocolos StatsD e CollectD. O StatsD é compatível com os servidores Linux e com os servidores que executam o Windows Server. O CollectD é compatível somente com servidores Linux.
 	
-### Cloudwatch Logs: 
+### Cloudwatch Logs 
 Centraliza os logs de todos os sistemas, aplicativos e serviços da AWS que você usa em um único serviço altamente escalável. Nele é possível fazer pesquisa por padrão ou código de erro, filtros com base em campos específicos etc.
 * Tempo : por padrão nunca expiram, mas você pode ajustar a política de retenção para cada grupo de logs, mantendo a retenção indefinida ou 	escolhendo um período de retenção entre um dia e 10 anos.
 * Armazena os logs dentro do bucket S3
@@ -71,17 +71,17 @@ Centraliza os logs de todos os sistemas, aplicativos e serviços da AWS que voc�
 * O log pode demorar mais que 12 horas para começar a ser analisados
 * A API pode chamar a tarefa CreateExportTask
 		
-### Cloudwatch Events : 
+### Cloudwatch Events 
 Observa as alterações nos recursos da Amazon Web Services (AWS). O Eventos do CloudWatch responde a essas alterações operacionais e executa a ação corretiva conforme necessário, enviando mensagens para responder ao ambiente, ativando funções, fazendo alterações e capturando informações de estado. Com regras configurável, é possível associar eventos e roteá-los para um ou mais fluxos ou funções de destino.
 
-### Cloud Watch Alarme :
+### Cloud Watch Alarme
 Há duas opções de Alarme no CloudWatch :
 			
 * Métrica : Olha para uma única métrica e realiza uma ou mais ações com base no valor da métrica ou na expressão relativa a um limite em alguns períodos. A ação pode enviar uma notificação para um Amazon SNS tópico, executar uma ação no Amazon EC2 ou uma ação Auto Scaling ou criar um Systems Manager OpsItem.
 			
 * Composto : Inclui uma expressão de regra que leva em conta os estados de outros alarmes que você criou. O alarme composto entrará no estado ALARM somente se todas as condições da regra forem atendidas.
 
-#### Recovery de Instancias : 
+#### Recovery de Instancias
 Você pode criar um alarme do Amazon CloudWatch que monitore uma instância do Amazon EC2 e recupere-a automaticamente se ocorrer um problema devido a uma falha de hardware subjacente ou um problema que exija o envolvimento da AWS para repará-lo. Instâncias encerradas não podem ser recuperadas.
 Uma instância recuperada é idêntica à instância original, incluindo o ID da instância, endereços IP privados, endereços IP elásticos e todos os metadados de instância. Se a instância prejudicada tiver um endereço IPv4 público, ela reterá esse endereço após a recuperação. Se a instância danificada estiver em um placement group, a instância recuperada será executada no placement group.
 
