@@ -72,7 +72,11 @@ Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguin
 DynamoDb é um banco de dados NoSQL do tipo chave valor, algumas curiosidades sobre o DynamoDb:
 * O consumo de throughput units e gargalos de IO é medido em termo de carga em cada partição
 * Multi AZ por default
+* Schema flexível
+* Por default a criptografia do DynamoDB é feita usando o CMK da AWS
 * A essência de uma instalação stateless é que os componentes escaláveis são descartáveis e a configuração é armazenada longe dos componentes descartáveis
+* O Auto Scaling é habilitado por default para criação de tabelas via console management, quando criado via CLI essa opção deve ser habilitada manualmente
+* Não há integração direta entre o CloudFront e o DynamoDB.
 * O DynamoDB permite usar TTL (time to Live) pré definido na tabela é posivel setar via cli e via console
 * Headers Atributtes DynamoDB :
     * POST / HTTP/1.1
@@ -100,5 +104,24 @@ DynamoDb é um banco de dados NoSQL do tipo chave valor, algumas curiosidades so
 
 ### Dynamo Global Tables
 As tabelas globais do Amazon DynamoDB fornecem uma solução totalmente gerenciada para a implantação de um banco de dados multi-regional e multimaster. Esta é a única solução apresentada que fornece uma configuração ativo-ativo em que leituras e gravações podem ocorrer em várias regiões com sincronização bidirecional completa.
+
 Obs : Necessário habilitar DynamoDB Streams para pegar a alteração e usar para replicação do dado across regions
 
+### Read/Write Capacity Mode
+O Amazon DynamoDB tem dois modos de capacidade de leitura/gravação para processar leituras e gravações em suas tabelas:
+ * Sob demanda	
+ * Provisionada (padrão, qualificada para o nível gratuito) 
+
+O modo de capacidade de leitura/gravação controla como você é cobrado por taxa de rendimento de leitura e gravação e como você gerencia a capacidade. Você pode definir o modo de capacidade de leitura/gravação ao criar uma tabela ou pode mudá-lo posteriormente.
+
+### Throtllen
+Cada partição na mesa pode atender a até 3.000 unidades de solicitação de leitura ou 1.000 unidades de solicitação de gravação ou uma combinação linear de ambas. Se o tráfego para uma partição exceder esse limite, a partição poderá ser limitada. Para resolver esse problema:
+* Se o CloudWatch Contributor Insights para DynamoDB para identificar as chaves acessadas e limitadas com mais frequência em sua tabela.
+* Randomize as solicitações para a tabela de modo que as solicitações para as chaves de partição ativa sejam distribuídas ao longo do tempo. Para obter mais informações, consulte Usando a fragmentação de gravação para distribuir cargas de trabalho uniformemente.
+
+### Melhores Práticas DynamoDb
+* Keep item sizes small.
+* If you are storing serial data in DynamoDB that will require actions based on data/time use separate tables for days, weeks, months.
+* Store more frequently and less frequently accessed data in separate tables.
+* If possible compress larger attribute values.
+* Store objects larger than 400KB in S3 and use pointers (S3 Object ID) in DynamoDB.
