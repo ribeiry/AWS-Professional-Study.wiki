@@ -1,10 +1,10 @@
 ## Instance Store
   Uma instancia que fornece armazenamento temporário em nível de bloco para a instância. Esse armazenamento está localizado em discos que estão anexados fisicamente ao computador host. O Instance Store é ideal para o armazenamento temporário de informações que são alteradas frequentemente, como buffers, caches, dados de rascunho e outros conteúdos temporários ou para dados replicados em um conjunto de instâncias, como um grupo com balanceamento de carga de servidores Web.
-    * Características chaves de um Instance Store :
-      * Você não pode desanexar um volume de armazenamento de instância de uma instância store e anexá-lo a uma instância diferente;
-      * você criar um AMI a partir de uma instância, os dados em seus volumes de armazenamento de instância não são preservados;
-      * Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
-      * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
+   * Características chaves de um Instance Store :
+       * Você não pode desanexar um volume de armazenamento de instância de uma instância store e anexá-lo a uma instância diferente;
+       * você criar um AMI a partir de uma instância, os dados em seus volumes de armazenamento de instância não são preservados;
+       * Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
+       * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
 			
 ## EBS:	
 				Criptografia
