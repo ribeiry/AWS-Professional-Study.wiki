@@ -2,10 +2,10 @@
 
 # [Security](https://github.com/ribeiry/AWS-Professional-Study/wiki/Security)
 
-# Observability
+# [Observability](https://github.com/ribeiry/AWS-Professional-Study/wiki/Observability)
 
-# Cost
+# [Cost](https://github.com/ribeiry/AWS-Professional-Study/wiki/Custos)
 
-# Migration&Transfer
+# [Migration&Transfer](https://github.com/ribeiry/AWS-Professional-Study/wiki/Migration-&-Transfer)
 
 # Integration
