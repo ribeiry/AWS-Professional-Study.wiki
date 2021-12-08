@@ -7,11 +7,11 @@
        * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
 			
 ## EBS:	
-				Criptografia
-					- EBS encryptado os dados são encryptados em transito e em repouso
-					- EBS não pode encryptar um volume existente
-					- EBS não pode criar um volume descriptografado de um snapshot criptografado
-					- Suporta apenas criptografia KMS
+   * Criptografia
+       * EBS encryptado os dados são encryptados em transito e em repouso
+       * EBS não pode encryptar um volume existente
+       * EBS não pode criar um volume descriptografado de um snapshot criptografado
+       * Suporta apenas criptografia KMS
 				
 				Custos
 				
