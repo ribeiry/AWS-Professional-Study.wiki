@@ -18,22 +18,22 @@ Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicaç
         * Ambiente
     * Suporte ao Docker
 
-	Serveless
-		- A computação 'sem servidor' não consiste em eliminar servidores, mas em transferir a maior parte da responsabilidade pela infraestrutura e operação da infraestrutura para um fornecedor, para que você possa se concentrar mais nos serviços de negócios.
+## Serveless
+A computação 'sem servidor' não consiste em eliminar servidores, mas em transferir a maior parte da responsabilidade pela infraestrutura e operação da infraestrutura para um fornecedor, para que você possa se concentrar mais nos serviços de negócios.
 	
-		Lambda : 
-			- Serviços que acessam : ELB, Kinesys, SQS, API Gateway
-			- Cobrado por quantidade de memoria e tempo de consumo.
-			- Tempo máximo de execução de uma função Lambda é de 15 min.
-			- Maximo de memoria ram que se pode alocar é 10 GB
-			- As variaveis de ambiente não podem ter mais que 4kbs
-			- Quando ele é engatilhado por outros serviços AWS você não controla tipo da função (Sincrono ou Assíncrono)
-			- SAM (Serveless Application Model) Framework de Desenvolvimento Lambda, Dynamo, API Gateway Localmente
-			- Lambda rastreia automaticamente e reporta através do cloudwatch as seguintes métricas :
-				- number of requests, 
-				- latency per request, 
-				- number of requests resulting in an error.
-			- Lambda pode acessar recursos em uma subnete privada de uma VPC. Para habilitar o suporte a VPC, você precisa especificar uma ou mais subnets em um único VPC e um grupo de segurança como parte da configuração da função.
+### Lambda : 
+* Serviços que acessam : ELB, Kinesys, SQS, API Gateway
+* Cobrado por quantidade de memoria e tempo de consumo.
+* Tempo máximo de execução de uma função Lambda é de 15 min.
+* Maximo de memoria ram que se pode alocar é 10 GB
+* As variaveis de ambiente não podem ter mais que 4kbs
+* Quando ele é engatilhado por outros serviços AWS você não controla tipo da função (Sincrono ou Assíncrono)
+* SAM (Serveless Application Model) Framework de Desenvolvimento Lambda, Dynamo, API Gateway Localmente
+* Lambda rastreia automaticamente e reporta através do cloudwatch as seguintes métricas :
+    * number of requests, 
+    * latency per request, 
+    * number of requests resulting in an error.
+* Lambda pode acessar recursos em uma subnete privada de uma VPC. Para habilitar o suporte a VPC, você precisa especificar uma ou mais subnets em um único VPC e um grupo de segurança como parte da configuração da função.
 			-Lambda Edge
 				-Lambda que fica deployado nas Edge location
 				-Trabalha junto com o CloudFormation
@@ -42,8 +42,8 @@ Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicaç
 					-SEO
 					-Transformação de Imagens em Tempo Real
 
-		Proxy Lamda :
-			Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
+### Proxy Lamda :
+* Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
 
 
 	ECS
