@@ -140,84 +140,84 @@
        * Diferença entre o S3 Object Lock e Glacier Vault : 
            *  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
 							
-					Integrações suportadas 
-						- SNS
-						- SQS
-						- Lambda Functions
+   * Integrações suportadas 
+       * SNS
+       * SQS
+       * Lambda Functions
 									
-					Lifecycle
-						- Os objetos podem ser elencados por tags ou prefixos para serem movidos.
-						- O lifeciclye pode levar em consideração apenas para a versão corrente ou para versões anteriores.
-						- O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
-						- O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
-						- A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
-						- Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso.
+   * Lifecycle
+       * Os objetos podem ser elencados por tags ou prefixos para serem movidos.
+       * O lifeciclye pode levar em consideração apenas para a versão corrente ou para versões anteriores.
+       * O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
+       * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
+       * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
+       * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso.
 					
-					Replication
-						- Mantem o metadados do objeto de origem
-						- O owner se mantém, porém você pode configurar a regra de replicação para alteração do owner
-						- A réplica pode ser feita para bucket de da mesma conta ou diferente conta AWS,
-						- Você pode escolher a chave KMS ou SSE-S3 de encrypt de dados da réplica.
-						- Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
-						- A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
+   * Replication
+       * Mantem o metadados do objeto de origem
+       * O owner se mantém, porém você pode configurar a regra de replicação para alteração do owner
+       * A réplica pode ser feita para bucket de da mesma conta ou diferente conta AWS,
+       * Você pode escolher a chave KMS ou SSE-S3 de encrypt de dados da réplica.
+       * Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
+       * A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
 						
-					Analitics
-						- Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
+   * Analitics
+       * Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
 										
-					Consistencia Forte
-						- S3 possui consistencia forte para leitura após escrita ou sobrescrita, trazendo sempre a versão mais atualizada do objeto
+   * Consistencia
+       * S3 possui consistencia forte para leitura após escrita ou sobrescrita, trazendo sempre a versão mais atualizada do objeto
 				
-        			Resiliencia
-						- Projetado para 11 noves de durabilidade (99,999999999%) independente do tipo de classe
+   * Durabilidade (Resiliencia)
+       * Projetado para 11 noves de durabilidade (99,999999999%) independente do tipo de classe
 				
-					Disponibilidade
-						- Projetado para 99,99 para todos os tipos de classe, exceto Standard IA (99,9) e IA One Zone (99,5)
+   * Disponibilidade
+       * Projetado para 99,99 para todos os tipos de classe, exceto Standard IA (99,9) e IA One Zone (99,5)
 						
-					Reduced Reduncy 
-						- Reduced Reduncy é uma opção de armazenamento com níveis de redundância mais baixos do que o armazenamento padrão do Amazon S3. Utéis para armazenamento de objetos facilmente reproduzidos. No entanto a sua durabilidade é 400 vezes maior que a de uma unidade comum de disco, mas não replica objetos tantas vezes quanto o armazenamento padrão do Amazon S3.
-						Projetado para fornecer 99,99% de durabilidade e 99,99% de disponibilidade 
-						
-					S3 Signed URL					
-						- Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
-						- Tempo de vida limitada
-						- Utilizado quando não é utilizado cloud front para entrega de conteúdo.
-						- Validade default é 3600 segundos, voce pode alterar no parametro --expires-in-time_by_seconds
-						
-					Event Notification
-						O recurso de notificação do Amazon S3 permite que você receba notificações quando certos eventos acontecem em seu bucket. Para habilitar notificações, você deve primeiro adicionar uma configuração de notificação que identifica os eventos que você deseja que o Amazon S3 publique e os destinos para onde deseja que o Amazon S3 envie as notificações.
-						
-						O Amazon S3 oferece suporte aos seguintes destinos onde pode publicar eventos:
-							- Tópico do Amazon Simple Notification Service (Amazon SNS) 
-							- Fila do Amazon Simple Queue Service (Amazon SQS) (Atualmente, a fila SQS padrão só é permitida como destino de notificação de evento do Amazon S3, enquanto a fila SQS FIFO não é permitida.)
-							- AWS Lambda
+   * Reduced Reduncy 
+       * Reduced Reduncy é uma opção de armazenamento com níveis de redundância mais baixos do que o armazenamento padrão do Amazon S3. Utéis para armazenamento de objetos facilmente reproduzidos. No entanto a sua durabilidade é 400 vezes maior que a de uma unidade comum de disco, mas não replica objetos tantas vezes quanto o armazenamento padrão do Amazon S3.
 					
-					S3 Metadata
-						- O metadata não é encryptado portanto a AWS não recomenda que seja armazenado dados sensíveis no metadata do objeto.
+   * S3 Signed URL					
+       * Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
+       * Tempo de vida limitada
+       * Utilizado quando não é utilizado cloud front para entrega de conteúdo.
+       * Validade default é 3600 segundos, voce pode alterar no parametro --expires-in-time_by_seconds
 						
-					S3 sync command
-						The sync command uses the CopyObject APIs to copy objects between S3 buckets. The sync command lists the source and target buckets to identify objects that are in the source bucket but that aren't in the target bucket. The command also identifies objects in the source bucket that have different LastModified dates than the objects that are in the target bucket. When you use the sync command on a versioned bucket, only the current version of the object is copied—previous versions are not copied. By default, this behavior preserves object metadata, although the access control lists (ACLs) are set to FULL_CONTROL for your AWS account, which removes any additional ACLs. If the operation fails, you can run the sync command again without duplicating previously copied objects
+   * Event Notification
+       * O recurso de notificação do Amazon S3 permite que você receba notificações quando certos eventos acontecem em seu bucket. Para habilitar notificações, você deve primeiro adicionar uma configuração de notificação que identifica os eventos que você deseja que o Amazon S3 publique e os destinos para onde deseja que o Amazon S3 envie as notificações.
+						
+       * O Amazon S3 oferece suporte aos seguintes destinos onde pode publicar eventos:
+           * Tópico do Amazon Simple Notification Service (Amazon SNS) 
+           * Fila do Amazon Simple Queue Service (Amazon SQS) (Atualmente, a fila SQS padrão só é permitida como destino de notificação de evento do Amazon S3, enquanto a fila SQS FIFO não é permitida.)
+           * AWS Lambda
 					
-					S3 pattern de URL (Site Static)
-						Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formatos.
-							s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
-							s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
+    * S3 Metadata
+       * O metadata não é encryptado portanto a AWS não recomenda que seja armazenado dados sensíveis no metadata do objeto.
+						
+    * S3 sync command
+       * The sync command uses the CopyObject APIs to copy objects between S3 buckets. The sync command lists the source and target buckets to identify objects that are in the source bucket but that aren't in the target bucket. The command also identifies objects in the source bucket that have different LastModified dates than the objects that are in the target bucket. When you use the sync command on a versioned bucket, only the current version of the object is copied—previous versions are not copied. By default, this behavior preserves object metadata, although the access control lists (ACLs) are set to FULL_CONTROL for your AWS account, which removes any additional ACLs. If the operation fails, you can run the sync command again without duplicating previously copied objects
+					
+    * S3 pattern de URL (Site Static)
+       * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
+           * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
+           * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
 							
-					S3 Byte Range Fetch
-						
-						Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas.
-						Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
+    * S3 Byte Range Fetch						
+       * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
 					
-					S3 Select 
-						S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
+    * S3 Select 
+       * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
+       * Alerta de exame:
+           * Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
-						- Alerta de exame:
-							Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
-					S3 Anti Pattern
-						- Cheio de Arquivos Pequenos
-						- Arquivos no sistema POSIX
-						- WebSite com conteudos Dinamicos
-						- Features de buscas e queries, rapidamente alterando o dado
-				
+    * S3 Anti Pattern
+       * Cheio de Arquivos Pequenos
+       * Arquivos no sistema POSIX
+       * WebSite com conteudos Dinamicos
+       * Features de buscas e queries, rapidamente alterando o dado
+	
+
+***
+			
 ## Amazon EFS	
 					- Elastic File System (Utilizado para Linux NFS)
 					- Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
