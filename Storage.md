@@ -5,7 +5,9 @@
        * você criar um AMI a partir de uma instância, os dados em seus volumes de armazenamento de instância não são preservados;
        * Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
        * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
-			
+	
+***
+		
 ## EBS	
    * Criptografia
        * EBS encryptado os dados são encryptados em transito e em repouso
@@ -68,6 +70,8 @@
        * Através de um snapshot é possivel se criar uma imagem de AMI
        * O Snapshot é salvo automaticamente em um S3
 	
+***
+
 ## S3
    * Características do Serviço	
        * SaaS - escala automaticamente
@@ -78,37 +82,37 @@
        * Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
        * Melhor custo efetivo entre storage de log					
        * Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
-       * S3 Transfer Acceleration
-       * Somente para Upload ;
-       * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
-							- Compativel com o Multipart upload
-						- S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
+       * S3 Transfer Acceleration:
+          * Somente para Upload ;
+          * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
+          * Compativel com o Multipart upload
+       * S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
 						
 
-					Criptografia
-						SSE-S3
-							SSE-S3 : Encrypt de objetos S3 usando chaves manipuladas e gerenciadas pela a AWS
-							Objeto é encryptado do lado do servidor
-							Tipo de encryptação : AES-256
-							Deve setar o header : "x-amz-server-side-encryption": "AES256"
+   * Criptografia
+       * SSE-S3
+          * SSE-S3 : Encrypt de objetos S3 usando chaves manipuladas e gerenciadas pela a AWS
+          * Objeto é encryptado do lado do servidor
+          * Tipo de encryptação : AES-256
+          * Deve setar o header : "x-amz-server-side-encryption": "AES256"
 							
-						SSE-KMS
-							SS3-KMS : encryptação usando chaves manipuladas e gerenciadas pelo KMS
-							Vantagens KMS : Controle sobre quem pode acessar suas chaves e trail de auditoria.
-							Objeto é encryptado do lado do servidor 
-							Deve setar um header “x-amz-server-side-encryption": ”aws:kms"
+       * SSE-KMS
+          * SS3-KMS : encryptação usando chaves manipuladas e gerenciadas pelo KMS
+          * Vantagens KMS : Controle sobre quem pode acessar suas chaves e trail de auditoria.
+          * Objeto é encryptado do lado do servidor 
+          * Deve setar um header “x-amz-server-side-encryption": ”aws:kms"
 							
-						SSE-C
-							SSE-C : Encryptação do lado do servidor usando chaves gerenciada pelo cliente
-							Amazon S3 não armazena a chave que você provê
-							HTTPS deve ser usado uma vez que a sua chave é trafegada no header
-							Chave de encrypt deve ser provida no HTTP header, para toda requisição HTTP feita
+       * SSE-C
+          * SSE-C : Encryptação do lado do servidor usando chaves gerenciada pelo cliente
+          * Amazon S3 não armazena a chave que você provê
+          * HTTPS deve ser usado uma vez que a sua chave é trafegada no header
+          * Chave de encrypt deve ser provida no HTTP header, para toda requisição HTTP feita
 							
-						Client Side Encryption
-							Biblioteca do client tal como Amazon S3 Encryption Client
-							Clients devem encryptar o seu próprio dado antes de enviar para o S3
-							Clients devem decryptar seus próprios dados quando leverem do S3
-							Clients gerenciam completamente a chave e o ciclo de encryption
+       * Client Side Encryption
+          * Biblioteca do client tal como Amazon S3 Encryption Client
+          * Clients devem encryptar o seu próprio dado antes de enviar para o S3
+          * Clients devem decryptar seus próprios dados quando leverem do S3
+          * Clients gerenciam completamente a chave e o ciclo de encryption
 							
 					Glacier - 
 						Criptografia AES-256 nativa
