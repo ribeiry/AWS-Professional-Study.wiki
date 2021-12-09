@@ -8,14 +8,14 @@ Desktop Virtual AWS
 Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicação para efetuar o stream da aplicação.
 	
 ## Elastic BeanStalk
-		- Logs de aplicação são armazenados no S3
-		- Arquivos de log do servidor podem opcionalmente serem armazenados em um S3 ou em um CloudWatch Logs
-		- Permite controle administrativo ao cluster EC2, pode ser acessado via SSH.
-		- Composto por três componentes:
-			- Aplicação
-			- Versão
-			- Ambiente
-		- Suporte ao Docker
+* Logs de aplicação são armazenados no S3
+* Arquivos de log do servidor podem opcionalmente serem armazenados em um S3 ou em um CloudWatch Logs
+* Permite controle administrativo ao cluster EC2, pode ser acessado via SSH.
+* Composto por três componentes:
+    * Aplicação
+    * Versão
+    * Ambiente
+* Suporte ao Docker
 
 	Serveless
 		- A computação 'sem servidor' não consiste em eliminar servidores, mas em transferir a maior parte da responsabilidade pela infraestrutura e operação da infraestrutura para um fornecedor, para que você possa se concentrar mais nos serviços de negócios.
