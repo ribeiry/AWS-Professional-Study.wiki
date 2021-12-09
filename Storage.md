@@ -157,7 +157,7 @@
        * Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
        * A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
 						
-   * Analitics
+   * Analytics
        * Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
 										
    * Consistencia
@@ -186,26 +186,26 @@
            * Fila do Amazon Simple Queue Service (Amazon SQS) (Atualmente, a fila SQS padrão só é permitida como destino de notificação de evento do Amazon S3, enquanto a fila SQS FIFO não é permitida.)
            * AWS Lambda
 					
-    * S3 Metadata
+   * S3 Metadata
        * O metadata não é encryptado portanto a AWS não recomenda que seja armazenado dados sensíveis no metadata do objeto.
 						
-    * S3 sync command
+   * S3 sync command
        * The sync command uses the CopyObject APIs to copy objects between S3 buckets. The sync command lists the source and target buckets to identify objects that are in the source bucket but that aren't in the target bucket. The command also identifies objects in the source bucket that have different LastModified dates than the objects that are in the target bucket. When you use the sync command on a versioned bucket, only the current version of the object is copied—previous versions are not copied. By default, this behavior preserves object metadata, although the access control lists (ACLs) are set to FULL_CONTROL for your AWS account, which removes any additional ACLs. If the operation fails, you can run the sync command again without duplicating previously copied objects
 					
-    * S3 pattern de URL (Site Static)
+   * S3 pattern de URL (Site Static)
        * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
            * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
            * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
 							
-    * S3 Byte Range Fetch						
+   * S3 Byte Range Fetch						
        * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
 					
-    * S3 Select 
+   * S3 Select 
        * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
        * Alerta de exame:
            * Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
-    * S3 Anti Pattern
+   * S3 Anti Pattern
        * Cheio de Arquivos Pequenos
        * Arquivos no sistema POSIX
        * WebSite com conteudos Dinamicos
@@ -215,13 +215,13 @@
 ***
 			
 ## Amazon EFS	
-					- Elastic File System (Utilizado para Linux NFS)
-					- Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
-					- Precisa estar na mesma zona de disponibilidade que as instancias
-					- Posso montar em mais de uma zona de disponibilidade
-					- Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2
-					- O EFS possui um Lifecicyle com período específico de até 90 dias.
-						Classes
+   * Elastic File System (Utilizado para Linux NFS)
+   * Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
+   * Precisa estar na mesma zona de disponibilidade que as instancias
+   * Posso montar em mais de uma zona de disponibilidade
+   * Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2
+   * O EFS possui um Lifecicyle com período específico de até 90 dias.
+   * Classes
 							Standard
 							Infrequently Accessed
 							
