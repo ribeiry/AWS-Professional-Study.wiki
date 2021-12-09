@@ -13,37 +13,47 @@
        * EBS não pode criar um volume descriptografado de um snapshot criptografado
        * Suporta apenas criptografia KMS
 				
-   * Custos
-       * SSDs serão sempre mais caros em relação ao HDDs, 
+   * Características de Disco:
+
+       * SSD 
            * Uteis para radom I/O Operations, 
            * São butáveis,
            * Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
-				
-					- Volumes HDD não podem ser utilizados para boot.
-						- Uteis para sequencial I/O Operations, 
-                        - Otimizado para grandes processamentos de streaming, onde o atributo dominante é o throuput
-					
-					- Definição de Preço do Maior para o menor :
-						- Volume Provisionado IOPS (IO1) - SSD - $ 0,125 gb/m e $ 0,065 IOPS/m
-						- Volume de Proposta Geral(GP2) - SSD - $ 0,10 gb/m
-						- Volume Throuput Otimizado (STI) - HDD - $ 0,045 gb/m 
-						- Volume Could HDD (SC1) - HDD - $ 0,025 gb/m		
+           * General Propouse (GP2):
+
+               * Escala, aumenta 3 IOPS por GIB de volume			
+	
+       * HDD
+           * Uteis para sequencial I/O Operations 
+           * Volumes HDD não podem ser utilizados para boot.
+           * Otimizado para grandes processamentos de streaming, onde o atributo dominante é o throuput
+
+
+
+   * Custo		
+       * Armazenamento incremental e vc paga apenas pelo bloco alterado			
+       * SSDs serão sempre mais caros em relação ao HDDs, 
+       * Definição de Preço do Maior para o menor :
+           * Volume Provisionado IOPS (IO1) - SSD - $ 0,125 gb/m e $ 0,065 IOPS/m
+           * Volume de Proposta Geral(GP2) - SSD - $ 0,10 gb/m
+           * Volume Throuput Otimizado (STI) - HDD - $ 0,045 gb/m 
+           * Volume Could HDD (SC1) - HDD - $ 0,025 gb/m		
+
 						
-					- Caso de Uso:
-						- Provisionado IOPS
-							- Banco de Dados SQL e NoSql que demanda alta capacidade de IOPS/m
-						- General Propouse
-							- Para Maquinas virtuais e aplicações interaticas e sensiveis a latencia
-							- 3 IOPS para cada 1GB
-						- Throuput Otimizado
-							- Big Data, WareHouse e processamento de Logs
-						- Could HDDs
-							- Dados mais frios menos acessados como Backups
+   * Tipos e Caso de Uso:
+       * Provisionado IOPS
+           * Banco de Dados SQL e NoSql que demanda alta capacidade de IOPS/m
+       * General Propouse:
+           * Para Maquinas virtuais e aplicações interaticas e sensiveis a latencia
+           * **MÍNIMO**: De 100(aproximadamente 33,33 GiB) de IOPS e **MÁXIMO**: De 16,000 (aproximadamente 5,334 GiB) IOPS. (Escala de 3 IOPS para cada 1GB)
+       * Throuput Otimizado
+           * Big Data, WareHouse e processamento de Logs
+       * Could HDDs
+           * Dados mais frios menos acessados como Backups
 				
-					- Armazenamento incremental e vc paga apenas pelo bloco alterado
+					-
 					- IOPS:
-						- General Propouse (GP2) minimo 100(aproximadamente 33,33 GiB) IOPS maximo 16,000 (aproximadamente 5,334 GiB) IOPS
-						escala  aumenta 3 IOPS por GIB de volume
+						
 				Atached
 					- Volume não Root, pode ser desanexado e anexado da instancia durante o snapshot
 					- RAID0 - Possível juntar multiplos HDs.
