@@ -132,6 +132,6 @@ O SWF ajuda contruir workflows paralelos ou sequenciais. Se a execução do seu 
 É um orquestrador serverless que facilita as sequencias de lambda functions, voce pode criar, configurar , popular, executar e evoluir.
 Step functions pode coordernar serviços como lambda e glue etl dentro de seus workflows. Cada workflow é composto por uma série de passos com uma entrada e uma saida.
 		
-### Quando usar Step Functions e SWF
+## Quando usar Step Functions e SWF
 Clientes aws devem considerar a usar Step Functions para novas aplicações. Se Step Functions não atender as suas necessidades, então deve considerar o SWF. O SWF prove completo controle sobre sua orquestração logica, mas incrementa a complexidade de desenvolvimento de suas aplicações.Voce deve escrever um programa de decisões (BPM) na linguagem de sua escolha or voce deve usar o Fluxo framework para usar o programa de construção que estrutura asincronamente as interações para voce. Aws ira continuar a prover o SWF para o seus serviços, Fluxos  e suporte para todos os clientes do SWF.
 		
