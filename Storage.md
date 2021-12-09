@@ -45,48 +45,42 @@
            * Banco de Dados SQL e NoSql que demanda alta capacidade de IOPS/m
        * General Propouse:
            * Para Maquinas virtuais e aplicações interaticas e sensiveis a latencia
-           * **MÍNIMO**: De 100(aproximadamente 33,33 GiB) de IOPS e **MÁXIMO**: De 16,000 (aproximadamente 5,334 GiB) IOPS. (Escala de 3 IOPS para cada 1GB)
+           * **MÍNIMO**: De 100 IOPS (aproximadamente 33,33 GiB) e **MÁXIMO**: De 16,000 IOPS (aproximadamente 5,334 GiB) - escala de 3 IOPS para cada 1GB
        * Throuput Otimizado
            * Big Data, WareHouse e processamento de Logs
        * Could HDDs
            * Dados mais frios menos acessados como Backups
 				
-					-
-					- IOPS:
-						
-				Atached
-					- Volume não Root, pode ser desanexado e anexado da instancia durante o snapshot
-					- RAID0 - Possível juntar multiplos HDs.
-					- RAID1 - Possível espelhar multiplos HDs
-					- EBS Volume não pode ser desanexado e anexado em uma AZ diferente, para isso é necessário realizar um Snapshot do EBS Volume e criar um outro a partir do Snapshot na outra AZ.
+   * Atached
+       * Volume não Root, pode ser desanexado e anexado da instancia durante o snapshot
+       * RAID0 - Possível juntar multiplos HDs.
+       * RAID1 - Possível espelhar multiplos HDs
+       * EBS Volume não pode ser desanexado e anexado em uma AZ diferente, para isso é necessário realizar um Snapshot do EBS Volume e criar um outro a partir do Snapshot na outra AZ.
 					
-				EBS Multi-Attach (Não cai na prova)
-				
-					O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisionadas (io1) a até 16 instâncias baseadas em Nitro que estejam na mesma zona de disponibilidade. Você pode anexar vários volumes habilitados para Multi-Attach a uma instância ou conjunto de instâncias. Cada instância à qual o volume está anexado tem permissão completa de leitura e gravação no volume compartilhado. O Multi-Attach facilita obter maior disponibilidade do aplicativo em aplicativos Linux clusterizados que gerenciam operações de gravação simultâneas.
+   * EBS Multi-Attach (Não cai na prova)
+       * O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisionadas (io1) a até 16 instâncias baseadas em Nitro que estejam na mesma zona de disponibilidade. Você pode anexar vários volumes habilitados para Multi-Attach a uma instância ou conjunto de instâncias. Cada instância à qual o volume está anexado tem permissão completa de leitura e gravação no volume compartilhado. O Multi-Attach facilita obter maior disponibilidade do aplicativo em aplicativos Linux clusterizados que gerenciam operações de gravação simultâneas.
 					
-					
-				Snapshot
-					- O snapshot é uma fotografia no tempo de um EBS Volume
-					- Volume root precisa parar a instancia para efetuar o snapshot
-					- você não pode criar um snapshot diretamente em outra região, você deve criá-lo na mesma região e fazer a cópia da imagem
-					- Ao efetuar uma copia de imagem de uma região para outra é gerado um snapshot automaticamente
-					- Através de um snapshot é possivel se criar uma imagem de AMI
-					- O Snapshot é salvo automaticamente em um S3
+   * Snapshot
+       * O snapshot é uma fotografia no tempo de um EBS Volume
+       * Volume root precisa parar a instancia para efetuar o snapshot
+       * você não pode criar um snapshot diretamente em outra região, você deve criá-lo na mesma região e fazer a cópia da imagem
+       * Ao efetuar uma copia de imagem de uma região para outra é gerado um snapshot automaticamente
+       * Através de um snapshot é possivel se criar uma imagem de AMI
+       * O Snapshot é salvo automaticamente em um S3
 	
 ## S3
-				
-					Características do Serviço	
-						- SaaS - escala automaticamente
-						- Armazenamento baseado em objeto de de chave e valor, sendo o nome e o diretório a chave, e o objeto o valor.
-						- O tamanho máximo de upload de objetos por requisição é de 5GB
-						- Multipart Upload : Upload de objeto pesado, como melhor throughput, recovery de problemas de rede, consegue pausar e finalizar um upload e o conhece o tamanho do objeto antes de fazer upload (recomendado para arquivos maiores do que 5GB).
-						- Tamanho limite de objeto é de 5TB
-						- Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
-                        - Melhor custo efetivo entre storage de log					
-						- Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
-						- S3 Transfer Acceleration
-							- Somente para Upload ;
-							- Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
+   * Características do Serviço	
+       * SaaS - escala automaticamente
+       * Armazenamento baseado em objeto de de chave e valor, sendo o nome e o diretório a chave, e o objeto o valor.
+       * O tamanho máximo de upload de objetos por requisição é de 5GB
+       * Multipart Upload : Upload de objeto pesado, como melhor throughput, recovery de problemas de rede, consegue pausar e finalizar um upload e o conhece o tamanho do objeto antes de fazer upload (recomendado para arquivos maiores do que 5GB).
+       * Tamanho limite de objeto é de 5TB
+       * Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
+       * Melhor custo efetivo entre storage de log					
+       * Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
+       * S3 Transfer Acceleration
+       * Somente para Upload ;
+       * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
 							- Compativel com o Multipart upload
 						- S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
 						
