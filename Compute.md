@@ -1,14 +1,13 @@
-## Computação
-   ### Docker
-   Produtos que podem rodar o docker Nativamente (Sem a necessidade de instalação)  Fargate, ECS e Elastic BeanStalk
+## Docker
+Produtos que podem rodar o docker Nativamente (Sem a necessidade de instalação)  Fargate, ECS e Elastic BeanStalk
 		
-   ### Amazon Workspace 
-   Desktop Virtual AWS
+## Amazon Workspace 
+Desktop Virtual AWS
 	
-	Appstream
-		Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicação para efetuar o stream da aplicação.
+## Appstream
+Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicação para efetuar o stream da aplicação.
 	
-	Elastic BeanStalk
+## Elastic BeanStalk
 		- Logs de aplicação são armazenados no S3
 		- Arquivos de log do servidor podem opcionalmente serem armazenados em um S3 ou em um CloudWatch Logs
 		- Permite controle administrativo ao cluster EC2, pode ser acessado via SSH.
