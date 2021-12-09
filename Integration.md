@@ -49,6 +49,26 @@ Os benefícios das filas temporárias são:
 * Eles são compatíveis com APIs de filas Amazon SQS estáticas (normais). Isso significa que o código existente que envia e recebe mensagens pode enviar e receber mensagens de filas virtuais.
 
 Para oferecer melhor suporte a destinos de mensagens leves e de curta duração, a AWS recomenda Amazon SQS Temporary Queue Client. Este client facilita a criação e exclusão de muitos destinos de mensagens temporárias sem inflar sua conta da AWS. O conceito-chave por trás do client é a fila virtual. As filas virtuais permitem multiplexar muitas filas de baixo tráfego em uma única fila SQS. A criação de uma fila virtual instancia apenas um buffer local para conter mensagens para os consumidores à medida que chegam; não há chamada de API para SQS e nenhum custo associado à criação de uma fila virtual.
+
+## EventBridge
+O Amazon EventBridge é um barramento de eventos serveless que torna mais fácil a criação de aplicações orientadas por eventos em escala usando eventos gerados com base em suas aplicações, aplicações integradas de software como serviço (SaaS) e serviços da AWS. O EventBridge fornece um stream de dados em tempo real de fontes de eventos, como Zendesk ou Shopify, para destinos como AWS Lambda e outras aplicações SaaS. Você pode configurar regras de roteamento para determinar para onde enviar seus dados para criar arquiteturas de aplicações que reagem em tempo real às suas fontes de dados com o editor de eventos e o consumidor completamente dissociados.
+		
+**Obs.: Embora SNS pode ser usado para serviços baseados em eventos, ele não é SaaS e não oferece suporte à integração de serviços de terceiros.**
+
+## Quando usar SNS x SQS x EventBridge
+### SQS
+* Voce esta olhando por confiança de 1:1 de comunicação assincrona e desacoplar as suas aplicações uma da outra;
+* Voce esta com limite de consumo de mensagens (talvez um gargalo no banco de dados ou algum outro caso)
+* Quando voce quer ordernar as menssagens de aberturas
+### SNS
+* Quando voce quer publicar menssagens para diferentes inscritos com uma unica ações;
+* Requer alto throughput e escabilidade para publicar e entregar para os seus consumidores
+* Quando tem muitos insicritos
+### Eventbridge
+* Quando voce quer publicar mensagens para muitos inscritos diferentes e o uso do dado em si atinge um certo padrão interessado;
+* Quando voce quer integrar com outros providers SAAS como o Shopify, Datadog,Pagerduty e outros;
+* Quando voce quer facilitar a discoberta de schemas que outros times produzem e incorporam em sua aplicação;
+* Quando voce usa agendamentos de eventos regularmente usando como um cron job com expressão de envio de mensagens periodicas para o seu event bus
 	
 ## Kinesis
 ### Kinesis Data Firehouse
@@ -104,12 +124,6 @@ O Amazon Kinesis Data Analytics é a maneira mais fácil de transformar e analis
 ### Kinesis Video Stream
 O Kinesis Video Streams provisiona e escala de maneira elástica e automática toda a infraestrutura necessária para consumir dados de streaming de vídeo de milhões de dispositivos. O serviço oferece armazenamento resiliente, criptografa e indexa dados de vídeo de streams e permite acessar os dados por meio de APIs fáceis de usar. 
 Shard Iterater normalmente não expira antes de você utilizar, ou se passou 5 minutos. Se ele expirar antes do 5 minutos e você não tiver utilizado pode haver um problema de espaço no Dynamo e necessitara de um aumento de capacidade.
-
-
-## EventBridge
-O Amazon EventBridge é um barramento de eventos serveless que torna mais fácil a criação de aplicações orientadas por eventos em escala usando eventos gerados com base em suas aplicações, aplicações integradas de software como serviço (SaaS) e serviços da AWS. O EventBridge fornece um stream de dados em tempo real de fontes de eventos, como Zendesk ou Shopify, para destinos como AWS Lambda e outras aplicações SaaS. Você pode configurar regras de roteamento para determinar para onde enviar seus dados para criar arquiteturas de aplicações que reagem em tempo real às suas fontes de dados com o editor de eventos e o consumidor completamente dissociados.
-		
-**Obs.: Embora SNS pode ser usado para serviços baseados em eventos, ele não é SaaS e não oferece suporte à integração de serviços de terceiros.**
 
 ## SWF
 O SWF ajuda contruir workflows paralelos ou sequenciais. Se a execução do seu aplicativo levar mais de 500 milissegundos o swf pode lhe ajudar.
