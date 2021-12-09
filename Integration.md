@@ -1,25 +1,126 @@
-KMS
-		É um serviço que centraliza todas as suas chaves de criptografia. 
-		Com ele voce pode:
-			- Criar;
-			- Rotacionar as chaves;
-			- Desabilitar as chaves;
-			- Deletar as chaves;
-			- Auditar o uso da criptografia
-		Não é permitido 
-			- Importar chaves default em uma Custom Keys 
-			- Migrar de Default Key para Custom Key.
-			
-		Tipos de Chave do KMS
+## SNS
+O Amazon Simple Notification Service (Amazon SNS) é um serviço de mensagens totalmente gerenciado para a comunicação de aplicação para aplicação (A2A) e de aplicação para pessoa (A2P).
+A funcionalidade pub/sub de A2A fornece tópicos para sistemas de mensagens de alta taxa de transferência baseados em push e de muitos para muitos entre sistemas distribuídos, microsserviços e aplicações sem servidor orientadas por eventos. 
+
+* Pode ocasionalmente duplicar mensagens, a aplicação deve ser preparada para que mensagens duplicadas não gere inconsistencias;
+* Protocolos de notificação que são compatíveis (ou seja, HTTP/HTTPS, e-mail)		
+* Limites :
+   * SNS oferece 10 milhões de assinaturas por tópico e 100.000 tópicos por conta. Para solicitar um limite maior, entre em contato com o suporte.
+
+## SQS
+### Tipos: 
+* Standard : Maior performace, não garante ordem, garante a entrega de pelo menos uma vez a mensagem
+* FIFO : Menor performace, garante ordem, não tem mensagem duplicada
+    * O nome de uma fila FIFO deve terminar com o sufixo .fifo. O sufixo conta para a cota de nomes de fila de 80 caracteres. Para determinar se uma fila é FIFO, você pode verificar se o nome da fila termina com o sufixo.
 		
-			AWS owned CMKs (Serviço Default Gerenciado pela AWS)
-				CMKs de propriedade da AWS são uma coleção de CMKs que um serviço da AWS possui e gerencia para uso em várias contas da AWS. Embora as CMKs de propriedade da AWS não estejam em sua conta da AWS, um serviço da AWS pode usar as CMKs de propriedade da AWS para proteger os recursos em sua conta.
-				Não é necessário criar ou gerenciar CMKs de propriedade da AWS. No entanto, não é possível exibi-las, usá-las, rastreá-las ou auditá-las. Não é cobrada taxa mensal nem taxa de uso pelo uso de CMKs de propriedade da AWS e elas não são contabilizadas com base nos Cotas do AWS KMS para sua conta.
+			Obs.: Uma vez criada, não é possível a conversão do tipo da fila, caso necessite deve ser deletada e criada uma nova.
 		
-			AWS managed CMKs (Chave criada pelo usuário no KMS)
-				CMKs gerenciadas pela AWS, As CMKs em sua conta que são criadas, gerenciadas e usadas em seu nome por um Serviço da AWS integrado ao AWS KMS. Alguns serviços da AWS são compatíveis apenas com um CMK gerenciado pela AWS. Outros usam um CMK de propriedade da AWS ou oferecem uma escolha de CMKs.
-				Você pode Exibir CMKs gerenciadas pela AWS em sua conta,ver suas principais políticas, e auditar seu uso em logs do AWS CloudTrail. No entanto, não é possível gerenciar essas CMKs, alterná-las ou alterar suas políticas de chaves. Além disso, você não pode usar CMKs gerenciadas pela AWS em operações criptográficas de forma direta; o serviço que as cria, usa-as em seu nome.
+		Tamanho :
+			Ilimitado			
+			- Restrições :
+				Há uma cota de 120.000 mensagens em andamento para uma fila padrão e de 20.000 mensagens para uma fila FIFO. As mensagens são consideradas em andamento quando foram recebidas da fila por um componente de utilização, mas ainda não foram excluídas da fila.		
+		
+		Traking on SQS 
+			Necessário Implementar podendo ser feito por exemplo com SWF (Amazon Simple Workflow Service)
+		
+		Configuração
+			Visibility Timeout 
+				- Mínimo : 0, 
+				- Máximo : - 12 horas 
+				- Default :  30 segundos
+				Obs.: Caso a aplicação consumidora não delete a menssagem da fila após o processamento ter ocorrido, a menssagem permanecerá na fila até que se dê o tempo de visibilidade configurado
+				
+			Disponibilidade - 14 dias 
+		
+		Diferença entre ShortPolling e LongPolling
+			- ShortPolling (Default) : Leitura de um sub-conjunto aleatório de seus servidores com que pode não encontrar todas as mensagens da fila, mas que em uma leitura subsequente as encontrará. A resposta para essa leitura é imediata mesmo que não encontre nada.
 			
-			Customer managed CMKs (Chave importada pelo usuário (deve ser chave simétrica de 256-bit))
-				CMKs gerenciadas pelo cliente As CMKs em sua conta da AWS que você as cria, as detém e as gerencia. Você tem controle total sobre esses CMKs, incluindo o estabelecimento e manutenção de suas principais políticas, políticas do IAM e subvenções,Ativação e desativação deles,girando seu material criptográfico,Adição de tags,Criar alias que se referem ao CMK, e agendando os CMKs para exclusão.		
+			- LongPolling : Quando o tempo de espera de ação da API ReceiveMessageWaitTimeSeconds é maior que 0, nesse caso a busca é feita em todos os servidores e o tempo máximo de espera é de até 20 segundos e trará todas as mensagens encontradas. É também o método mais barato entre eles.
+		
+		É possivel habilitar o mensagem delay, aonde voce pode configurar a uma fila inteira o valor é de 0 até 15 minutos; para habilidar o delay em uma única mensagem espcífica, use o message timers.
+		Obs..: Para Habilitar para uma mensagem em particular é suportado apenas para filas do tipo standard
+		- AWS MQ não é usado como fila propriamente mas como um broker gerenciador de fila. A opção EnableTaskIAMRole é usada para task ECS Windows Based que requer configuração extra.
+		
+		Temporary Queue
+			- As filas temporárias ajudam a economizar tempo de desenvolvimento e custos de implantação ao usar pattern de mensagem comuns, como request-response. Você pode usar o Temporary Queue Client para criar filas temporárias de alto rendimento, econômicas e gerenciadas por aplicativos. O client mapeia várias filas temporárias - filas gerenciadas por aplicativo criadas sob demanda para um processo específico - em uma única fila Amazon SQS automaticamente. Isso permite que seu aplicativo faça menos chamadas de API e tenha uma taxa de transferência mais alta quando o tráfego para cada fila temporária estiver baixo. Quando uma fila temporária não está mais em uso, o cliente limpa a fila temporária automaticamente, mesmo se alguns processos que usam o client não forem encerrados corretamente.
+			Os benefícios das filas temporárias são:
+				- Eles servem como canais de comunicação leves para threads ou processos específicos.
+				- Eles podem ser criados e excluídos sem incorrer em custos adicionais.
+				- Eles são compatíveis com APIs de filas Amazon SQS estáticas (normais). Isso significa que o código existente que envia e recebe mensagens pode enviar e receber mensagens de filas virtuais.
+
+			- Para oferecer melhor suporte a destinos de mensagens leves e de curta duração, a AWS recomenda Amazon SQS Temporary Queue Client. Este client facilita a criação e exclusão de muitos destinos de mensagens temporárias sem inflar sua conta da AWS. O conceito-chave por trás do client é a fila virtual. As filas virtuais permitem multiplexar muitas filas de baixo tráfego em uma única fila SQS. A criação de uma fila virtual instancia apenas um buffer local para conter mensagens para os consumidores à medida que chegam; não há chamada de API para SQS e nenhum custo associado à criação de uma fila virtual.
 	
+
+
+
+## Kinesis
+### Kinesis Data Firehouse
+* Utilizado para caputra, transformação e carga de stream de dados, em um storage para análise de dados usando SQL padrão e ferramentas de Business Intelligence (BI) existentes. Não pode ser consumido diretamente por uma apliação, ele conecta-se apenas ao S3, Redshift, Elasticsearch or Splunk (mais usual para data base, data store e analítics.).
+* Auto Gerenciado
+* Near Real Time
+   * 60 segundos de Latencia
+   * Minimo de 32MB de dados de uma vez
+* Suporta muitos formatos, conversão, transformação e compressão
+* Dados que falham podem ser enviados para um bucket S3
+* FireHouse Buffer
+   * Acumula registros em seu buffer
+   * O Buffer é descarregado baseado em tempo ou regras de tamanho
+   * Por Tamanho
+      * Se o tamanho do Buffer é atingido ele é descarregado
+   * Por Tempo
+      * Se o tempo é atingido o buffer é descarregado
+   * FireHouse pode automaticamente aumentar o tamanho do buffer para atender o throughput
+   * Alto throughput o buffer irá aumentar
+   * Baixo throughput o buffer irá diminuir
+   * Se um descarregamento de buffer para um S3 em tempo real for necessário use um Lambda
+			
+### Amazon Kinesis Data Streams
+* O Amazon Kinesis Data Streams pode coletar e processar grandes streamings de registros de dados em tempo real.
+* Gerenciamento manual de Shards
+* Uma vez o dado inserido dentro do Kinesis Data Stream ele não pode ser deletado é um tipo immutavel
+* Consumer Enhanced Fan0-Out Pattern
+     * 2Mb/s de leitra por Shard, por Enhanced Consumer
+     * Não tem a necessidade de chamada de API, usa o modelo de push
+#### Kinesis Producer e Kinesis Consumer
+   #### Kinesis Consumer
+    KPL (Kinesis Producer Library) por batch, compressão, retentativas, C++ e Java
+    Kinesis Agent: Monitora log e arquivos e envia-os para o Kinesis diretamente
+    Pode escrever no Kinesis Data Streams e Kinesis Data Firehouse
+    1Mb/s ou 1000 menssagens escritas por Shard
+   #### Producer:
+    KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
+    2Mb/s de leitura por Shard atraves de todos os consumos
+    5 API chamadas por segundo por Shard atraves de todos os consumidores
+
+* O período default de retenção do dado no Kinesis Data Stream é de 24horas, o período de retenção pode ser configurado para até 168 horas ou 7 dias.
+* A seguir, alguns cenários típicos de uso do Kinesis Data Streams:
+  * Accelerated log and data feed intake and processing
+  * Real-time metrics and reporting
+  * Real-time data analytics
+  * Complex stream processing
+### Kinesis Data Analitics
+O Amazon Kinesis Data Analytics é a maneira mais fácil de transformar e analisar dados de streaming em tempo real com o Apache Flink. O Apache Flink é uma estrutura e um mecanismo de código aberto para o processamento de streams de dados. O Amazon Kinesis Data Analytics reduz a complexidade de criar, gerenciar e integrar aplicações do Apache Flink com outros serviços da AWS.
+* Lambda pode ser usado para um pré processamento dos dados
+* Pague apenas pelos recursos consumidos, não é barato
+* Apache Flink
+* Apache Flink é um framework de processamento em lote e stream unificado de código aberto desenvolvido pela Apache Software Foundation
+### Kinesis Video Stream
+O Kinesis Video Streams provisiona e escala de maneira elástica e automática toda a infraestrutura necessária para consumir dados de streaming de vídeo de milhões de dispositivos. O serviço oferece armazenamento resiliente, criptografa e indexa dados de vídeo de streams e permite acessar os dados por meio de APIs fáceis de usar. 
+Shard Iterater normalmente não expira antes de você utilizar, ou se passou 5 minutos. Se ele expirar antes do 5 minutos e você não tiver utilizado pode haver um problema de espaço no Dynamo e necessitara de um aumento de capacidade.
+
+
+## EventBridge
+O Amazon EventBridge é um barramento de eventos serveless que torna mais fácil a criação de aplicações orientadas por eventos em escala usando eventos gerados com base em suas aplicações, aplicações integradas de software como serviço (SaaS) e serviços da AWS. O EventBridge fornece um stream de dados em tempo real de fontes de eventos, como Zendesk ou Shopify, para destinos como AWS Lambda e outras aplicações SaaS. Você pode configurar regras de roteamento para determinar para onde enviar seus dados para criar arquiteturas de aplicações que reagem em tempo real às suas fontes de dados com o editor de eventos e o consumidor completamente dissociados.
+		
+**Obs.: Embora SNS pode ser usado para serviços baseados em eventos, ele não é SaaS e não oferece suporte à integração de serviços de terceiros.**
+
+## SWF
+O SWF ajuda contruir workflows paralelos ou sequenciais. Se a execução do seu aplicativo levar mais de 500 milissegundos o swf pode lhe ajudar.
+
+## Step Functions
+É um orquestrador serverless que facilita as sequencias de lambda functions, voce pode criar, configurar , popular, executar e evoluir.
+Step functions pode coordernar serviços como lambda e glue etl dentro de seus workflows. Cada workflow é composto por uma série de passos com uma entrada e uma saida.
+		
+### Quando usar Step Functions e SWF
+Clientes aws devem considerar a usar Step Functions para novas aplicações. Se Step Functions não atender as suas necessidades, então deve considerar o SWF. O SWF prove completo controle sobre sua orquestração logica, mas incrementa a complexidade de desenvolvimento de suas aplicações.Voce deve escrever um programa de decisões (BPM) na linguagem de sua escolha or voce deve usar o Fluxo framework para usar o programa de construção que estrutura asincronamente as interações para voce. Aws ira continuar a prover o SWF para o seus serviços, Fluxos  e suporte para todos os clientes do SWF.
+		
