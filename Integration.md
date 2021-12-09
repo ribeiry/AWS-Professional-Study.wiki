@@ -8,51 +8,48 @@ A funcionalidade pub/sub de A2A fornece tópicos para sistemas de mensagens de a
    * SNS oferece 10 milhões de assinaturas por tópico e 100.000 tópicos por conta. Para solicitar um limite maior, entre em contato com o suporte.
 
 ## SQS
-### Tipos: 
+### Tipos
 * Standard : Maior performace, não garante ordem, garante a entrega de pelo menos uma vez a mensagem
 * FIFO : Menor performace, garante ordem, não tem mensagem duplicada
     * O nome de uma fila FIFO deve terminar com o sufixo .fifo. O sufixo conta para a cota de nomes de fila de 80 caracteres. Para determinar se uma fila é FIFO, você pode verificar se o nome da fila termina com o sufixo.
 		
 			Obs.: Uma vez criada, não é possível a conversão do tipo da fila, caso necessite deve ser deletada e criada uma nova.
 		
-		Tamanho :
-			Ilimitado			
-			- Restrições :
-				Há uma cota de 120.000 mensagens em andamento para uma fila padrão e de 20.000 mensagens para uma fila FIFO. As mensagens são consideradas em andamento quando foram recebidas da fila por um componente de utilização, mas ainda não foram excluídas da fila.		
+* Tamanho :
+Ilimitado			
+     * Restrições :
+	 Há uma cota de 120.000 mensagens em andamento para uma fila padrão e de 20.000 mensagens para uma fila FIFO. As mensagens são consideradas em andamento quando foram recebidas da fila por um componente de utilização, mas ainda não foram excluídas da fila.		
 		
-		Traking on SQS 
-			Necessário Implementar podendo ser feito por exemplo com SWF (Amazon Simple Workflow Service)
+* **Traking on SQS** Necessário Implementar podendo ser feito por exemplo com SWF (Amazon Simple Workflow Service)
 		
-		Configuração
-			Visibility Timeout 
-				- Mínimo : 0, 
-				- Máximo : - 12 horas 
-				- Default :  30 segundos
-				Obs.: Caso a aplicação consumidora não delete a menssagem da fila após o processamento ter ocorrido, a menssagem permanecerá na fila até que se dê o tempo de visibilidade configurado
+### Configuração
+Visibility Timeout 
+* Mínimo : 0, 
+* Máximo : - 12 horas 
+* Default :  30 segundos
 				
-			Disponibilidade - 14 dias 
+Obs.: Caso a aplicação consumidora não delete a menssagem da fila após o processamento ter ocorrido, a menssagem permanecerá na fila até que se dê o tempo de visibilidade configurado
+				
+**Disponibilidade - 14 dias**
 		
-		Diferença entre ShortPolling e LongPolling
-			- ShortPolling (Default) : Leitura de um sub-conjunto aleatório de seus servidores com que pode não encontrar todas as mensagens da fila, mas que em uma leitura subsequente as encontrará. A resposta para essa leitura é imediata mesmo que não encontre nada.
+**Diferença entre ShortPolling e LongPolling**
+* ShortPolling (Default) : Leitura de um sub-conjunto aleatório de seus servidores com que pode não encontrar todas as mensagens da fila, mas que em uma leitura subsequente as encontrará. A resposta para essa leitura é imediata mesmo que não encontre nada.
 			
-			- LongPolling : Quando o tempo de espera de ação da API ReceiveMessageWaitTimeSeconds é maior que 0, nesse caso a busca é feita em todos os servidores e o tempo máximo de espera é de até 20 segundos e trará todas as mensagens encontradas. É também o método mais barato entre eles.
+* LongPolling : Quando o tempo de espera de ação da API ReceiveMessageWaitTimeSeconds é maior que 0, nesse caso a busca é feita em todos os servidores e o tempo máximo de espera é de até 20 segundos e trará todas as mensagens encontradas. É também o método mais barato entre eles.
 		
-		É possivel habilitar o mensagem delay, aonde voce pode configurar a uma fila inteira o valor é de 0 até 15 minutos; para habilidar o delay em uma única mensagem espcífica, use o message timers.
-		Obs..: Para Habilitar para uma mensagem em particular é suportado apenas para filas do tipo standard
-		- AWS MQ não é usado como fila propriamente mas como um broker gerenciador de fila. A opção EnableTaskIAMRole é usada para task ECS Windows Based que requer configuração extra.
+É possivel habilitar o mensagem delay, aonde voce pode configurar a uma fila inteira o valor é de 0 até 15 minutos; para habilidar o delay em uma única mensagem espcífica, use o message timers.
+Obs..: Para Habilitar para uma mensagem em particular é suportado apenas para filas do tipo standard
+* AWS MQ não é usado como fila propriamente mas como um broker gerenciador de fila. A opção EnableTaskIAMRole é usada para task ECS Windows Based que requer configuração extra.
 		
-		Temporary Queue
-			- As filas temporárias ajudam a economizar tempo de desenvolvimento e custos de implantação ao usar pattern de mensagem comuns, como request-response. Você pode usar o Temporary Queue Client para criar filas temporárias de alto rendimento, econômicas e gerenciadas por aplicativos. O client mapeia várias filas temporárias - filas gerenciadas por aplicativo criadas sob demanda para um processo específico - em uma única fila Amazon SQS automaticamente. Isso permite que seu aplicativo faça menos chamadas de API e tenha uma taxa de transferência mais alta quando o tráfego para cada fila temporária estiver baixo. Quando uma fila temporária não está mais em uso, o cliente limpa a fila temporária automaticamente, mesmo se alguns processos que usam o client não forem encerrados corretamente.
-			Os benefícios das filas temporárias são:
-				- Eles servem como canais de comunicação leves para threads ou processos específicos.
-				- Eles podem ser criados e excluídos sem incorrer em custos adicionais.
-				- Eles são compatíveis com APIs de filas Amazon SQS estáticas (normais). Isso significa que o código existente que envia e recebe mensagens pode enviar e receber mensagens de filas virtuais.
+### Temporary Queue
+As filas temporárias ajudam a economizar tempo de desenvolvimento e custos de implantação ao usar pattern de mensagem comuns, como request-response. Você pode usar o Temporary Queue Client para criar filas temporárias de alto rendimento, econômicas e gerenciadas por aplicativos. O client mapeia várias filas temporárias - filas gerenciadas por aplicativo criadas sob demanda para um processo específico - em uma única fila Amazon SQS automaticamente. Isso permite que seu aplicativo faça menos chamadas de API e tenha uma taxa de transferência mais alta quando o tráfego para cada fila temporária estiver baixo. Quando uma fila temporária não está mais em uso, o cliente limpa a fila temporária automaticamente, mesmo se alguns processos que usam o client não forem encerrados corretamente.
+Os benefícios das filas temporárias são:
+* Eles servem como canais de comunicação leves para threads ou processos específicos.
+* Eles podem ser criados e excluídos sem incorrer em custos adicionais.
+* Eles são compatíveis com APIs de filas Amazon SQS estáticas (normais). Isso significa que o código existente que envia e recebe mensagens pode enviar e receber mensagens de filas virtuais.
 
-			- Para oferecer melhor suporte a destinos de mensagens leves e de curta duração, a AWS recomenda Amazon SQS Temporary Queue Client. Este client facilita a criação e exclusão de muitos destinos de mensagens temporárias sem inflar sua conta da AWS. O conceito-chave por trás do client é a fila virtual. As filas virtuais permitem multiplexar muitas filas de baixo tráfego em uma única fila SQS. A criação de uma fila virtual instancia apenas um buffer local para conter mensagens para os consumidores à medida que chegam; não há chamada de API para SQS e nenhum custo associado à criação de uma fila virtual.
+Para oferecer melhor suporte a destinos de mensagens leves e de curta duração, a AWS recomenda Amazon SQS Temporary Queue Client. Este client facilita a criação e exclusão de muitos destinos de mensagens temporárias sem inflar sua conta da AWS. O conceito-chave por trás do client é a fila virtual. As filas virtuais permitem multiplexar muitas filas de baixo tráfego em uma única fila SQS. A criação de uma fila virtual instancia apenas um buffer local para conter mensagens para os consumidores à medida que chegam; não há chamada de API para SQS e nenhum custo associado à criação de uma fila virtual.
 	
-
-
-
 ## Kinesis
 ### Kinesis Data Firehouse
 * Utilizado para caputra, transformação e carga de stream de dados, em um storage para análise de dados usando SQL padrão e ferramentas de Business Intelligence (BI) existentes. Não pode ser consumido diretamente por uma apliação, ele conecta-se apenas ao S3, Redshift, Elasticsearch or Splunk (mais usual para data base, data store e analítics.).
