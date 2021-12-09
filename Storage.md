@@ -257,6 +257,8 @@
    * É necessario efetuar o provisionamento de capacidade
 					
 	
+***
+
 ## Amazon FSx for Lustre
    * Serviço de Armazenamento de Arquivo de alta performace computacional como workload de Machine Learning reinderização de vídeos etc. - - - - Compatível com linux e que pode ser vinculado ao S3
    * É necessario efetuar o provisionamento de capacidade
