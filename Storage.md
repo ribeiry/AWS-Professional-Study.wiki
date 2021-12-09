@@ -6,19 +6,18 @@
        * Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
        * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
 			
-## EBS:	
+## EBS	
    * Criptografia
        * EBS encryptado os dados são encryptados em transito e em repouso
        * EBS não pode encryptar um volume existente
        * EBS não pode criar um volume descriptografado de um snapshot criptografado
        * Suporta apenas criptografia KMS
 				
-				Custos
-				
-					- SSDs serão sempre mais caros em relação ao HDDs, 
-						- Uteis para radom I/O Operations, 
-						- São butáveis,
-                        - Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
+   * Custos
+       * SSDs serão sempre mais caros em relação ao HDDs, 
+           * Uteis para radom I/O Operations, 
+           * São butáveis,
+           * Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
 				
 					- Volumes HDD não podem ser utilizados para boot.
 						- Uteis para sequencial I/O Operations, 
