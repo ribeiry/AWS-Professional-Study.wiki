@@ -221,23 +221,23 @@
    * Posso montar em mais de uma zona de disponibilidade
    * Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2
    * O EFS possui um Lifecicyle com período específico de até 90 dias.
-   * Classes
-							Standard
-							Infrequently Accessed
+       * Classes
+           * Standard
+           * Infrequently Accessed
+
+   * Performace :
+       * General Propouse 
+           * O uso geral fornece a menor latência por operação do sistema de arquivos e pode conseguir isso por padrões de E/S aleatórios ou sequenciais.
 							
-					- É possivel aumentar a performance:
-						General Propouse 
-							- O uso geral fornece a menor latência por operação do sistema de arquivos e pode conseguir isso por padrões de E/S aleatórios ou sequenciais.
+       * MAX I/O
+           * Max I/O pode ser escalonada para níveis superiores de taxa de transferência agregada e operações agregadas por segundo e é ideal para aplicativos altamente paralelizados que podem ser escalados para milhares de instâncias do Amazon EC2. O modo de desempenho de E/S máxima só está disponível em sistemas de arquivos do Amazon EFS usando classes de armazenamento Standard.
 							
-						MAX I/O
-							- Max I/O pode ser escalonada para níveis superiores de taxa de transferência agregada e operações agregadas por segundo e é ideal para aplicativos altamente paralelizados que podem ser escalados para milhares de instâncias do Amazon EC2. O modo de desempenho de E/S máxima só está disponível em sistemas de arquivos do Amazon EFS usando classes de armazenamento Standard.
-							
-					- Throuput Mode
-						Bursting(Throuput escalavel) - Default
-						Provisioned(Throuput fixo) 
-							- Para aplicações com altas taxas de transferência para armazenamento (MiB / s por TiB) ou com requisitos maiores do que aqueles permitidos pelo modo Bursting Throughput (default).
-							- Você pode diminuir a taxa de transferência do sistema de arquivos no modo Provisioned Throughput, desde que tenham se passado mais de 24 horas desde a última redução
-							- Você pode alterar entre o modo Provisioned Throughput e o modo Bursting Throughput padrão, desde que tenham se passado mais de 24 horas desde a última alteração do modo de throughput. 
+   * Throuput Mode
+       * Bursting(Throuput escalavel) - Default
+       * Provisioned(Throuput fixo) 
+           * Para aplicações com altas taxas de transferência para armazenamento (MiB / s por TiB) ou com requisitos maiores do que aqueles permitidos pelo modo Bursting Throughput (default).
+           * Você pode diminuir a taxa de transferência do sistema de arquivos no modo Provisioned Throughput, desde que tenham se passado mais de 24 horas desde a última redução
+           * Você pode alterar entre o modo Provisioned Throughput e o modo Bursting Throughput padrão, desde que tenham se passado mais de 24 horas desde a última alteração do modo de throughput. 
 						
 					- É necessário ter acesso ao security group do EFS
                     - Pode ser acessado do On Premise via Direct Connect
