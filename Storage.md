@@ -21,16 +21,11 @@
            * Uteis para radom I/O Operations, 
            * São butáveis,
            * Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
-           * General Propouse (GP2):
 
-               * Escala, aumenta 3 IOPS por GIB de volume			
-	
        * HDD
            * Uteis para sequencial I/O Operations 
            * Volumes HDD não podem ser utilizados para boot.
            * Otimizado para grandes processamentos de streaming, onde o atributo dominante é o throuput
-
-
 
    * Custo		
        * Armazenamento incremental e vc paga apenas pelo bloco alterado			
