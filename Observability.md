@@ -96,8 +96,8 @@ Pronto para uso com :
 Obs .: Você pode usar o X-Ray com aplicativos escritos em Java, Node.js e .NET que são implantados nesses serviços.
 
 ## Dica
-
-
 CloudWatch		|	Monitoramento de desempenho de recursos, eventos e alertas
+
 CloudTrail		|	Atividades específicas da conta e auditoria
+
 Config			|	Histórico, auditoria e conformidades específicos de recursos
