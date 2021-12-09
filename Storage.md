@@ -73,6 +73,7 @@
        * Armazenamento baseado em objeto de de chave e valor, sendo o nome e o diretório a chave, e o objeto o valor.
        * O tamanho máximo de upload de objetos por requisição é de 5GB
        * Multipart Upload : Upload de objeto pesado, como melhor throughput, recovery de problemas de rede, consegue pausar e finalizar um upload e o conhece o tamanho do objeto antes de fazer upload (recomendado para arquivos maiores do que 5GB).
+       * S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
        * Tamanho limite de objeto é de 5TB
        * Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
        * Melhor custo efetivo entre storage de log					
@@ -81,7 +82,7 @@
           * Somente para Upload ;
           * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
           * Compativel com o Multipart upload
-       * S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
+
 						
 
    * Criptografia
