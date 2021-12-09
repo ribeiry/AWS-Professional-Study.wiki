@@ -114,29 +114,31 @@
           * Clients devem decryptar seus próprios dados quando leverem do S3
           * Clients gerenciam completamente a chave e o ciclo de encryption
 							
-					Glacier - 
-						Criptografia AES-256 nativa
-						Não pode ser usado diretamente como destino, deve ser utilizado com política de ciclo de vida inclusive para as opções Snowball
+   * Glacier - 
+       * Características do serviço
+           * Criptografia AES-256 nativa
+           * Não pode ser usado diretamente como destino, deve ser utilizado com política de ciclo de vida inclusive para as opções Snowball
 
-                        Opções de leitura :
+       * Opções de leitura :
+           * Expedited - 1 a 5 minutos, acesso urgente normalmente para arquivo maiores de 250 MB
+           * Standard - 3 a 5 horas, opção default 
+           * Bulk - de 5 a 12 horas, é o menor custo, pode ser para leitura de grandes (até petabyte) de tamanho de objeto.
+       
+       * Glacier Vault
+           * O S3 Glacier Vault Lock permite implantar e impor facilmente controles de conformidade para cofres do S3 Glacier individuais com uma política de bloqueio do cofre. Você pode especificar controles como "Write Once Read Many" (WORM – Uma gravação e muitas leituras) em uma política de bloqueio do cofre e bloquear a política de edições futuras. Depois de bloqueada, a política não poderá mais ser alterada.
 
-                            - Expedited - 1 a 5 minutos, acesso urgente normalmente para arquivo maiores de 250 MB
-
-                            - Standard - 3 a 5 horas, opção default 
-
-                            - Bulk - de 5 a 12 horas, é o menor custo, pode ser para leitura de grandes (até petabyte) de tamanho de objeto.
-														
-						Glacier Vault
-							- O S3 Glacier Vault Lock permite implantar e impor facilmente controles de conformidade para cofres do S3 Glacier individuais com uma política de bloqueio do cofre. Você pode especificar controles como "Write Once Read Many" (WORM – Uma gravação e muitas leituras) em uma política de bloqueio do cofre e bloquear a política de edições futuras. Depois de bloqueada, a política não poderá mais ser alterada.
-
-					S3 Object Lock
-						- Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
+   * S3 Object Lock
+       * Característica do Serviço : 
+           * Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
 							
-							Retention Períod - Especifica um período fixo de tempo que um objeto ou bucket se mantém bloqueado. Durante esse período o objeto é WORM, e não pode ser alterado ou deletado.
+       * Retention Períod : 
+           * Especifica um período fixo de tempo que um objeto ou bucket se mantém bloqueado. Durante esse período o objeto é WORM, e não pode ser alterado ou deletado.
 							
-							Legal hold - Prove a mesma proteção do Retention Períod mas não tem data de expiração, pelo contrário, ele se mantém até que explicitamente seja removido.
+       * Legal hold : 
+           * Prove a mesma proteção do Retention Períod mas não tem data de expiração, pelo contrário, ele se mantém até que explicitamente seja removido.
 							
-							Obs.: Principais pontos de diferença entre o S3 Object Lock e o Glacier Vault https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html
+       * Diferença entre o S3 Object Lock e Glacier Vault : 
+           *  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
 							
 					Integrações suportadas 
 						- SNS
