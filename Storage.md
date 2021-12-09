@@ -219,11 +219,20 @@
    * Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
    * Precisa estar na mesma zona de disponibilidade que as instancias
    * Posso montar em mais de uma zona de disponibilidade
-   * Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2
+   * Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2					
+   * É necessário ter acesso ao security group do EFS
+   * Pode ser acessado do On Premise via Direct Connect
+   * Trabalha com Shared Files permitindo centenas de acesso simultaneo tanto da cloud como do on-premise
    * O EFS possui um Lifecicyle com período específico de até 90 dias.
        * Classes
            * Standard
            * Infrequently Accessed
+       * Você define quando transferir arquivos do EFS para a classe de armazenamento IA, definindo uma política de ciclo de vida. Um sistema de arquivos tem uma política de ciclo de vida que se aplica a todo o sistema de arquivos. Se um arquivo não for acessado pelo período definido na política de ciclo de vida que você escolher, o Amazon EFS mudará o arquivo para a classe de armazenamento IA. Você pode especificar uma das seguintes políticas de ciclo de vida para o sistema de arquivos do Amazon EFS:
+           * AFTER_7_DAYS
+           * AFTER_14_DAYS
+           * AFTER_30_DAYS
+           * AFTER_60_DAYS
+           * AFTER_90_DAYS
 
    * Performace :
        * General Propouse 
@@ -238,24 +247,17 @@
            * Para aplicações com altas taxas de transferência para armazenamento (MiB / s por TiB) ou com requisitos maiores do que aqueles permitidos pelo modo Bursting Throughput (default).
            * Você pode diminuir a taxa de transferência do sistema de arquivos no modo Provisioned Throughput, desde que tenham se passado mais de 24 horas desde a última redução
            * Você pode alterar entre o modo Provisioned Throughput e o modo Bursting Throughput padrão, desde que tenham se passado mais de 24 horas desde a última alteração do modo de throughput. 
-						
-					- É necessário ter acesso ao security group do EFS
-                    - Pode ser acessado do On Premise via Direct Connect
-                    - Trabalha com Shared Files permitindo centenas de acesso simultaneo tanto da cloud como do on-premise
-					Você define quando transferir arquivos do EFS para a classe de armazenamento IA, definindo uma política de ciclo de vida. Um sistema de arquivos tem uma política de ciclo de vida que se aplica a todo o sistema de arquivos. Se um arquivo não for acessado pelo período definido na política de ciclo de vida que você escolher, o Amazon EFS mudará o arquivo para a classe de armazenamento IA. Você pode especificar uma das seguintes políticas de ciclo de vida para o sistema de arquivos do Amazon EFS:
 
-					AFTER_7_DAYS
-					AFTER_14_DAYS
-					AFTER_30_DAYS
-					AFTER_60_DAYS
-					AFTER_90_DAYS
+
+***
+					
 					
 ## Amzon FSx
-					- FSx - File Server para Windows, mesmas capacidades do EFS, exceto que nele eu tenho a opção de escolher single AZ enquanto o EFS é multi AZ por default.
-					- É necessario efetuar o provisionamento de capacidade
+   * FSx - File Server para Windows, mesmas capacidades do EFS, exceto que nele eu tenho a opção de escolher single AZ enquanto o EFS é multi AZ por default.
+   * É necessario efetuar o provisionamento de capacidade
 					
-				Amazon FSx for Lustre
-					- Serviço de Armazenamento de Arquivo de alta performace computacional como workload de Machine Learning reinderização de vídeos etc. - - - - Compatível com linux e que pode ser vinculado ao S3
-					- É necessario efetuar o provisionamento de capacidade
-					- A Capacidade de throughput é diretamente ligada ao tamanho da capacidade provisionada do Fsx
-		
+	
+## Amazon FSx for Lustre
+   * Serviço de Armazenamento de Arquivo de alta performace computacional como workload de Machine Learning reinderização de vídeos etc. - - - - Compatível com linux e que pode ser vinculado ao S3
+   * É necessario efetuar o provisionamento de capacidade
+   * A Capacidade de throughput é diretamente ligada ao tamanho da capacidade provisionada do Fsx
