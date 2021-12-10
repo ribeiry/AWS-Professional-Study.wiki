@@ -1,0 +1,39 @@
+## CodeBuild 
+No CodeBuild você pode usar o Amazon S3 como um source provider
+
+## CloudFormation
+Responsavel por criar Infra como código	na AWS
+### Atributos :			
+* cf-init
+Usado para instalação de pacotes, escrita de arquivos etc.
+* cf-hup
+Usado para atualização e configuração de instancias.
+* cf-sinal
+Usado para envia de sinal de sucesso ao final do processo
+### AWS::Budgets::Budget
+Permite criar, substituir ou excluir um budget de um recurso através do cloudformation
+Tipos de formatos utilizados para criar um CloudFormation : 
+* JSON 
+* YAML
+				
+### Templates
+https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html
+				
+Custo
+				CloudFormation em si é gratuito os recursos que são pagos
+			
+### Tipos de Update :
+* O AWS CloudFormation oferece dois métodos para atualizar suas stacks : 
+* Directly Update :  you submit changes and AWS CloudFormation immediately deploys them, use direct updates when you want to quickly deploy your updates.
+* Change sets : You can preview the changes AWS CloudFormation will make to your stack, and then decide whether to apply those changes.
+		
+### Stacks
+CloudFormation stack is a set of AWS resources that are created and managed as a single unit when AWS CloudFormation instantiates a template. A stack cannot be used to deploy the same template across AWS accounts and regions.
+			
+### StacksSets
+AWS CloudFormation StackSet extends the functionality of stacks by enabling you to create, update, or delete stacks across multiple accounts and regions with a single operation. A stack set lets you create stacks in AWS accounts across regions by using a single AWS CloudFormation template. Using an administrator account of an "AWS Organization", you define and manage an AWS CloudFormation template, and use the template as the basis for provisioning stacks into selected target accounts of an "AWS Organization" across specified regions.
+		
+### Funções Intrícicas
+O AWS CloudFormation fornece várias funções internas que ajudam você a gerenciar as stacks. Use funções intrínsecas nos modelos para atribuir valores às propriedades que não estão disponíveis até o runtime.
+Você só pode usar funções intrínsecas em partes específicas de um modelo. Atualmente, você pode usar funções intrínsecas em propriedades de resources, outputs, metadata attributes, e update policy attributes. Você também pode usar funções intrínsecas para criar condicionalmente recursos da stack.		
+		
