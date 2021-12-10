@@ -60,8 +60,12 @@ Você pode associar uma função do IAM a uma definição de tarefa (task) do EC
 ### Spot Instance
 Instancia temporária, útil para trabalhos que podem ser interrompidos.
 * Tipos de Request :
-    * Única : Uma solicitação de Instância spot única permanece ativa até o Amazon EC2 executar a Instância spot, a solicitação expirar ou você cancelar a solicitação.
-    * Persistente : Uma solicitação de Instância spot persistente permanecerá ativa até expirar ou até que você a cancele, mesmo se a solicitação tiver sido atendida.
+    * Única : 
+    Uma solicitação de Instância spot única permanece ativa até o Amazon EC2 executar a Instância spot, a solicitação expirar ou você cancelar a solicitação.
+
+    * Persistente : 
+    Uma solicitação de Instância spot persistente permanecerá ativa até expirar ou até que você a cancele, mesmo se a solicitação tiver sido atendida.
+
 ### Spot blocks	
 permitem que você solicite instâncias Spot do Amazon EC2 de 1 a 6 horas por vez para evitar ser interrompido enquanto seu trabalho é concluído.
 ### Spot Fleets 
@@ -168,9 +172,18 @@ Sua instância é executada em um Host dedicado, que é um servidor isolado com 
 * Endereço de IP público não é gerenciável, e é ephemeral
 
 ### Placement Group
-* Cluster : Um cluster (ou rack ) de servidores no placement group - Mesma AZ, alta performace, menos disponibilidade (jobs que precisam ser completados rapidamente, como de Big Data)
-* Partition : Usado em agrupamentos e para sistemas divido entre AZs - Melhor workload distribuído e replicado, mais disponibilidade do que o Cluster (Aplicações que precisam melhorar a disponibilidade)
-* Spread : Dividido entre AZs - Instancia separadas, mais disponibilidade, e alta distribuição (HDFS, Kafka) 
+* Cluster : 
+
+    Um cluster (ou rack ) de servidores no placement group - Mesma AZ, alta performace, menos disponibilidade (jobs que precisam ser completados 
+rapidamente, como de Big Data)
+
+* Partition : 
+
+    Usado em agrupamentos e para sistemas divido entre AZs - Melhor workload distribuído e replicado, mais disponibilidade do que o Cluster (Aplicações que precisam melhorar a disponibilidade)
+
+* Spread : 
+
+    Dividido entre AZs - Instancia separadas, mais disponibilidade, e alta distribuição (HDFS, Kafka) 
 			
 **Obs.:**
 Não existe limite para número de instancias alocadas, no entanto se ao adicionar uma instancia ocorrer "insufficient capacity error." você deve reiniciar as instancias do placemente group, restartando as instancias podem migra para um hardware que tenha a capacidade para todas as instancias requisitadas.
