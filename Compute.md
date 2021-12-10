@@ -153,8 +153,8 @@ Sua instância é executada em um Host dedicado, que é um servidor isolado com 
 * General Purpose Instances : They provide a balance of compute, memory, and networking resources, and can be used for a variety of workloads.
 
 **Obs.:**
-    * Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
-    * Endereço de IP público não é gerenciável, e é ephemeral
+* Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
+* Endereço de IP público não é gerenciável, e é ephemeral
 
 ### Placement Group
 		
