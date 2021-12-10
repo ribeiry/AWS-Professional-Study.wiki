@@ -119,11 +119,16 @@ Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser
 ### Tenancy
 Existem os segintes tipos de tenancy de instancias :
 * Default :
-É uma instancia executada em um hardware é compartilhado por padrão.
+
+    É uma instancia executada em um hardware é compartilhado por padrão.
+
 * Dedicated :
-Sua instância é executada no hardware de um único usuário.
+
+    Sua instância é executada no hardware de um único usuário.
+
 * Host :
-Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
+
+    Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
 **Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
 		
