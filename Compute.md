@@ -151,6 +151,7 @@ Sua instância é executada em um Host dedicado, que é um servidor isolado com 
 * Memory Optimized Instances : Are designed to deliver fast performance for workloads that process large data sets in memory
 * Compute Optimized Instances : Are ideal for compute-bound applications that benefit from high-performance processors, such as batch processing workloads and media transcoding.
 * General Purpose Instances : They provide a balance of compute, memory, and networking resources, and can be used for a variety of workloads.
+
 **Obs.: **
     * Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
     * Endereço de IP público não é gerenciável, e é ephemeral
