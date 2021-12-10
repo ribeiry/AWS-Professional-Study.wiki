@@ -34,8 +34,41 @@ Mecanismo de autententicação de databases para MySQL e Postgre, gerenciado pel
 * Para aplicações rodando no Amazon EC2, voce pode usar perfil de credenciais especificas para a sua instancia para acessar a sua database ao invés de senha para aumentar a segurança.
 
 ### IAM Security Tools
-			• IAM Credential Report (nível de conta)
-				Um report que lista todas as contas de usuário e o status de suas varias credenciais 
-			• IAM Access Advisor
-				Access Advisor mostra as permissões de serviços concedida a um usuário e quando esses serviços foram acessados pela última vez 
-				Você pode usar essa informação para revisar suas policies	
+#### IAM Credential Report (nível de conta)
+Um report que lista todas as contas de usuário e o status de suas varias credenciais 
+#### IAM Access Advisor
+Access Advisor mostra as permissões de serviços concedida a um usuário e quando esses serviços foram acessados pela última vez. Você pode usar essa informação para revisar suas policies.
+
+### Politicas e permissões do IAM
+Voce pode gerenciar os acessos na AWS criando politicas e anexando-as identidades do IAM ou a recursos da AWS.
+Uma politica é um objeto na AWS que, quando associada ou a um recurso, voce define suas permissões.
+Existe 6 tipos de Politicas na AWS.
+				
+#### Políticas baseadas em identidade 
+São politicas de permissões baseadas em documentos json que controla as ações de uma identidade, as politicas podem ser categorizada em :
+* Politica gerenciada pela AWS: politicas criadas e gerenciadas pela Aws
+* Politicas gerenciada pelo cliente: politicas criadas e gerenciadas pelo cliente
+				
+#### Politicas em linha
+Politicas adicionado em um unico usuario, grupo ou função. As politicas em linha mantem um relacionamento estrito de um para um entre politica e indentidade. Elas são excluidas quando voce exclui a identidade
+				
+#### Politica baseada em recursos
+São documentos em json que voce anexa a um recurso, como por exemplo em um bucket S3. Essas politicas concedem permissões ao principal espeficicado para executar ações especifica nesse recurso e definem em que condições isso se aplica.As politicas de recursos são baseadas em linha.
+					
+#### Limites de permissões do IAM (Permissions boundaries)
+Essa politica defini o numero maximo de permissões que as politicas baseadas em identidade podem conceder a uma identidade, mas nao concede permissões.Os limites de permissões não definem o numero maximo de permissões que uma politica baseada em recurso pode conceder a uma entidade.
+				
+#### Politicas de SCP's
+Use uma política de controle de serviço (SCP) do AWS Organizations para definir o número máximo de permissões para os membros da conta de uma organização ou unidade organizacional (UO). As SCPs limitam as permissões que as políticas baseadas em identidade ou políticas baseadas em recurso concedem a entidades (usuários ou funções) dentro da conta, mas não concedem permissões.
+* Disponíveis apenas em uma organização que tenha todos os recursos habilitados
+* Nenhuma permissão é concedida por uma SCP
+* Uma SCP define uma proteção ou limites sobre as ações que o administrador da conta pode delegar aos usuários e funções do IAM nas contas afetadas
+* SCPs não estarão disponíveis se sua organização tiver habilitado apenas os recursos de faturamento consolidado. 	
+* Não aplicável a conta root
+* Você não pode modificar um SCP que é aplicado a várias UOs em uma UO filha. Deve ser editado em um só lugar
+				
+#### Lista de controles de acessos (ACLS)
+Use ACLs para controlar quais entidades de segurança em outras contas podem acessar o recurso ao qual a ACL está anexada. As ACLs são semelhantes às políticas baseadas em recurso, embora sejam o único tipo de política que não usa a estrutura de documento de política JSON. As ACLs são políticas de permissões entre contas que concedem permissões para a entidade principal especificada. As ACLs não podem conceder permissões para entidades na mesma conta.
+				
+#### Policitas de sessão
+Transmita políticas de sessão avançadas ao usar a AWS CLI ou a API da AWS para assumir uma função ou um usuário federado. As políticas de sessão limitam as permissões que as políticas baseada em identidade do usuário ou função concedem à sessão. As políticas de sessão limitam as permissões para uma sessão criada, mas não concedem permissões.
