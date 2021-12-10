@@ -107,10 +107,10 @@ Opções de Compra de Instancia (do mais caro para o mais barato)
 							
 ### Tipos de EC2
 * EC2-Classic : 
-    * Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
+Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
 
 * EC2-VPC : 
-    * Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
+Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
 ### Tenancy
 Existem os segintes tipos de tenancy de instancias :
