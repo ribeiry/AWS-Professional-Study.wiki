@@ -108,7 +108,8 @@ Opções de Compra de Instancia (do mais caro para o mais barato)
 ### Tipos de EC2
 * EC2-Classic : 
     * Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
-EC2-VPC : 
+
+* EC2-VPC : 
     * Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
 ### Tenancy
@@ -116,7 +117,7 @@ Existem os segintes tipos de tenancy de instancias :
 * Default :
     * É uma instancia executada em um hardware é compartilhado por padrão.
 * Dedicated :
-Sua instância é executada no hardware de um único usuário.
+    * Sua instância é executada no hardware de um único usuário.
 *Host :
     * Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
