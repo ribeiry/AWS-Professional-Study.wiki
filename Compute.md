@@ -57,7 +57,6 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
 		
 ## EC2 Instance:
-*Tipos de Instancia :
 ### Spot Instance
 Instancia temporária, útil para trabalhos que podem ser interrompidos.
 * Tipos de Request :
@@ -106,26 +105,22 @@ Opções de Compra de Instancia (do mais caro para o mais barato)
 * Spot (a cobrança é feita do valor no momento que ela se inicia, sendo o valor cobrado pelo tempo que ela ficou em execução)
     * pode receber avisos de dois minutos antes que a instâncias sejam encerradas, dando a seus aplicativos tempo para se prepararem para um desligamento normal (por exemplo, marcando dados importantes para armazenamento persistente).
 							
-Tipos de EC2
-* EC2-Classic 
-Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
-* EC2-VPC	
-Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
+### Tipos de EC2
+EC2-Classic :
+* Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
+EC2-VPC	:
+* Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
-		
-		Tenancy
-			Existem os segintes tipos de tenancy de instancias :
-			
-				Default 
-					- É uma instancia executada em um hardware é compartilhado por padrão.
-			
-				Dedicated
-					- Sua instância é executada no hardware de um único usuário.
-
-				Host 
-					- Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
+### Tenancy
+Existem os segintes tipos de tenancy de instancias :
+* Default :
+É uma instancia executada em um hardware é compartilhado por padrão.
+* Dedicated
+Sua instância é executada no hardware de um único usuário.
+* Host 
+Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
-			Obs.: Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
+**Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
 		
 		Instancias Dedicadas x Hosts Dedidas
 			+-----------------------------------------------+----------------------+-----------------+
