@@ -146,23 +146,16 @@ Sua instância é executada em um Host dedicado, que é um servidor isolado com 
 			|alocação					|			|		 |
 			+-----------------------------------------------+----------------------+-----------------+
 			
-		Tipos de Instancias
-			Storage Optimized Instances
-				sequential read and write access to very large data sets on local storage. They are optimized to deliver tens of thousands of low-latency, random I/O operations per second (IOPS) to applications.
-			
-			Memory Optimized Instances
-				are designed to deliver fast performance for workloads that process large data sets in memory
-			
-			Compute Optimized Instances
-				are ideal for compute-bound applications that benefit from high-performance processors, such as batch processing workloads and media transcoding.
-			
-			General Purpose Instances
-				They provide a balance of compute, memory, and networking resources, and can be used for a variety of workloads.
-	
-			Obs.: 
-				- Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
-				- Endereço de IP público não é gerenciável, e é ephemeral
-		Placement Group
+### Tipos de Instancias
+* Storage Optimized Instances : Sequential read and write access to very large data sets on local storage. They are optimized to deliver tens of thousands of low-latency, random I/O operations per second (IOPS) to applications.
+* Memory Optimized Instances : Are designed to deliver fast performance for workloads that process large data sets in memory
+* Compute Optimized Instances : Are ideal for compute-bound applications that benefit from high-performance processors, such as batch processing workloads and media transcoding.
+* General Purpose Instances : They provide a balance of compute, memory, and networking resources, and can be used for a variety of workloads.
+**Obs.: **
+    * Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
+    * Endereço de IP público não é gerenciável, e é ephemeral
+
+### Placement Group
 		
 			Cluster
 				Um cluster (ou rack ) de servidores no placement group - Mesma AZ, alta performace, menos disponibilidade (jobs que precisam ser completados rapidamente, como de Big Data)
