@@ -43,17 +43,17 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 					-Transformação de Imagens em Tempo Real
 
 ### Proxy Lamda :
-* Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
+Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
 
 
 ## ECS
 ### Fargate : 
-* O cluster é rodando em cima de uma infraestrurua servelesss, necessidade menor de gerenciamento, menos controle sobre a infraestrurua.
+O cluster é rodando em cima de uma infraestrurua servelesss, necessidade menor de gerenciamento, menos controle sobre a infraestrurua.
 ### EC2 : 
-* O cluster roda em cima de instancia EC2 que você tem a necessidade de gerenciar, e tem portanto mais controle. Para custo mais efetivo pode ser utilizado fleet de instancias spot.
+O cluster roda em cima de instancia EC2 que você tem a necessidade de gerenciar, e tem portanto mais controle. Para custo mais efetivo pode ser utilizado fleet de instancias spot.
 ### Task Definition :
-* Para rodar a sua aplicação no ECS, deve ser criado task definition. Task definition é um json que descreve um ou mais containers (até 10), que formam a aplicação. Ele especifica varios parametros da sua aplicação como qual container deve ser usado, qual porta deve ser aberta para aplicação, qual data volume deve ser usado e assim por diante. A task definition pode rodar uma task individual ou tasks dentro de um serviço. Nesse contexto, um serviço é uma configuração que habilita você rodar e gerenciar um numero especifico de tasks simultaneamente em um cluster.
-### Roles
+Para rodar a sua aplicação no ECS, deve ser criado task definition. Task definition é um json que descreve um ou mais containers (até 10), que formam a aplicação. Ele especifica varios parametros da sua aplicação como qual container deve ser usado, qual porta deve ser aberta para aplicação, qual data volume deve ser usado e assim por diante. A task definition pode rodar uma task individual ou tasks dentro de um serviço. Nesse contexto, um serviço é uma configuração que habilita você rodar e gerenciar um numero especifico de tasks simultaneamente em um cluster.
+### Roles :
 Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
 		
 ## EC2 Instance:
@@ -115,11 +115,11 @@ Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser
 ### Tenancy
 Existem os segintes tipos de tenancy de instancias :
 * Default :
-    * É uma instancia executada em um hardware é compartilhado por padrão.
+É uma instancia executada em um hardware é compartilhado por padrão.
 * Dedicated :
-    * Sua instância é executada no hardware de um único usuário.
+Sua instância é executada no hardware de um único usuário.
 *Host :
-    * Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
+Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
 **Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
 		
