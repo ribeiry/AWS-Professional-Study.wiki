@@ -106,11 +106,8 @@ Opções de Compra de Instancia (do mais caro para o mais barato)
     * pode receber avisos de dois minutos antes que a instâncias sejam encerradas, dando a seus aplicativos tempo para se prepararem para um desligamento normal (por exemplo, marcando dados importantes para armazenamento persistente).
 							
 ### Tipos de EC2
-* **EC2-Classic** :
-* Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
-
-* **EC2-VPC** :
-* Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
+EC2-Classic : * Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
+EC2-VPC : * Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
 ### Tenancy
 Existem os segintes tipos de tenancy de instancias :
