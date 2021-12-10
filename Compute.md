@@ -86,32 +86,31 @@ Conjunto de Spot Instances + (optional) On-Demand Instances
     * region
 
 ### Custos
-            Estados que são cobrados (Instancia reservada) :
-                - stopping
-                - terminated/stoped 
-            Estado que não são cobrados (Outros)
-                - pending
-                - stoped
-                - terminated
+Estados que são cobrados (Instancia reservada) :
+* stopping
+* terminated/stoped 
+Estado que não são cobrados (Outros)
+* pending
+* stoped
+* terminated
 
-			Opções de Compra de Instancia (do mais caro para o mais barato)
-				- Host Dedicada 
-				- On-Demand
-				- Savings Plans (compromisso de uso específico (medido em USD/hora) por um período de um ou três anos) e exitem três tipos : 
-					- Compute Savings Plans (Amazon EC2, AWS Lambda e AWS Fargate), 
-					- EC2 Instance Savings Plans (EC2) 
-					- Amazon SageMaker Savings Plans (Sage Maker)
-				- Reservadas (Exige contrato mínimo de um ou três anos)				
-				- Reservada de Capacidade sob Demanda (Não existe tempo de reservada)				
-				- Spot (a cobrança é feita do valor no momento que ela se inicia, sendo o valor cobrado pelo tempo que ela ficou em execução)
-					Obs.: pode receber avisos de dois minutos antes que a instâncias sejam encerradas, dando a seus aplicativos tempo para se prepararem para um desligamento normal (por exemplo, marcando dados importantes para armazenamento persistente).
+Opções de Compra de Instancia (do mais caro para o mais barato)
+* Host Dedicada 
+* On-Demand
+* Savings Plans (compromisso de uso específico (medido em USD/hora) por um período de um ou três anos) e exitem três tipos : 
+    * Compute Savings Plans (Amazon EC2, AWS Lambda e AWS Fargate), 
+    * EC2 Instance Savings Plans (EC2) 
+    * Amazon SageMaker Savings Plans (Sage Maker)
+* Reservadas (Exige contrato mínimo de um ou três anos)				
+* Reservada de Capacidade sob Demanda (Não existe tempo de reservada)				
+* Spot (a cobrança é feita do valor no momento que ela se inicia, sendo o valor cobrado pelo tempo que ela ficou em execução)
+    * pode receber avisos de dois minutos antes que a instâncias sejam encerradas, dando a seus aplicativos tempo para se prepararem para um desligamento normal (por exemplo, marcando dados importantes para armazenamento persistente).
 							
-		Tipos de EC2
-			EC2-Classic 
-				Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
-		
-			EC2-VPC	
-				Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
+Tipos de EC2
+* EC2-Classic 
+Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
+* EC2-VPC	
+Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
 		
 		Tenancy
