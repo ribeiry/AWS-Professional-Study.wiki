@@ -194,22 +194,25 @@ rapidamente, como de Big Data)
 Não existe limite para número de instancias alocadas, no entanto se ao adicionar uma instancia ocorrer "insufficient capacity error." você deve reiniciar as instancias do placemente group, restartando as instancias podem migra para um hardware que tenha a capacidade para todas as instancias requisitadas.
 	
 ### Métricas:
-Metricas default de EC2 enviadas ao CloudWatch
-				- CPU
-				- Disk
-				- Network
-				- Metadata	
+Metricas default de EC2 enviadas ao CloudWatch : 
 
-			- Configuração padrão : Enviadas a cada 5 minutos.
-			- Configurações Detalhadas : Enviadas a cada 1 minuto.
+* CPU
+* Disk
+* Network
+* Metadata	
+
+Configuração padrão : Enviadas a cada 5 minutos.
+Configurações Detalhadas : Enviadas a cada 1 minuto.
 	
-		Tipos de Virtualização
-			Hypervisor Nitro - https://aws.amazon.com/pt/ec2/nitro/?nc1=h_ls			
-			Hypervisor Xen			
-			Obs.: Com o tempo, todos os tipos de instancias usarão Hypervisor Nitro, hoje dependendo do tipo de plataforma ainda é utilizada Hypervisor Xen.
+### Tipos de Virtualização
+* Hypervisor Nitro - https://aws.amazon.com/pt/ec2/nitro/?nc1=h_ls			
+* Hypervisor Xen			
+
+**Obs.:**
+Com o tempo, todos os tipos de instancias usarão Hypervisor Nitro, hoje dependendo do tipo de plataforma ainda é utilizada Hypervisor Xen.
 	
-		Hosting Instance 
-			- Alteração de hospedagem de instancia pode ser feita via CLI,  SDK ou API. Para alterar hospedagem de intancia já existente é necessário pará-la.
+### Hosting Instance 
+* Alteração de hospedagem de instancia pode ser feita via CLI,  SDK ou API. Para alterar hospedagem de intancia já existente é necessário pará-la.
 	
 		Status da Instancia :
 			Instancias em Stand by : Standby state pode ser usado para realizar atualizações / alterações / solução de problemas, etc., sem que verificações de saúde sejam realizadas ou instâncias de substituição sejam iniciadas.		
