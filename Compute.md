@@ -157,20 +157,15 @@ Sua instância é executada em um Host dedicado, que é um servidor isolado com 
 * Endereço de IP público não é gerenciável, e é ephemeral
 
 ### Placement Group
-		
-			Cluster
-				Um cluster (ou rack ) de servidores no placement group - Mesma AZ, alta performace, menos disponibilidade (jobs que precisam ser completados rapidamente, como de Big Data)
-				
-			Partition
-				Usado em agrupamentos e para sistemas divido entre AZs - Melhor workload distribuído e replicado, mais disponibilidade do que o Cluster (Aplicações que precisam melhorar a disponibilidade)
-				
-			Spread
-				Dividido entre AZs - Instancia separadas, mais disponibilidade, e alta distribuição (HDFS, Kafka) 
+* Cluster : Um cluster (ou rack ) de servidores no placement group - Mesma AZ, alta performace, menos disponibilidade (jobs que precisam ser completados rapidamente, como de Big Data)
+* Partition : Usado em agrupamentos e para sistemas divido entre AZs - Melhor workload distribuído e replicado, mais disponibilidade do que o Cluster (Aplicações que precisam melhorar a disponibilidade)
+* Spread : Dividido entre AZs - Instancia separadas, mais disponibilidade, e alta distribuição (HDFS, Kafka) 
 			
-			Não existe limite para número de instancias alocadas, no entanto se ao adicionar uma instancia ocorrer "insufficient capacity error." você deve reiniciar as instancias do placemente group, restartando as instancias podem migra para um hardware que tenha a capacidade para todas as instancias requisitadas.
+**Obs.:**
+Não existe limite para número de instancias alocadas, no entanto se ao adicionar uma instancia ocorrer "insufficient capacity error." você deve reiniciar as instancias do placemente group, restartando as instancias podem migra para um hardware que tenha a capacidade para todas as instancias requisitadas.
 	
-		Métricas:
-			Metricas default de EC2 enviadas ao CloudWatch
+### Métricas:
+Metricas default de EC2 enviadas ao CloudWatch
 				- CPU
 				- Disk
 				- Network
