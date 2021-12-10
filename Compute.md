@@ -106,19 +106,19 @@ Opções de Compra de Instancia (do mais caro para o mais barato)
     * pode receber avisos de dois minutos antes que a instâncias sejam encerradas, dando a seus aplicativos tempo para se prepararem para um desligamento normal (por exemplo, marcando dados importantes para armazenamento persistente).
 							
 ### Tipos de EC2
-EC2-Classic :
+* **EC2-Classic** :
 * Instancias EC2 que foram utilizadas até 2013, não havia associação com a VPC
 
-EC2-VPC	:
+* **EC2-VPC** :
 * Plataforma de Instancias EC2 após 2013, há associação com a VPC que pode ser Default ou Custom
 		
 ### Tenancy
 Existem os segintes tipos de tenancy de instancias :
-* Default :
+* **Default** :
 É uma instancia executada em um hardware é compartilhado por padrão.
-* Dedicated
+* **Dedicated **:
 Sua instância é executada no hardware de um único usuário.
-* Host 
+* **Host **:
 Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
 **Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
