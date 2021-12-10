@@ -118,32 +118,32 @@ Existem os segintes tipos de tenancy de instancias :
 É uma instancia executada em um hardware é compartilhado por padrão.
 * Dedicated :
 Sua instância é executada no hardware de um único usuário.
-*Host :
+* Host :
 Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
 **Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
 		
 		Instancias Dedicadas x Hosts Dedidas
 			+-----------------------------------------------+----------------------+-----------------+
-			|Caracteristicas 								| Instâncias dedicadas | Hosts dedicados |
+			|Caracteristicas 				| Instâncias dedicadas | Hosts dedicados |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Permite o uso de servidores físicos dedicados |  			Sim		   |  		Sim		 |
+			| Permite o uso de servidores físicos dedicados |	Sim		|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Faturamento por instância (sujeito a uma taxa |			Sim		   |				 |
-			| de 2¬USD por região) 							|  					   |  				 |
+			| Faturamento por instância (sujeito a uma taxa |	Sim		|		 |
+			| de 2¬USD por região) 				|			|		 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Faturamento por host							|  					   |  		Sim		 |
+			| Faturamento por host				|			|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Visibilidade de soquetes, núcleos, IDs de host|  					   |  		Sim		 |
+			| Visibilidade de soquetes, núcleos, IDs de host|			|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Afinidade entre um host e uma instância		|  					   |  		Sim		 |
+			| Afinidade entre um host e uma instância	|			|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Inserção de instância específica				|  					   |  		Sim		 |
+			| Inserção de instância específica		|			|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Inserção de instância automática				|  			Sim		   |  		Sim		 |
+			| Inserção de instância automática		|	Sim		|	Sim	 |
 			+-----------------------------------------------+----------------------+-----------------+
-			| Adicione capacidade usando uma solicitação de |					   |		Sim		 |
-			|alocação										|  					   |				 |
+			| Adicione capacidade usando uma solicitação de |			|	Sim	 |
+			|alocação					|			|		 |
 			+-----------------------------------------------+----------------------+-----------------+
 			
 		Tipos de Instancias
