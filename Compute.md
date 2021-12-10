@@ -212,10 +212,10 @@ Configurações Detalhadas : Enviadas a cada 1 minuto.
 Com o tempo, todos os tipos de instancias usarão Hypervisor Nitro, hoje dependendo do tipo de plataforma ainda é utilizada Hypervisor Xen.
 	
 ### Hosting Instance 
-* Alteração de hospedagem de instancia pode ser feita via CLI,  SDK ou API. Para alterar hospedagem de intancia já existente é necessário pará-la.
+Alteração de hospedagem de instancia pode ser feita via CLI,  SDK ou API. Para alterar hospedagem de intancia já existente é necessário pará-la.
 	
 ### Status da Instancia :
-* Instancias em Stand by : Standby state pode ser usado para realizar atualizações / alterações / solução de problemas, etc., sem que verificações de saúde sejam realizadas ou instâncias de substituição sejam iniciadas.		
+Instancias em Stand by : Standby state pode ser usado para realizar atualizações / alterações / solução de problemas, etc., sem que verificações de saúde sejam realizadas ou instâncias de substituição sejam iniciadas.		
 		
 ### Amazon Machine Image (AMI)
 * Recursos que devem ser copiados manualmente quando copiado um AMI : 
