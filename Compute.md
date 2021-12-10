@@ -46,53 +46,46 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 * Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
 
 
-	ECS
-		- Fargate : O cluster é rodando em cima de uma infraestrurua servelesss, necessidade menor de gerenciamento, menos controle sobre a infraestrurua.
-		- EC2 : O cluster roda em cima de instancia EC2 que você tem a necessidade de gerenciar, e tem portanto mais controle. Para custo mais efetivo pode ser utilizado fleet de instancias spot.
+## ECS
+### Fargate : 
+* O cluster é rodando em cima de uma infraestrurua servelesss, necessidade menor de gerenciamento, menos controle sobre a infraestrurua.
+### EC2 : 
+* O cluster roda em cima de instancia EC2 que você tem a necessidade de gerenciar, e tem portanto mais controle. Para custo mais efetivo pode ser utilizado fleet de instancias spot.
+### Task Definition :
+* Para rodar a sua aplicação no ECS, deve ser criado task definition. Task definition é um json que descreve um ou mais containers (até 10), que formam a aplicação. Ele especifica varios parametros da sua aplicação como qual container deve ser usado, qual porta deve ser aberta para aplicação, qual data volume deve ser usado e assim por diante. A task definition pode rodar uma task individual ou tasks dentro de um serviço. Nesse contexto, um serviço é uma configuração que habilita você rodar e gerenciar um numero especifico de tasks simultaneamente em um cluster.
+### Roles
+Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
 		
-		Task Definition
-			Para rodar a sua aplicação no ECS, deve ser criado task definition. Task definition é um json que descreve um ou mais containers (até 10), que formam a aplicação. Ele especifica varios parametros da sua aplicação como qual container deve ser usado, qual porta deve ser aberta para aplicação, qual data volume deve ser usado e assim por diante.
-			A task definition pode rodar uma task individual ou tasks dentro de um serviço. Nesse contexto, um serviço é uma configuração que habilita você rodar e gerenciar um numero especifico de tasks simultaneamente em um cluster.
+## EC2 Instance:
+*Tipos de Instancia :
+### Spot Instance
+Instancia temporária, útil para trabalhos que podem ser interrompidos.
+* Tipos de Request :
+    * Única : Uma solicitação de Instância spot única permanece ativa até o Amazon EC2 executar a Instância spot, a solicitação expirar ou você cancelar a solicitação.
+    * Persistente : Uma solicitação de Instância spot persistente permanecerá ativa até expirar ou até que você a cancele, mesmo se a solicitação tiver sido atendida.
+### Spot blocks	
+permitem que você solicite instâncias Spot do Amazon EC2 de 1 a 6 horas por vez para evitar ser interrompido enquanto seu trabalho é concluído.
+### Spot Fleets 
+Conjunto de Spot Instances + (optional) On-Demand Instances
+### Documento de identidade da Instancia
+* Cada instancia que é iniciada recebe um documento de identidade com informações sobre a instancia que é exposto através do serviço de Metadados da instancia. Os atributos são :			
+    * devpayProductCodes	
+    * marketplaceProductCodes	
+    * availabilityZone	
+    * privateIp	
+    * version	
+    * instanceId	
+    * billingProducts	
+    * instanceType	
+    * accountId	
+    * imageId	
+    * pendingTime	
+    * architecture	
+    * kernelId	
+    * ramdiskId	
+    * region
 
-		Roles
-			Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
-		
-	EC2 Instance:
-		Spot Instance
-			- Instancia temporária, útil para trabalhos que podem ser interrompidos.
-			
-			- Tipos de Request :
-				Única : 
-					Uma solicitação de Instância spot única permanece ativa até o Amazon EC2 executar a Instância spot, a solicitação expirar ou você cancelar a solicitação.
-				
-				Persistente :
-					Uma solicitação de Instância spot persistente permanecerá ativa até expirar ou até que você a cancele, mesmo se a solicitação tiver sido atendida.
-					
-		Spot blocks	
-			- permitem que você solicite instâncias Spot do Amazon EC2 de 1 a 6 horas por vez para evitar ser interrompido enquanto seu trabalho é concluído.
-		
-		Spot Fleets 
-			- Conjunto de Spot Instances + (optional) On-Demand Instances
-	
-		Documento de identidade da Instancia
-			- Cada instancia que é iniciada recebe um documento de identidade com informações sobre a instancia que é exposto através do serviço de Metadados da instancia. Os atributos são :			
-			devpayProductCodes	
-			marketplaceProductCodes	
-			availabilityZone	
-			privateIp	
-			version	
-			instanceId	
-			billingProducts	
-			instanceType	
-			accountId	
-			imageId	
-			pendingTime	
-			architecture	
-			kernelId	
-			ramdiskId	
-			region
-
-        Custos
+### Custos
             Estados que são cobrados (Instancia reservada) :
                 - stopping
                 - terminated/stoped 
