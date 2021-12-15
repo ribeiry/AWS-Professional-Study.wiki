@@ -176,12 +176,26 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 						
    * Reduced Reduncy 
        * Reduced Reduncy é uma opção de armazenamento com níveis de redundância mais baixos do que o armazenamento padrão do Amazon S3. Utéis para armazenamento de objetos facilmente reproduzidos. No entanto a sua durabilidade é 400 vezes maior que a de uma unidade comum de disco, mas não replica objetos tantas vezes quanto o armazenamento padrão do Amazon S3.
-					
-   * S3 Signed URL					
-       * Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
-       * Tempo de vida limitada
-       * Utilizado quando não é utilizado cloud front para entrega de conteúdo.
-       * Validade default é 3600 segundos, voce pode alterar no parametro --expires-in-time_by_seconds
+
+   * Security
+
+       * Block Public Access :
+
+O S3 Block Public Access fornece quatro configurações. Você pode aplicar essas configurações em qualquer combinação à pontos de acesso individuais, buckets ou contas AWS inteiras. Se você aplicar uma configuração a uma conta, ela aplicará a todos os buckets e pontos de acesso pertencentes a essa conta. Da mesma forma, se você aplicar uma configuração a um bucket, ela se aplicará a todos os pontos de acesso associados a esse bucket. O Amazon S3 não oferece suporte a configurações de bloqueio de acesso público por objeto.
+
+           * IgnorePublicAcls : causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains.
+
+           * BlockPublicAcls : PUT bucket ACL and PUT objects requests are blocked if granting public access.
+
+           * BlockPublicPolicy : Rejects requests to PUT a bucket policy if granting public access.
+
+           * RestrictPublicBuckets : Restricts access to principles in the bucket owners’ AWS account.
+
+       * S3 Signed URL					
+           * Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
+           * Tempo de vida limitada
+           * Utilizado quando não é utilizado cloud front para entrega de conteúdo.
+           * Validade default é 3600 segundos, voce pode alterar no parametro --expires-in-time_by_seconds
 						
    * Event Notification
        * O recurso de notificação do Amazon S3 permite que você receba notificações quando certos eventos acontecem em seu bucket. Para habilitar notificações, você deve primeiro adicionar uma configuração de notificação que identifica os eventos que você deseja que o Amazon S3 publique e os destinos para onde deseja que o Amazon S3 envie as notificações.
