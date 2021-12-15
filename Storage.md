@@ -181,15 +181,23 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 
        * Block Public Access :
 
-O S3 Block Public Access fornece quatro configurações. Você pode aplicar essas configurações em qualquer combinação à pontos de acesso individuais, buckets ou contas AWS inteiras. Se você aplicar uma configuração a uma conta, ela aplicará a todos os buckets e pontos de acesso pertencentes a essa conta. Da mesma forma, se você aplicar uma configuração a um bucket, ela se aplicará a todos os pontos de acesso associados a esse bucket. O Amazon S3 não oferece suporte a configurações de bloqueio de acesso público por objeto.
+           * O S3 Block Public Access fornece quatro configurações. Você pode aplicar essas configurações em qualquer combinação à pontos de acesso individuais, buckets ou contas AWS inteiras. Se você aplicar uma configuração a uma conta, ela aplicará a todos os buckets e pontos de acesso pertencentes a essa conta. Da mesma forma, se você aplicar uma configuração a um bucket, ela se aplicará a todos os pontos de acesso associados a esse bucket. O Amazon S3 não oferece suporte a configurações de bloqueio de acesso público por objeto.
 
-           * IgnorePublicAcls : causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains.
+           * IgnorePublicAcls : 
 
-           * BlockPublicAcls : PUT bucket ACL and PUT objects requests are blocked if granting public access.
+               * causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains.
 
-           * BlockPublicPolicy : Rejects requests to PUT a bucket policy if granting public access.
+           * BlockPublicAcls : 
+               
+               * PUT bucket ACL and PUT objects requests are blocked if granting public access.
 
-           * RestrictPublicBuckets : Restricts access to principles in the bucket owners’ AWS account.
+           * BlockPublicPolicy : 
+
+               * Rejects requests to PUT a bucket policy if granting public access.
+
+           * RestrictPublicBuckets : 
+
+               * Restricts access to principles in the bucket owners’ AWS account.
 
        * S3 Signed URL					
            * Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
