@@ -147,7 +147,12 @@
        * O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
        * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
        * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
-       * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso.
+       * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
+       * Tipos de Lifecicly :
+           * Transition actions—Define : 
+when objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after you created them, or archive objects to the S3 Glacier storage class one year after creating them.There are costs associated with the lifecycle transition requests.
+           * Expiration actions—Define : 
+when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecycle expiration costs depend on when you choose to expire objects.
 					
    * Replication
        * Mantem o metadados do objeto de origem
