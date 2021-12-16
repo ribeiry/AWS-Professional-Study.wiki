@@ -10,6 +10,15 @@ VPC Sharing - O compartilhamento de VPC (parte do Resource Access Manager) permi
 ## AWS Config
 É um serviço totalmente gerenciado que prove uma fonte para inventario de recursos um historico de configuração dos recursos, e notificações de configurações dos recursos de segurança e para compliance. AWS Config automaticamente avalia a alteração na configuração de recursos contra a configuração que você especificou.
 
+### Remediante Noomcompliant
+
+AWS Config permite voce remediar os recursos noncompliant que são avaliado pela AWS Config Rules. AWS Config aplica a remediação usando AWS Systems Manager Automation documents. Esses documentos define que as ações são perfomada ou não compliance AWS recursos são avaliado pelo AWS Config Rules. Voce pode associar SSM documents por usar AWS management Console ou por usar API's.
+AWS Config prover setar a configuração do automação de documentos com remediação de ações. Voce pode também criar e associar automação de customização de documentos com AWS Config Rules.
+
+Para aplicar a remediação de um recurso não compliance, voce pode escolher qualquer ação de remediação voce quer associar de uma lista prepopulada ou criar sua propria ação de remediação customizada usando o SSM document. AWS Config prove uma recomenda lista de ações de remediação no AWS Management Console.
+
+No AWS Management Console, voce pode escolher entre remediações noncompliant automatica ou manual recursos associados por ações de remediações com AWS Config rules. Com todas as ações de remediações, voce pode escolher entre manual ou automatica.
+
 ## License Manager
 License Manager é um serviço que facilita o gerenciamento de licenças de software como Microsoft, SAP, Oracle etc. Fornecendo ontrole e visibilidade sobre o usu das suas licenças permitindo que você limite licenciamento excedentes e reduza o risco de não conformidade. Voce pode economizar custos usando oportunidades como Bring-Your-Own-License (BYOL), ou seja você pode definir suas licenças existentes para uso com recursos na nuvem.
 
