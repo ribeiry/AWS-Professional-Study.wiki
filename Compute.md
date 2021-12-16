@@ -55,7 +55,13 @@ O cluster roda em cima de instancia EC2 que você tem a necessidade de gerenciar
 Para rodar a sua aplicação no ECS, deve ser criado task definition. Task definition é um json que descreve um ou mais containers (até 10), que formam a aplicação. Ele especifica varios parametros da sua aplicação como qual container deve ser usado, qual porta deve ser aberta para aplicação, qual data volume deve ser usado e assim por diante. A task definition pode rodar uma task individual ou tasks dentro de um serviço. Nesse contexto, um serviço é uma configuração que habilita você rodar e gerenciar um numero especifico de tasks simultaneamente em um cluster.
 ### Roles :
 Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
-		
+
+### Cluster Auto Scaling (CAS)
+
+Instancia warm-up define o numero de segundos que tem para que uma instancia nova seja iniciada. Uma vez especificada o tempo de warm-up expira, a instancia contado agregrado a metrica de Auto Scaling Group, e CAS processa junto com a proxima iteração de calculos estimados, o numero de instancias requerida. Isso preve que o ASG pode adicionar mais instancias do que necessário. Antes de iniciar. Antes de iniciar a instancia o tempo de warm-up é setado como default no valor de 3000 segundos. Agora, voce pode especificar uma instancia custom do tempo de warm-up quando voce cria uma nova capacidade  para prover ou atualizar a existencia de um AWS SDK ou CLI, fazendo a escala mais responsiva.
+
+Com CAS a politica de escala do seu ASG é gerenciada por ECS atraves da capacidade de prover. Voce pode configurar a capacidade de prover e habilitar e gerenciar o ASG, reservando o excesso de capacidade do ASG e tambem o gerenciamento de finalização de instancias do ASG.
+
 ## EC2 Instance:
 ### Spot Instance
 Instancia temporária, útil para trabalhos que podem ser interrompidos.
