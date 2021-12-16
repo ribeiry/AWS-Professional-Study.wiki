@@ -172,6 +172,10 @@ Existem os segintes tipos de tenancy de instancias :
 
    They provide a balance of compute, memory, and networking resources, and can be used for a variety of workloads.
 
+### Suporte a instancias Burstable
+* Instancias EC2 burstable consiste em instancias do tipo T4g,T3a e T3, e são  prévias da gereção da instancia do tipo T2.
+* Instancia do tipo T4g são a ultima geração de instancia burstable. Eles prove o melhor preço e performance e prove a voce baixo custo de todas as instancias do tipo EC2. A instancia do tipo T4g são desenvolvido por Arm-base Graviton processador.
+
 **Obs.:**
 * Limite de 20 instancias por região, para cada nova conta. Pode ser requisitado à AWS um formulário para aumento de capacidade.
 * Endereço de IP público não é gerenciável, e é ephemeral
