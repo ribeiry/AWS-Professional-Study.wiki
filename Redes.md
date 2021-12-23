@@ -56,6 +56,41 @@
 * Subnet Privada : Por default, não é acessível através da internet
 * DB Subnet Group : Grupo de subnets (tipicamente privadas) que vc destina a sua instancia de DB, e não tem acesso através da internet, mesmo que o grupo seja de subnets publicas.
 
+## VPN
+* Custumer Gateway : É criado dentro da AWS, mas contém informações sobre o site de terceiros, por exemplo, o endereço IP externo e o tipo de roteamento
+* Vitual Private Gateway : Tem as informações sobre o lado AWS da VPN e conecta um VPC especificado à VPN.			
+* Hardware VPN: É o hardware utilizado dentro do ambiente On-premise para estabelecer conexão com a AWS.
+* Velocidade da VPN que é de 1.25 GBps 
+* Não é recomendado a utilização de VPN como backup de um direct connect com velocidade maior 1GBPs
+
+## Direct Connect
+* Cada Direct Connect pode ser configurado um ou mais virtual Interface (VIF's)
+* Um publico VIF pode permitir voce acessar servicos como S3,EC2 ou DynamoDB
+* Um privado VIF pode permitir voce acessar as VPCs
+* Necessário utilizar o public VIF quando usado IPSec VPN sobre Direct Connect
+* Deve ser usado um IP Publico para um VIF publico e um IP Privado para um VIF privado
+* Necessário implementar o Virtual Private Gateway: https://www.youtube.com/watch?v=dhpTTT6V1So
+* Um VPG é usado para configurar um AWS VPN que você pode usar em combinação com Direct Connect para criptografar todos os dados que atravessam o link Direct Connect. Essa combinação fornece uma conexão privada criptografada por IPsec que também reduz os custos de rede, aumenta a taxa de transferência da largura de banda e fornece uma experiência de rede mais consistente do que as conexões VPN baseadas na Internet.
+* Você pode escolher o local fisico do Direct Connect
+* Voce tem apenas duas opções para escolher de velocidade no direct Connect
+    * 1 Gbps
+    * 10Gbps
+* Direct Connect Locations : A AWS recomenda conectar a partir de vários data centers para redundância de localização física. Ao projetar conexões remotas, considere o uso de fornecedores redundantes de hardware e telecomunicações. Além disso, é uma prática recomendada usar conexões ativas / ativas roteadas dinamicamente para balanceamento de carga automático e failover em conexões de rede redundantes. Provisione capacidade de rede suficiente para garantir que a falha de uma conexão de rede não sobrecarregue e prejudique as conexões redundantes.
+* Como solução de custo mais efetivo para backup ou failover, uma VPN pode ser utilizada com prioridade mais alta no mesmo BGP (Border Gateway Protocol), o Direct Conection sempre terá preferência, a menos que não esteja disponível.
+
+## CloudFront
+* Entrega de conteúdo dinâmico e estático o Edge Location é onde os usuários finais acessam os serviços localizados na AWS. 
+* Eles estão localizados na maioria das principais cidades do mundo e são usados ​​especificamente pelo CloudFront (CDN) para distribuir conteúdo ao usuário final e reduzir a latência.
+* Cache controlado por TTL de 0 segundos até 1 ano
+* Embora não seja o seu propósito, ele também ajuda a evitar ataque DDoS		
+* Origem do conteúdo distribuído pode ser um S3, Instancias EC2, ELB ou Route 53	
+* É possivel efetuar bloqueios de conteudos por pais de origem da requisição, o CloudFront tem a opção de bloqueio geografico, adicionando os paises que não deseja exibir o conteudo em uma black-List;
+    * Uma requisição de origem de um pais que esteja no black-List irá retornar o erro 403(Forbiden), este erro pode ser customizado..
+		- Distribution : É o nome dado ao CDN, que consiste em uma coleção de Edge Location, são dois os tipos :
+			- Web Distribution : Tipicamente usado para websites
+			- RTMP : Usado para streaming de mídia, cuja a origem seja um bucket do S3. (não suportado para URL Assinada)
+		- OAI previne que os usuarios possam visualizar os seus arquivos no S3 por está usando simplesmente uma URL direta para o arquivo. Ao invés de acessar via CloudFront
+
 
 ## Network Access Control List (NACL)
 ### Ephemeral ports
