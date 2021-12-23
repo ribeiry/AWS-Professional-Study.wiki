@@ -86,11 +86,33 @@
 * Origem do conteúdo distribuído pode ser um S3, Instancias EC2, ELB ou Route 53	
 * É possivel efetuar bloqueios de conteudos por pais de origem da requisição, o CloudFront tem a opção de bloqueio geografico, adicionando os paises que não deseja exibir o conteudo em uma black-List;
     * Uma requisição de origem de um pais que esteja no black-List irá retornar o erro 403(Forbiden), este erro pode ser customizado..
-		- Distribution : É o nome dado ao CDN, que consiste em uma coleção de Edge Location, são dois os tipos :
-			- Web Distribution : Tipicamente usado para websites
-			- RTMP : Usado para streaming de mídia, cuja a origem seja um bucket do S3. (não suportado para URL Assinada)
-		- OAI previne que os usuarios possam visualizar os seus arquivos no S3 por está usando simplesmente uma URL direta para o arquivo. Ao invés de acessar via CloudFront
+* Distribution : É o nome dado ao CDN, que consiste em uma coleção de Edge Location, são dois os tipos :
+    * Web Distribution : Tipicamente usado para websites
+    * RTMP : Usado para streaming de mídia, cuja a origem seja um bucket do S3. (não suportado para URL Assinada)
+* OAI previne que os usuarios possam visualizar os seus arquivos no S3 por está usando simplesmente uma URL direta para o arquivo. Ao invés de acessar via CloudFront
 
+# URL Assinada vs Cookies
+* Uma signed URL é para um arquivo individual, (1 URL Assinada = 1 Arquivo), ex.: Um documento, um vídeo, ou um arquivo específico.
+* Um signed cookie é para multiplos arquivos, (1 Cookie assinado = multiplos arquivos), ex.: Uma plataforma que contém diversos vídeos, tutoriais etc
+
+# CloudFront Signed URL vs S3 Pre-Signed URL
+* CloudFront Signed URL:
+    * Permite acesso para um path, independente da origem
+    * Par de chaves de toda a conta apenas o root pode gerenciar
+    * Pode filtrar por IP, Path, data de expiração
+    * Pode permitir uma feature de caching
+* S3 Pre-Signed URL:
+    * Permite a requisição como a própria pessoa que pré-assinou a URL
+    * Usa a chave IAM da assinatura do  IAM Principal
+    * Tempo de vida limitado
+
+## API Gateway 
+		- Não suporta GraphQL
+		- por default já expoem protocolo HTTPS
+		Tipos de Endpoints :
+			Endpoint de API otimizado para bordas - Melhor para clientes distribuídos geograficamente, as solicitações são direcionadas para o ponto de presença (PoP) mais próximo do Cloud Front (É o tipo padrão para API Rest do API Gateway)
+			Endpoints de API regionais - Endpoint destinado normalmente a atender uma região especifica, para um pequeno número de clientes e com alta demanda 
+			Endpoints privados de API - Acesso dentro da mesma VPC usando um intarface endpoint,
 
 ## Network Access Control List (NACL)
 ### Ephemeral ports
