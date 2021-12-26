@@ -50,6 +50,9 @@ Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha n
     1. É tirado um snapshot
     2. A nova DB é restaurada do snapshot na nova AZ
     3. A sincronização é estabelecida entre as duas instancias
+### Cross-Region Read Replicas for Amazon RDS for MySQL
+É possivel criar uma read replica aonde voce pode criar instancias de leitura em outras regiões e master fica em uma unica area.
+
 ## Aurora
 Aurora é um banco de dados relacional construido pela AWS em cima da engine do MySql, que tem performace melhor do que o MySQL devido ao seu desing.
 ### Aurora Serverless
