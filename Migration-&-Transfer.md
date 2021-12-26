@@ -3,6 +3,20 @@ Serviço que provê um local centralizado para discovery, plan e track de migra�
 
 ## DataSync
 Permite copiar milhoes de dados ou arquivos  para a AWS ele permite a migração de dados ativos da sua rede on-premisse para a AWS.
+
+### Use case do DataSync
+
+#### Transferencia de arquivos em direções opostas
+Transferencia de dados em direções opostas permite que workflows para onde o aplicações ativas move entre locações. AWS DataSync não suporta workflows onde multiplas aplicações ativas escrevem no mesmo local no mesmo tempo.Usa passos na seguinte procedimento configura o DataSync para transferir o dado em direções opostas.
+
+#### Usando multiplas tasks para escrever no mesmo Bucket
+
+Em certos use cases, voce pode querer task diferentes para escrever no mesmo bucket. nesses casos, voce pode criar diferentes pastas dentro do bucket para cada uma dessas tasks. Essa abordagem preve conflitos entre tarefas de nome de arquivos, e também meios que voce pode ver diferentes permissões para cada pastas.
+
+#### Permitindo o S3 acessar de uma private VPC endpoint
+Em certos casos, voce pode querer permitir somente o acesso S3 para um private endpoint.
+Em casos, que voce cria um IAM Policy que permite acessar e anexar ao S3. Se voce precisa de uma policy que  restringe sue s3 acessando o DataSync VPC endpoint.
+
 		
 ## DMS - Database Migration Services
 Migração de base de dados entre ambientes On-Premis -> AWS e Vise-Versa
