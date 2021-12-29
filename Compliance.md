@@ -81,3 +81,20 @@ Use ACLs para controlar quais entidades de segurança em outras contas podem ace
 				
 #### Policitas de sessão
 Transmita políticas de sessão avançadas ao usar a AWS CLI ou a API da AWS para assumir uma função ou um usuário federado. As políticas de sessão limitam as permissões que as políticas baseada em identidade do usuário ou função concedem à sessão. As políticas de sessão limitam as permissões para uma sessão criada, mas não concedem permissões.
+
+## Service Catalog
+### Lauch Constraint
+
+Um Lauch Constraint specifica o AWS Identity and Access Management (IAM) role que o AWS Service Catalog assume quando um usuário final inicia um produto. Um IAM Rorle e uma coleção de permissões que um IAM User ou AWS Service pode assumir temporariamente para usar os serviços AWS. 
+
+Launch Constraints aplica para os produtos no portifólio (product-portifolio association). Lauch Constraint não aplica no nível de portifólio ou para um produto entre todos os portifólios. Para associar a launch constraint com todos os produtos em um portifólio, você deve aplicar o lauch constraint para cada produto individualmente.
+
+Sem uma lauch constraint, os usuários finais devem lançar e gerenciar produtos usando suas próprias credenciais de IAM. Para fazer isso, eles devem ter permissões para AWS CloudFormation, serviços da AWS que os produtos usam e AWS Service Catalog. Ao usar uma função de inicialização, você pode limitar as permissões dos usuários finais ao mínimo que eles exigem para aquele produto.
+
+Para criar e atribuir papéis de IAM, você deve ter as seguintes permissões administrativas de IAM:
+
+iam:CreateRole
+iam:PutRolePolicy
+iam:PassRole
+iam:Get*
+iam:List*
