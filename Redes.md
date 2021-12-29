@@ -71,6 +71,7 @@
 * Deve ser usado um IP Publico para um VIF publico e um IP Privado para um VIF privado
 * Necessário implementar o Virtual Private Gateway: https://www.youtube.com/watch?v=dhpTTT6V1So
 * Um VPG é usado para configurar um AWS VPN que você pode usar em combinação com Direct Connect para criptografar todos os dados que atravessam o link Direct Connect. Essa combinação fornece uma conexão privada criptografada por IPsec que também reduz os custos de rede, aumenta a taxa de transferência da largura de banda e fornece uma experiência de rede mais consistente do que as conexões VPN baseadas na Internet.
+* O VPG é anexado a VPC que voce se deseja se conectar o Direct Connect.
 * Você pode escolher o local fisico do Direct Connect
 * Voce tem apenas duas opções para escolher de velocidade no direct Connect
     * 1 Gbps
