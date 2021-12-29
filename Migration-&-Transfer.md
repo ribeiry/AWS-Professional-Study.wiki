@@ -3,6 +3,9 @@ Serviço que provê um local centralizado para discovery, plan e track de migra�
 
 ## DataSync
 Permite copiar milhoes de dados ou arquivos  para a AWS ele permite a migração de dados ativos da sua rede on-premisse para a AWS.
+* Usa criptografia em transito (TLS)
+* Permite o controle de banda
+* Pode ser usado com conexão VPN, Direct Conect ou via Internet
 
 ### Use case do DataSync
 
