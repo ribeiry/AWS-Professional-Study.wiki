@@ -18,7 +18,6 @@ Em certos casos, voce pode querer permitir somente o acesso S3 para um private e
 Em casos, que voce cria um IAM Policy que permite acessar e anexar ao S3. Se voce precisa de uma policy que  restringe sue s3 acessando o DataSync VPC endpoint.
 
 #### Quando usar o DataSync
-Quando escolher o AWS DataSync
 [Quando escolher o AWS DataSync](https://aws.amazon.com/pt/datasync/faqs/#When_to_choose_AWS_DataSync)
 		
 ## DMS - Database Migration Services
