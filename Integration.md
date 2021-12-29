@@ -55,6 +55,14 @@ O Amazon EventBridge é um barramento de eventos serveless que torna mais fácil
 		
 **Obs.: Embora SNS pode ser usado para serviços baseados em eventos, ele não é SaaS e não oferece suporte à integração de serviços de terceiros.**
 
+###  Rules of EventBridges
+
+As regras de entrada corresponde a eventos e envios aos alvos para processamento. Uma unica regra pode enviar um evento para multiplos alvos, qual então roda em paralelo. Regras são baseadas qualquer padrão de evento ou agendado. Um padrão de evento pode defini uma estrutura de evento e campos que correspondem as regras. Regras que são baseadas em um agendamento de performance uma ação que é de intervalo regulares.
+
+Serviços da AWS pode criar e gerenciar uma regra de EventBridge  em sua conta aws que são necessárias para certas funções nesses serviços. Esses são chamados de regras gerenciadas.
+
+Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma policy de IAM que garante permissões que o serviço cria para a regra. Policy de IAM cria desta forma são com escopo estreito com nivel de permissão de recurso que permite a criação apenas para as regras necessárias.
+
 ## Quando usar SNS x SQS x EventBridge
 ### SQS
 * Voce esta olhando por confiança de 1:1 de comunicação assincrona e desacoplar as suas aplicações uma da outra;
