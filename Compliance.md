@@ -1,6 +1,20 @@
 ## AWS Organization
 AWS Organization é um serviço de gerenciamento que permite consolidar multiplas contas em uma só "organization" e gerenciar centralizadamente.
 
+### Consolidated Billing
+
+Você pode usar o recurso de faturamento consolidado no AWS Organizations para consolidar o faturamento e o pagamento de várias contas da Contas da AWS ou da Amazon Internet Services Pvt. Ltd. (AISPL). Toda organização no AWS Organizations tem uma conta de gerenciamento que paga as despesas de todas as contas-membro. Para obter mais informações sobre organizações, consulte o Guia do usuário do AWS Organizations.
+
+O faturamento consolidado tem os seguintes benefícios:
+
+* Uma fatura – Você recebe uma fatura para várias contas.
+
+* Fácil rastreamento – Você pode rastrear as despesas em várias contas e fazer download dos dados combinados de custos e uso.
+
+* Uso combinado – É possível combinar o uso em todas as contas da organização para compartilhar os descontos de preços por volume, os descontos de instância reservada e os Savings Plans. Isso pode resultar em um custo mais baixo para o seu projeto, departamento ou empresa do que com contas independentes individuais. Para obter mais informações, consulte . Descontos por volume.
+
+* Sem taxa extra – O faturamento consolidado é oferecido sem qualquer custo adicional.
+
 ## AWS RAM(Resource Access Managemer)
 Serviço que habilita de uma forma facil e rapida o compartilhamento de recursos AWS com várias contas AWS de sua Organização
 * Você pode compartilhar Transit Gateway, Subnets, Route53, Subnets
