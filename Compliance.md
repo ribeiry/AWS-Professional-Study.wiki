@@ -99,7 +99,7 @@ Transmita políticas de sessão avançadas ao usar a AWS CLI ou a API da AWS par
 ## Service Catalog
 ### Launch Constraint
 
-Um Launch Constraint specifica o AWS Identity and Access Management (IAM) role que o AWS Service Catalog assume quando um usuário final inicia um produto. Um IAM Rorle e uma coleção de permissões que um IAM User ou AWS Service pode assumir temporariamente para usar os serviços AWS. 
+Um Launch Constraint especifica o AWS Identity and Access Management (IAM) role que o AWS Service Catalog assume quando um usuário final inicia um produto. Um IAM Role e uma coleção de permissões que um IAM User ou AWS Service pode assumir temporariamente para usar os serviços AWS. 
 
 Launch Constraints aplica para os produtos no portifólio (product-portifolio association). Lauch Constraint não aplica no nível de portifólio ou para um produto entre todos os portifólios. Para associar a launch constraint com todos os produtos em um portifólio, você deve aplicar o lauch constraint para cada produto individualmente.
 
