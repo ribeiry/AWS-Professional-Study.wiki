@@ -76,8 +76,17 @@
 * Voce tem apenas duas opções para escolher de velocidade no direct Connect
     * 1 Gbps
     * 10Gbps
+    * 100Gbps
 * Direct Connect Locations : A AWS recomenda conectar a partir de vários data centers para redundância de localização física. Ao projetar conexões remotas, considere o uso de fornecedores redundantes de hardware e telecomunicações. Além disso, é uma prática recomendada usar conexões ativas / ativas roteadas dinamicamente para balanceamento de carga automático e failover em conexões de rede redundantes. Provisione capacidade de rede suficiente para garantir que a falha de uma conexão de rede não sobrecarregue e prejudique as conexões redundantes.
 * Como solução de custo mais efetivo para backup ou failover, uma VPN pode ser utilizada com prioridade mais alta no mesmo BGP (Border Gateway Protocol), o Direct Conection sempre terá preferência, a menos que não esteja disponível.
+
+## Direct Connect Gateway
+ Permite a conexão entre VPCs, em multiplas regiões, sobre os seguintes gateways : 
+    * Virtual Private Gateway
+    * Transit Gateway
+
+## Diferença entre Direct Connect Gateway e Transit Gateway
+[Link](https://www.linkedin.com/pulse/saa-takeaways-where-use-different-gateways-when-connecting-alex-chang/)
 
 ## CloudFront
 * Entrega de conteúdo dinâmico e estático o Edge Location é onde os usuários finais acessam os serviços localizados na AWS. 
