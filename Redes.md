@@ -82,9 +82,8 @@
 
 ## Direct Connect Gateway
 Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gateways : 
-
-    * Virtual Private Gateway
-    * Transit Gateway
+* Virtual Private Gateway
+* Transit Gateway
 
 ## Diferença entre Direct Connect Gateway e Transit Gateway
 [Link](https://www.linkedin.com/pulse/saa-takeaways-where-use-different-gateways-when-connecting-alex-chang/)
