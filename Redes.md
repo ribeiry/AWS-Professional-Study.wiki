@@ -81,7 +81,8 @@
 * Como solução de custo mais efetivo para backup ou failover, uma VPN pode ser utilizada com prioridade mais alta no mesmo BGP (Border Gateway Protocol), o Direct Conection sempre terá preferência, a menos que não esteja disponível.
 
 ## Direct Connect Gateway
- Permite a conexão entre VPCs, em multiplas regiões, sobre os seguintes gateways : 
+Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gateways : 
+
     * Virtual Private Gateway
     * Transit Gateway
 
