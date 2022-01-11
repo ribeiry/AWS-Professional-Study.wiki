@@ -96,6 +96,21 @@ Use ACLs para controlar quais entidades de segurança em outras contas podem ace
 #### Policitas de sessão
 Transmita políticas de sessão avançadas ao usar a AWS CLI ou a API da AWS para assumir uma função ou um usuário federado. As políticas de sessão limitam as permissões que as políticas baseada em identidade do usuário ou função concedem à sessão. As políticas de sessão limitam as permissões para uma sessão criada, mas não concedem permissões.
 
+## AWS System Manager ( SSM )
+
+System Manager é um serviço da AWS que você pode usar para visualizar e controlar sua infraestrutura na AWS. Usando o console do Systems Manager, você pode exibir dados operacionais de vários serviços da AWS e automatizar tarefas operacionais nos recursos da AWS. O Systems Manager ajuda você a manter a segurança e a conformidade verificando suas instâncias gerenciadas e gerando relatórios (ou tomando medidas corretivas) sobre quaisquer violações de políticas detectadas.
+
+Uma instância gerenciada é uma máquina que foi configurada para uso com o Systems Manager. O Systems Manager também ajuda você a configurar e manter suas instâncias gerenciadas. Os tipos de máquina compatíveis incluem instâncias do Amazon Elastic Compute Cloud (Amazon EC2), servidores on-premises e máquinas virtuais (VMs), incluindo VMs em outros ambientes de nuvem. Os tipos de sistema operacional com suporte incluem Windows Server, macOS, Raspberry Pi OS (anteriormente Raspbian) e várias distribuições do Linux.
+
+
+### Patch Manager
+
+O Patch Manager, capacibilita o AWS Systems Manager, automatiza o processo de gerenciamento de patchs em nó com com segurança e outros tipos de atualizações. Voce pode usar o Patch Manager para aplicar patchs para ambos sistemas operacionais e aplicações. No windows server, suporte aplicações é limitado para atualizações em nós Linux. Voce pode corrigir frotas de EC2 instancias, ou sua em sua intansica on-primese e virtual machines pelo sistema operacional.
+
+#### AplyPatchBaseline x RunPatchBaseline
+
+A AWS-ApplyPatchBaseline Systems Manager Document( SSM Document) não suporte gerenciamento de nós Linux. Para aplicar patch baselines para Linux, MacOs e  Windows Server gerenciamento de nós, nós recomendamos o SSM documento é AWS-RunPatchBaseline.
+
 ## Service Catalog
 ### Launch Constraint
 
