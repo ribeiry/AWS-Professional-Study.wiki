@@ -6,7 +6,37 @@
        * Você pode especificar volumes de armazenamento de instância apenas ao iniciá-la;
        * Quando você para, hiberna ou encerra uma instância, todos os blocos de armazenamento no armazenamento da instância são redefinidos. Se ela for for reiniciada (intencionalmente ou acidentalmente), os dados no armazenamento de instância persistirão;
 	
-***
+### Instance Store IOPS
+
+Instance Size	|100% Random Read IOPS	|Write IOPS
+----------------|-----------------------|------------
+i3.large	|100,125	        |35,000
+i3.xlarge	|206,250	        |70,000
+i3.2xlarge	|412,500	        |180,000
+i3.4xlarge	|825,000	        |360,000
+i3.8xlarge	|1,650,000	        |720,000
+i3.16xlarge	|3,300,000	        |1,400,000
+i3.metal	|3,300,000	        |1,400,000
+i3en.large	|42,500	                |32,500
+i3en.xlarge	|85,000	                |65,000
+i3en.2xlarge	|170,000	        |130,000
+i3en.3xlarge	|250,000	        |200,000
+i3en.6xlarge	|500,000	        |400,000
+i3en.12xlarge	|1,000,000	        |800,000
+i3en.24xlarge	|2,000,000	        |1,600,000
+i3en.metal	|2,000,000	        |1,600,000
+im4gn.large	|31,250	                |25,000
+im4gn.xlarge	|62,000	                |50,000
+im4gn.2xlarge	|125,000	        |100,000
+im4gn.4xlarge	|250,000	        |200,000
+im4gn.8xlarge	|500,000	        |400,000
+im4gn.16xlarge	|1,000,000	        |800,000
+is4gen.medium	|31,250	                |25,000
+is4gen.large	|62,000	                |50,000
+is4gen.xlarge	|125,000	        |100,000
+is4gen.2xlarge	|250,000	        |200,000
+is4gen.4xlarge	|500,000	        |400,000
+is4gen.8xlarge	|1,000,000	        |800,000
 		
 ## EBS	
    * Criptografia
