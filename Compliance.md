@@ -89,6 +89,18 @@ Use uma política de controle de serviço (SCP) do AWS Organizations para defini
 * SCPs não estarão disponíveis se sua organização tiver habilitado apenas os recursos de faturamento consolidado. 	
 * Não aplicável a conta root
 * Você não pode modificar um SCP que é aplicado a várias UOs em uma UO filha. Deve ser editado em um só lugar
+
+##### Tarefas e entidades não restringidas pelo SCP's
+
+Você não pode usar SCP's para restringir as seguintes tarefas:
+
+* Qualquer ação performada pelo gerenciamento de conta;
+* Qualquer ação performada usando permissões que são anexada para um serviço linked role;
+* Registro de um suporte Enterprise plano para um usuário root;
+* Mudança de nivel de suporte da AWS como usuario root;
+* Prover uma funcionalidade de assinante confiavel para um CloudFront de conteudo privado;
+* Configuração do DNS reverso para um Amazon LightSail servidor de email e instancia EC2 para um usuario raiz;
+* SCP's não afeta nenhum service-linked role. Service-linked roles habilita outro serviço para integrar com AWS Organization e não pode restringi pelo SCP.
 				
 #### Lista de controles de acessos (ACLS)
 Use ACLs para controlar quais entidades de segurança em outras contas podem acessar o recurso ao qual a ACL está anexada. As ACLs são semelhantes às políticas baseadas em recurso, embora sejam o único tipo de política que não usa a estrutura de documento de política JSON. As ACLs são políticas de permissões entre contas que concedem permissões para a entidade principal especificada. As ACLs não podem conceder permissões para entidades na mesma conta.
