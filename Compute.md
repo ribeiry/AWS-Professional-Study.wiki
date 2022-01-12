@@ -137,29 +137,20 @@ Existem os segintes tipos de tenancy de instancias :
     Sua instância é executada em um Host dedicado, que é um servidor isolado com configurações que você pode controlar.
 	
 **Obs.:** Não é possível trocar de Tenancy de instancia de Default para Dedicated, de Default para Host ou vice versa. A troca só é permitida de Dedicated para Host ou Host para Dedicated, e não exige tempo de contrato.
-		
-		Instancias Dedicadas x Hosts Dedidas
-			+-----------------------------------------------+----------------------+-----------------+
-			|Caracteristicas 				| Instâncias dedicadas | Hosts dedicados |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Permite o uso de servidores físicos dedicados |	Sim		|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Faturamento por instância (sujeito a uma taxa |	Sim		|		 |
-			| de 2¬USD por região) 				|			|		 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Faturamento por host				|			|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Visibilidade de soquetes, núcleos, IDs de host|			|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Afinidade entre um host e uma instância	|			|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Inserção de instância específica		|			|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Inserção de instância automática		|	Sim		|	Sim	 |
-			+-----------------------------------------------+----------------------+-----------------+
-			| Adicione capacidade usando uma solicitação de |			|	Sim	 |
-			|alocação					|			|		 |
-			+-----------------------------------------------+----------------------+-----------------+
+
+### Instancias Dedicadas x Hosts Dedicadas
+
+
+Caracteristicas 				                  | Instâncias dedicadas  | Hosts dedicados |
+------------------------------------------------------------------|-----------------------|------------------
+Permite o uso de servidores físicos dedicados                     |	Sim		              |	Sim	            |
+Faturamento por instância (sujeito a uma taxa de 2¬USD por região)|	Sim		              |		            |
+Faturamento por host				                  |			              |	Sim	            |
+Visibilidade de soquetes, núcleos, IDs de host                    |			              |	Sim	            |
+Afinidade entre um host e uma instância	                          |			              |	Sim	            |
+Inserção de instância específica		                  |			              |	Sim	            |
+Inserção de instância automática		                  |	Sim		              |	Sim	            |
+Adicione capacidade usando uma solicitação de alocação            |			              |	Sim	            |
 			
 ### Tipos de Instancias
 * Storage Optimized Instances : 
