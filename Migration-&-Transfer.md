@@ -1,6 +1,15 @@
 ## AWS Migration Hub
 Serviço que provê um local centralizado para discovery, plan e track de migração e modernização;
 
+## SMS (Server Migration Service)
+Recomendamos os clientes que usam no momento o Server Migration Service (SMS) a passar para o Application Migration Service em futuras migrações.
+
+## Application Migration Service
+
+O AWS Application Migration Service (AWS MGN) é o principal serviço de migração recomendado para migrações lift-and-shift para a AWS, simplifica e agiliza sua migração para a nuvem. Ele permite que você perceba rapidamente os benefícios da migração de aplicações para a nuvem sem alterações e com o mínimo de tempo de inatividade. 
+
+Com o AWS Application Migration Service, você pode migrar suas aplicações da infraestrutura física, do VMware vSphere, do Microsoft Hyper-V, do Amazon Elastic Compute Cloud (AmazonEC2), da Amazon Virtual Private Cloud (Amazon VPC) e de outras nuvens para a AWS. 
+
 ## DataSync
 Permite copiar milhoes de dados ou arquivos  para a AWS ele permite a migração de dados ativos da sua rede on-premisse para a AWS.
 * Usa criptografia em transito (TLS)
