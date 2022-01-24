@@ -75,13 +75,7 @@ Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguin
 
 ## RTO e RPO
 
-Feature	RPO (approximate)	RTO (approximate)
-Amazon RDS Multi-AZ	0	1–2 Minutes
-Read replica promotion (in-Region)	Minutes	< 5 Minutes
-PITR (in-Region) using automated backups	5 Minutes	Minutes–Hours
-PITR (cross-Region) using automated backups	6–20 Minutes	Minutes–Hours
-Snapshot restore	Hours	Minutes–Hours
-
+[RTO e RPO](https://aws.amazon.com/blogs/database/managed-disaster-recovery-with-amazon-rds-for-sql-server-using-cross-region-automated-backups/)
 
 ## DynamoDb
 DynamoDb é um banco de dados NoSQL do tipo chave valor, algumas curiosidades sobre o DynamoDb:
