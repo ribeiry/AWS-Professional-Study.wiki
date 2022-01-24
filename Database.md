@@ -72,6 +72,17 @@ Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguin
 			
     * Built-in Reader
 		Built-in Reader é o endpoint de leitura que balanceia a carga de leitura entre as Read Réplicas do cluster aurora, caso não haja Read Replicas definidas esse endpoint passa a consumir os dados da Instancia primária. 
+
+## RTO e RPO
+
+Feature	RPO (approximate)	RTO (approximate)
+Amazon RDS Multi-AZ	0	1–2 Minutes
+Read replica promotion (in-Region)	Minutes	< 5 Minutes
+PITR (in-Region) using automated backups	5 Minutes	Minutes–Hours
+PITR (cross-Region) using automated backups	6–20 Minutes	Minutes–Hours
+Snapshot restore	Hours	Minutes–Hours
+
+
 ## DynamoDb
 DynamoDb é um banco de dados NoSQL do tipo chave valor, algumas curiosidades sobre o DynamoDb:
 * O consumo de throughput units e gargalos de IO é medido em termo de carga em cada partição
