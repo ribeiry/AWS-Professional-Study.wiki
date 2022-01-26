@@ -31,12 +31,12 @@ Obs.: ALB não pode usar EC2 based health checks
 ### Network Load Balancer
 - Decisão de roteamento na camada de transporte (TCP, UDP e SSL)
 - Cross - Zone Laod Balancing desabilitado por default, pode ser habilitado
-#### Tipos de Roteamento: 
+#### Tipos de Roteamento
 - flow hash routing algorithm
 - dynamic host port mapping
 Obs.:  Não tem weidght
 
-#### Tipos de Target Group :
+#### Tipos de Target Group
 - Instance ID
 - Endereço de IP
 - ALB	
