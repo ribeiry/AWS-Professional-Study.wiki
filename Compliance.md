@@ -80,6 +80,9 @@ São documentos em json que voce anexa a um recurso, como por exemplo em um buck
 					
 #### Limites de permissões do IAM (Permissions boundaries)
 Essa politica defini o numero maximo de permissões que as politicas baseadas em identidade podem conceder a uma identidade, mas nao concede permissões.Os limites de permissões não definem o numero maximo de permissões que uma politica baseada em recurso pode conceder a uma entidade.
+
+#### Políticas baseadas em identidade com limites
+As políticas baseadas em identidade são políticas em linha ou gerenciadas que são anexadas a um usuário, grupo de usuários ou função. As políticas baseadas em identidade concedem permissão para a entidade, e os limites de permissões limitam essas permissões. As permissões efetivas são a interseção de ambos os tipos de política. Uma negação explícita em qualquer uma dessas políticas substitui a permissão.
 				
 #### Politicas de SCP's
 Use uma política de controle de serviço (SCP) do AWS Organizations para definir o número máximo de permissões para os membros da conta de uma organização ou unidade organizacional (UO). As SCPs limitam as permissões que as políticas baseadas em identidade ou políticas baseadas em recurso concedem a entidades (usuários ou funções) dentro da conta, mas não concedem permissões.
@@ -105,7 +108,7 @@ Você não pode usar SCP's para restringir as seguintes tarefas:
 #### Lista de controles de acessos (ACLS)
 Use ACLs para controlar quais entidades de segurança em outras contas podem acessar o recurso ao qual a ACL está anexada. As ACLs são semelhantes às políticas baseadas em recurso, embora sejam o único tipo de política que não usa a estrutura de documento de política JSON. As ACLs são políticas de permissões entre contas que concedem permissões para a entidade principal especificada. As ACLs não podem conceder permissões para entidades na mesma conta.
 				
-#### Policitas de sessão
+#### Politicas de sessão
 Transmita políticas de sessão avançadas ao usar a AWS CLI ou a API da AWS para assumir uma função ou um usuário federado. As políticas de sessão limitam as permissões que as políticas baseada em identidade do usuário ou função concedem à sessão. As políticas de sessão limitam as permissões para uma sessão criada, mas não concedem permissões.
 
 ## AWS System Manager ( SSM )
