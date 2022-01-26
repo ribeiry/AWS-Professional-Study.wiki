@@ -1,12 +1,12 @@
 ## Auto Scaling Group
 Serviço que ajuda a manter a disponibilidade do aplicativo e permite adicionar ou remover automaticamente instâncias EC2 de acordo com as condições que você definir. 
-### Launch Configuration (Legado) : 
+### Launch Configuration (Legado) 
 A launch configuration é um template usado para criar uma nova instancia de EC2 e inclui parametros como familia de isntancias , tipo de instancias, AMI, Key Pair e security group.
 Ao definir uma nova AMI um novo Launch Configuration precisa ser criado e o ASG precisa ser atualizado.
 ### Launch Template (Atual) 
 Armazena configurações de instancia (imagem, tipo etc.), para uso via Console, SDK ou CLI. Permite que você tenha várias versões de um modelo. Os modelos de inicialização oferecem suporte a uma combinação de instâncias On-Demand e Spot e, graças ao ASG, temos recursos de escalonamento automático.
 É possivel adicionar instancias EC2 executando em um Auto Scaling Group, desde que estejam na mesma AZ
-### Serviços que o ASG estão incluídos:
+### Serviços que o ASG estão incluídos
 - Amazon EC2 (known as Amazon EC2 Auto Scaling).
 - Amazon ECS.
 - Amazon DynamoDB.
@@ -22,7 +22,7 @@ Obs.: Por Default encerra a AZ que tem maior quantidade para que a carga fique b
 					
 ### Customizada
 Pode ser customizada politicas de encerramento como (OldestInstance, NewestInstance, ClosestToNextInstanceHour etc.)
-### Tipos de Scaling :
+### Tipos de Scaling
 - Scheduled Scaling : Escala conforme agendado			
 - Dynamic Scaling : Escala em resposta a carga do sistema 		
 ### Tipos
