@@ -54,4 +54,51 @@ Obs.:  Não tem weidght
 
 ### Connection Drainning
 Para garantir que um Elastic Load Balancer pare de enviar solicitações para instâncias que estão cancelando o registro ou não íntegras enquanto mantém as conexões existentes abertas, use a redução da conexão. Isso permite que o balanceador de carga conclua as solicitações em andamento feitas para instâncias que estão cancelando o registro ou não íntegras. O valor de tempo limite máximo pode ser definido entre 1 e 3.600 segundos (o padrão é 300 segundos). Quando o limite de tempo máximo é atingido, o balanceador de carga fecha à força as conexões com a instância de cancelamento de registro.
-	
+
+## Route 53
+- Serviço Universal
+- O Route53 suporta DNSSEC para a proteção de man in the midle attack o DNSSEC é a necessidade de validacao do certificados https
+- Diferença entre CNAME e Alias Record
+### CNAME 
+Redirecionamento entre DNSs, não utilizado no Zone Apex
+### Alias Record 
+Utilizado para direcionamento de domínios, na Zone Apex
+Nativo Health Check
+### Zone Apex
+Raiz do domínio, ex.: www.minhamarca.com
+### DNS para uso interno
+- Route 53 tem features de segurança que impede que DNS Interno seja acessado por recursos externos 
+### Tipos de DNS records suportados pelo Route53 usado pelo Alias Record
+- A (address record)
+- AAAA (IPv6 address record)
+- CNAME (canonical name record)
+- CAA (certification authority authorization)
+- MX (mail exchange record)
+- NAPTR (name authority pointer record)
+- NS (name server record)
+- PTR (pointer record)
+- SOA (start of authority record)
+- SPF (sender policy framework)
+- SRV (service locator)
+- TXT (text record)
+				
+### Configuração de Multi Regions
+- Ativo-Ativo
+Mantém todas as regiões ativas ao mesmo tempo, e não é possível ter recursos primários e secundários
+- Ativo-Passivo
+Mantém uma região ativas e demais em stand by, nesse caso é possível utilizar recursos primários e secundários.
+				
+### Hosted Zone	
+Hosted zone é um contêiner para registros, e os registros contêm informações sobre como você deseja rotear o tráfego para um domínio específico, como example.com e seus subdomínios (acme.example.com, zenith.example.com). Uma hosted zone e o domínio correspondente têm o mesmo nome. Existem dois tipos de hosted zone:
+			
+#### Public Hosted Zone	
+- Contêm registros que especificam como você deseja rotear o tráfego na Internet.
+#### Privated Hosted Zone
+- Contêm registros que especificam como você deseja rotear o tráfego em um Amazon VPC.
+Obs.: Habilitada por default quando utilizado VPC interface endpointSecret Manager
+			
+			
+## Triade de serviços escaláveis
+- ELB
+- CloudWatch
+- AutoScaling Group
