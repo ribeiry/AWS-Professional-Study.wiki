@@ -34,15 +34,31 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
     * latency per request, 
     * number of requests resulting in an error.
 * Lambda pode acessar recursos em uma subnete privada de uma VPC. Para habilitar o suporte a VPC, você precisa especificar uma ou mais subnets em um único VPC e um grupo de segurança como parte da configuração da função.
-			-Lambda Edge
-				-Lambda que fica deployado nas Edge location
-				-Trabalha junto com o CloudFormation
-				-Pode ser usada em diversos cenarios como:
-					-Autenticação e Autorização de usuarios;
-					-SEO
-					-Transformação de Imagens em Tempo Real
+#### Lambda Edge
+- Lambda que fica deployado nas Edge location
+- Trabalha junto com o CloudFormation
+- Pode ser usada em diversos cenarios como:
+- Autenticação e Autorização de usuarios;
+- SEO
+- Transformação de Imagens em Tempo Real
 
-### Proxy Lamda :
+#### AWS Lambda Alias
+
+- Alias são pontos de versões do Lambda
+- Alias são mutaveis
+- Voce pode definir Alias para o ambiente do qual aquele Lambda pertence
+- Através do Alias você pode definir uma estratrégia de deployment blue/green ou até canary release
+
+#### AWS Lambda HardLimit
+- 128M até 3G de RAM
+- CPU não pode ser setado manualmente, apartir de 1.5 GB de RAM voce ja tem 2vCPU
+- Tempo de resposta maximo de 15 minutos
+- Concorrencia máxima de 1000
+- /tmp no maximo de 512 MB
+- 
+
+
+#### Proxy Lambda :
 Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
 
 
