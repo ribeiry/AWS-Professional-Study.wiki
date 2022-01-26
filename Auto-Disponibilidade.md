@@ -1,4 +1,4 @@
-## Auto Scaling Group:
+## Auto Scaling Group
 Serviço que ajuda a manter a disponibilidade do aplicativo e permite adicionar ou remover automaticamente instâncias EC2 de acordo com as condições que você definir. 
 ### Launch Configuration (Legado) : 
 A launch configuration é um template usado para criar uma nova instancia de EC2 e inclui parametros como familia de isntancias , tipo de instancias, AMI, Key Pair e security group.
