@@ -48,14 +48,11 @@ Um recurso do AWS Auto Scaling usa aprendizado de máquina para agendar o númer
 - Voce tem habilidade para performar passos extras antes da instancia terminar o serviço (Status Terminating:Wait)
 - Um lifeciclye hooks tem até 1hr para efetuar todos os processos
 		
-		+───────────────────────────────+───────────────────────────+──────────────────────────+
-		| Launch Configuration Tenancy  | VPC Tenancy = Default     | VPC Tenancy = Dedicated  |
-		+───────────────────────────────+───────────────────────────+──────────────────────────+
-		| Not Especified                | Shared Tenancy instances  | Dedicated Instances      |
-		| Default                       | Shared Tenancy  instances | Dedicated Instances      |
-		| Dedicated                     | Dedicated Instances       | Dedicated Instances      |
-		+───────────────────────────────+───────────────────────────+──────────────────────────+
-			
+Launch Configuration Tenancy  | VPC Tenancy = Default     | VPC Tenancy = Dedicated |
+------------------------------|---------------------------|-------------------------|
+Not Especified                | Shared Tenancy instances  | Dedicated Instances     |
+Default                       | Shared Tenancy  instances | Dedicated Instances     |
+Dedicated                     | Dedicated Instances       | Dedicated Instances     |
 
 ## ELB
 ### Cross-Zone Load Balancing
