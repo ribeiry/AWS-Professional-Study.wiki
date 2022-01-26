@@ -1,3 +1,62 @@
+## Auto Scaling Group:
+Serviço que ajuda a manter a disponibilidade do aplicativo e permite adicionar ou remover automaticamente instâncias EC2 de acordo com as condições que você definir. 
+### Launch Configuration (Legado) : 
+A launch configuration é um template usado para criar uma nova instancia de EC2 e inclui parametros como familia de isntancias , tipo de instancias, AMI, Key Pair e security group.
+Ao definir uma nova AMI um novo Launch Configuration precisa ser criado e o ASG precisa ser atualizado.
+### Launch Template (Atual) 
+Armazena configurações de instancia (imagem, tipo etc.), para uso via Console, SDK ou CLI. Permite que você tenha várias versões de um modelo. Os modelos de inicialização oferecem suporte a uma combinação de instâncias On-Demand e Spot e, graças ao ASG, temos recursos de escalonamento automático.
+É possivel adicionar instancias EC2 executando em um Auto Scaling Group, desde que estejam na mesma AZ
+### Serviços que o ASG estão incluídos:
+- Amazon EC2 (known as Amazon EC2 Auto Scaling).
+- Amazon ECS.
+- Amazon DynamoDB.
+- Amazon Aurora.
+Como funciona : O ASG executará três funções principais para automatizar o gerenciamento de frotas para instâncias do EC2:
+### Monitore a integridade das instâncias em execução
+O ASG realiza periodicamente verificações de integridade para identificar quaisquer instâncias corrompidas.
+### Substitua instâncias comprometidas automaticamente
+Quando uma instância comprometida falha em uma verificação de integridade, o ASG a encerra automaticamente e a substitui por uma nova. Essa nova instancia passa a fazer parte do target do ELB
+### Equilibre a capacidade entre as zonas de disponibilidade
+O Auto Scaling do Amazon EC2 pode fazer o rebalanceamento automático de instâncias entre zonas. Ele sempre lança novas instâncias para que elas sejam equilibradas entre as diferentes zonas da maneira mais uniforme possível
+Obs.: Por Default encerra a AZ que tem maior quantidade para que a carga fique balanceada entre as AZs e a que está mais próxima da próxima hora de cobrança (se nenhuma politica customizada de encerramento for encontrada)
+					
+### Customizada
+Pode ser customizada politicas de encerramento como (OldestInstance, NewestInstance, ClosestToNextInstanceHour etc.)
+### Tipos de Scaling :
+- Scheduled Scaling : Escala conforme agendado			
+- Dynamic Scaling : Escala em resposta a carga do sistema 		
+### Tipos
+#### Target tracking scaling 
+Aumenta ou reduz a capacidade atual do grupo com base em um valor de destino para uma métrica específica. Isso é semelhante à forma como o termostato mantém a temperatura da sua casa, ou seja, você seleciona uma temperatura, e o termostato faz o resto.
+#### Step scaling
+Aumenta ou reduz a capacidade atual do grupo com base em um conjunto de ajustes de escalabilidade, conhecidos como ajustes em etapas, que variam com base no tamanho da violação do alarme.
+#### Simple scaling 
+Aumenta ou reduz a capacidade atual do grupo com base em um único ajuste da escalabilidade ex. (se CPU < 40 = Diminui, se CPU > 60% = aumenta).			
+### Preditivo 
+Um recurso do AWS Auto Scaling usa aprendizado de máquina para agendar o número certo de instâncias EC2 em antecipação às mudanças de tráfego que se aproximam
+						
+### Proteção contra encerramento 
+- Protege uma instancia ou um grupo de instancia de encerrarmento pelo ASG.	
+- Ao encerrar um Auto Scaling Group, as instancias associadas a ele também são encerradas.
+- O valor padrão de cooldown é de 300 segundos. É uma definição configurável para o seu grupo Auto Scaling
+### Target ASG (Health Check)
+- EC2 Instance health status
+- Elastic Load Balancing (ELB) Health Checks
+- Custom Health Checks
+### Auto Scaling Group Lifecycle Hooks
+- Voce tem habilidade para performar passos extras antes da instancia ir para o inicio do serviço(Status Pending:Wait)
+- Voce tem habilidade para performar passos extras antes da instancia terminar o serviço (Status Terminating:Wait)
+- Um lifeciclye hooks tem até 1hr para efetuar todos os processos
+		
+		+───────────────────────────────+───────────────────────────+──────────────────────────+
+		| Launch Configuration Tenancy  | VPC Tenancy = Default     | VPC Tenancy = Dedicated  |
+		+───────────────────────────────+───────────────────────────+──────────────────────────+
+		| Not Especified                | Shared Tenancy instances  | Dedicated Instances      |
+		| Default                       | Shared Tenancy  instances | Dedicated Instances      |
+		| Dedicated                     | Dedicated Instances       | Dedicated Instances      |
+		+───────────────────────────────+───────────────────────────+──────────────────────────+
+			
+
 ## ELB
 ### Cross-Zone Load Balancing
 Habilitado
