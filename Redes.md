@@ -45,6 +45,9 @@
 * Egress-Only (Somente saída) -  IG somente saída é um componente da VPC horizontalmente escalado, redundante e altamente disponível que permite a comunicação de saída pela IPv6 das instancias na VPC para internet e impede a Internet de iniciar uma conexão IPv6 com suas instancias. 
 * Obs.: Para habilitar a comunicação Egress-Only (somente saída pela IPv4), use um NAT gatway
 
+### VPC Egress Only
+* Para centralizar, criamos uma VPC de saída na conta de serviços de rede e roteamos todo o tráfego de saída das VPCs spoke por meio de um NAT Gateway localizado nessa VPC, aproveitando o Transit Gateway
+
 ### VPC Flow Logs
 * Útil para diagnóstico de restrição de Security Groups, identificar trafego de entrada e saída, O VPC Flow Logs é um recurso Aplicável ao nível de Interface de Rede, Subnet ou VPC. Seus logs podem ser enviados para o S3 ou CloudWatch para posterior análise
 
