@@ -152,7 +152,12 @@ Hosted zone é um contêiner para registros, e os registros contêm informaçõe
 #### Privated Hosted Zone
 - Contêm registros que especificam como você deseja rotear o tráfego em um Amazon VPC.
 Obs.: Habilitada por default quando utilizado VPC interface endpointSecret Manager
-			
+
+### DNS RESOLVER
+O console do Route 53 Resolver inclui um assistente que orienta você durante as etapas a seguir para começar a usar o Resolver:
+Crie endpoints: de entrada, de saída ou ambos.
+Para endpoints de saída, crie uma ou mais regras de encaminhamento, que especificam os nomes de domínio para os quais você deseja rotear consultas de DNS para sua rede.
+Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.			
 			
 ## Triade de serviços escaláveis
 - ELB
