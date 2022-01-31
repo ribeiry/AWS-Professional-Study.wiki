@@ -114,6 +114,7 @@ Para garantir que um Elastic Load Balancer pare de enviar solicitações para in
 ## Route 53
 - Serviço Universal
 - O Route53 suporta DNSSEC para a proteção de man in the midle attack o DNSSEC é a necessidade de validacao do certificados https
+- No Route 53, você está limitado (por padrão) a cinco solicitações por segundo por conta AWS
 - Diferença entre CNAME e Alias Record
 ### CNAME 
 Redirecionamento entre DNSs, não utilizado no Zone Apex
