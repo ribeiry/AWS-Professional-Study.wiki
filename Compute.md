@@ -36,11 +36,12 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 * Lambda pode acessar recursos em uma subnete privada de uma VPC. Para habilitar o suporte a VPC, você precisa especificar uma ou mais subnets em um único VPC e um grupo de segurança como parte da configuração da função.
 #### Lambda Edge
 - Lambda que fica deployado nas Edge location
-- Trabalha junto com o CloudFormation
+- Trabalha junto com o CloudFront
 - Pode ser usada em diversos cenarios como:
-- Autenticação e Autorização de usuarios;
-- SEO
-- Transformação de Imagens em Tempo Real
+    - Customização de request
+    - Autenticação e Autorização de usuarios;
+    - SEO
+    - Transformação de Imagens em Tempo Real
 
 #### AWS Lambda Alias
 
