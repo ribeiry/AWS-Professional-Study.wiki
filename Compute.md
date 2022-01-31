@@ -8,6 +8,11 @@ Desktop Virtual AWS
 Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicação para efetuar o stream da aplicação.
 
 ## CDK
+
+The AWS CDK is a software development framework for defining cloud infrastructure in code and provisioning it through AWS CloudFormation. You can use the AWS CDK to define your cloud resources in a familiar programming language. The AWS CDK supports TypeScript, JavaScript, Python, Java, and C#/.Net.
+
+Developers can use one of the supported programming languages to define reusable cloud components known as Constructs.
+
 [CDK](https://docs.aws.amazon.com/cdk/v2/guide/home.html)
 	
 ## Elastic BeanStalk
