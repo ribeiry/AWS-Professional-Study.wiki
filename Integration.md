@@ -59,7 +59,7 @@ O Amazon EventBridge é um barramento de eventos serveless que torna mais fácil
 
 ###  Rules of EventBridges
 
-As regras de entrada corresponde a eventos e envios aos alvos para processamento. Uma unica regra pode enviar um evento para multiplos alvos, qual então roda em paralelo. Regras são baseadas qualquer padrão de evento ou agendado. Um padrão de evento pode defini uma estrutura de evento e campos que correspondem as regras. Regras que são baseadas em um agendamento de performance uma ação que é de intervalo regulares.
+As regras de entrada corresponde a eventos e envios aos alvos para processamento. Uma unica regra pode enviar um evento para multiplos alvos, qual então roda em paralelo. Regras são baseadas qualquer padrão de evento ou agendado. Um padrão de evento pode definir uma estrutura de evento e campos que correspondem as regras. Regras que são baseadas em um agendamento de performance uma ação que é de intervalo regulares.
 
 Serviços da AWS pode criar e gerenciar uma regra de EventBridge  em sua conta aws que são necessárias para certas funções nesses serviços. Esses são chamados de regras gerenciadas.
 
