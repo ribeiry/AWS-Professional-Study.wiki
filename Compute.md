@@ -6,6 +6,9 @@ Desktop Virtual AWS
 	
 ## Appstream
 Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicação para efetuar o stream da aplicação.
+
+## CDK
+[CDK](https://docs.aws.amazon.com/cdk/v2/guide/home.html)
 	
 ## Elastic BeanStalk
 * Características do Serviço :
