@@ -47,7 +47,7 @@ Conditions
 			
 ### Utilização
 * WAF pode ser utilizado em ALB, API Gateway e CloudFront
-
+* WAF não pode ser configurado para engatilhar diretamente uma função Lambda
 
 ## STS 
 AWS Security Token Service (AWS STS) é um serviço que habilita a sua requisição temporaria. 
