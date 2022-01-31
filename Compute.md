@@ -18,6 +18,9 @@ Stream de uma aplicação de Desktop. Voce instala no desktop que tem a aplicaç
         * Ambiente
     * Suporte ao Docker
 
+* Deployment :
+  With AWS Elastic Beanstalk you can perform a blue/green deployment, where you deploy the new version to a separate environment, and then swap CNAMEs of the two environments to redirect traffic to the new version instant
+
 ## Serveless
 A computação 'sem servidor' não consiste em eliminar servidores, mas em transferir a maior parte da responsabilidade pela infraestrutura e operação da infraestrutura para um fornecedor, para que você possa se concentrar mais nos serviços de negócios.
 	
