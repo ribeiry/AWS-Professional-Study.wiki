@@ -121,12 +121,21 @@ Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gat
     * Tempo de vida limitado
 
 ## API Gateway 
-		- Não suporta GraphQL
-		- por default já expoem protocolo HTTPS
-		Tipos de Endpoints :
-			Endpoint de API otimizado para bordas - Melhor para clientes distribuídos geograficamente, as solicitações são direcionadas para o ponto de presença (PoP) mais próximo do Cloud Front (É o tipo padrão para API Rest do API Gateway)
-			Endpoints de API regionais - Endpoint destinado normalmente a atender uma região especifica, para um pequeno número de clientes e com alta demanda 
-			Endpoints privados de API - Acesso dentro da mesma VPC usando um intarface endpoint,
+* Características do serviço :
+    * Não suporta GraphQL
+    * por default já expoem protocolo HTTPS
+    * Tipos de Endpoints :
+        * Endpoint de API otimizado para bordas - Melhor para clientes distribuídos geograficamente, as solicitações são direcionadas para o ponto de presença (PoP) mais próximo do Cloud Front (É o tipo padrão para API Rest do API Gateway)
+        * Endpoints de API regionais - Endpoint destinado normalmente a atender uma região especifica, para um pequeno número de clientes e com alta demanda 
+        * Endpoints privados de API - Acesso dentro da mesma VPC usando um intarface endpoint,
+
+### API Gateway - Web Socket 
+
+In API Gateway you can create a WebSocket API as a stateful frontend for an AWS service (such as Lambda or DynamoDB) or for an HTTP endpoint. The WebSocket API invokes your backend based on the content of the messages it receives from client apps.
+
+Unlike a REST API, which receives and responds to requests, a WebSocket API supports two-way communication between client apps and your backend. The backend can send callback messages to connected clients.
+
+In your WebSocket API, incoming JSON messages are directed to backend integrations based on routes that you configure. (Non-JSON messages are directed to a $default route that you configure.)
 
 ## Network Access Control List (NACL)
 ### Ephemeral ports
