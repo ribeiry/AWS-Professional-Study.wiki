@@ -277,16 +277,15 @@ Opsworks é um serviço de gerenciamento de configurações de instancias gerenc
 				
 * São três tipos :
     * OpsWorks for Chef Automate : 
-
-Serviço de gerenciamento de configuração que hospeda o Chef Automate (Se vc já for usuário do Chef, escolha o AWS OpsWorks for Chef Automate)
+        * Serviço de gerenciamento de configuração que hospeda o Chef Automate (Se vc já for usuário do Chef, escolha o AWS OpsWorks for Chef Automate)
 					
     * OpsWorks for Puppet Enterprise : 
-
-Serviço de gerenciamento de configuração que hospeda o Chef Puppet (Se vc já for usuário do Chef, escolha o AWS OpsWorks for Chef Puppet)
-				
+        * Serviço de gerenciamento de configuração que hospeda o Chef Puppet (Se vc já for usuário do Chef, escolha o AWS OpsWorks for Chef Puppet)
     * OpsWorks Stacks : 
+        * Serviço de gerenciamento de aplicativos e servidores, com o OpsWorks Stacks você pode modelar o aplicativo como um stack contendo várias layers, como balanceamento de carga e servidor de aplicativo em cada camada, provisionar instancias EC2, habilitar escalabilidade e configurar instancias com receitas do Chef usando o  Chef Solo
 
-Serviço de gerenciamento de aplicativos e servidores, com o OpsWorks Stacks você pode modelar o aplicativo como um stack contendo várias layers, como balanceamento de carga e servidor de aplicativo em cada camada, provisionar instancias EC2, habilitar escalabilidade e configurar instancias com receitas do Chef usando o  Chef Solo
+* Características do serviço : 
+    * A Canary deployment is not supported by AWS OpsWorks. Only Blue/Green
 	
 ### DML
 Amazon Data Lifecycle Manager (Amazon DLM) para automatizar a criação, retenção e exclusão de instantâneos tirados para fazer backup de seus volumes do Amazon EBS. Automatizar o gerenciamento de instantâneos ajuda você a:
