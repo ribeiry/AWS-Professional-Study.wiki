@@ -3,7 +3,7 @@ No CodeBuild você pode usar o Amazon S3 como um source provider
 
 ## CloudFormation
 Responsavel por criar Infra como código	na AWS
-### Atributos :			
+### Atributos 			
 * cf-init
 Usado para instalação de pacotes, escrita de arquivos etc.
 * cf-hup
@@ -36,4 +36,10 @@ AWS CloudFormation StackSet extends the functionality of stacks by enabling you 
 ### Funções Intrícicas
 O AWS CloudFormation fornece várias funções internas que ajudam você a gerenciar as stacks. Use funções intrínsecas nos modelos para atribuir valores às propriedades que não estão disponíveis até o runtime.
 Você só pode usar funções intrínsecas em partes específicas de um modelo. Atualmente, você pode usar funções intrínsecas em propriedades de resources, outputs, metadata attributes, e update policy attributes. Você também pode usar funções intrínsecas para criar condicionalmente recursos da stack.		
-		
+
+## AWS CDK
+
+O AWS CDK é um framework de desenvolvimento de software para definir uma infraestrutura cloud em codigo e provisionar através do CloudFormation. Voce pode usar o AWS CDK para definir seu recurso cloud em sua linguagem familiar. O AWS CDK suporta TypeScript, JavaScript, Python, Java e C#/.Net.
+Desenvolvedores pode usar um das linguagem de programa para definir os componentes reutilizavel para cloud como construtores. Voce pode compor esses juntos com Stacks e Apps. 
+ 
+![](https://docs.aws.amazon.com/cdk/v2/guide/images/AppStacks.png)
