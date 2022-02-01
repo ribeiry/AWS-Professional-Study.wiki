@@ -87,7 +87,7 @@ As políticas baseadas em identidade são políticas em linha ou gerenciadas que
 #### Politicas de SCP's
 Use uma política de controle de serviço (SCP) do AWS Organizations para definir o número máximo de permissões para os membros da conta de uma organização ou unidade organizacional (UO). As SCPs limitam as permissões que as políticas baseadas em identidade ou políticas baseadas em recurso concedem a entidades (usuários ou funções) dentro da conta, mas não concedem permissões.
 * Disponíveis apenas em uma organização que tenha todos os recursos habilitados
-* Nenhuma permissão é concedida por uma SCP
+* Nenhuma permissão é concedida por uma SCP, ela apenas efetua listas de negações. Ou seja voce nega o acesso mas não concede permissão via SCP
 * Uma SCP define uma proteção ou limites sobre as ações que o administrador da conta pode delegar aos usuários e funções do IAM nas contas afetadas
 * SCPs não estarão disponíveis se sua organização tiver habilitado apenas os recursos de faturamento consolidado. 	
 * Não aplicável a conta root
