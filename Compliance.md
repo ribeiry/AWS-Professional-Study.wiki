@@ -51,7 +51,7 @@ Obs.:
 ### IAM Database Autentication
 Mecanismo de autententicação de databases para MySQL e Postgre, gerenciado pelo IAM. Com esse método de autenticação, você não precisa usar uma senha quando se conectar a uma instância de banco de dados. Em vez disso, você usa um token de autenticação. Um token de autenticação é uma string exclusiva de caracteres que o Amazon RDS gera mediante solicitação. Os tokens de autenticação são gerados usando o Signature Versão 4 da AWS. Cada token tem uma vida útil de 15 minutos. Você não precisa armazenar as credenciais de usuário no banco de dados, porque a autenticação é gerenciada externamente usando o IAM. Você também pode usar a autenticação de banco de dados padrão caso necessite.
 			
-#### Benefícios :				
+#### Benefícios				
 * Trafego de rede do IAM para a base de dados é criptografado usando Secure Sockets Layer (SSL).
 * Você pode usar o IAM para centralizar o gerenciamento de acesso do seu recurso de database, ao invés de gerenciar cada Data base individualmente.
 * Para aplicações rodando no Amazon EC2, voce pode usar perfil de credenciais especificas para a sua instancia para acessar a sua database ao invés de senha para aumentar a segurança.
