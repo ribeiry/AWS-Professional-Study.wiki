@@ -129,6 +129,13 @@ Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gat
         * Endpoints de API regionais - Endpoint destinado normalmente a atender uma região especifica, para um pequeno número de clientes e com alta demanda 
         * Endpoints privados de API - Acesso dentro da mesma VPC usando um intarface endpoint,
 
+### Logs
+* Access Log :
+   * Logs de acesso contain detalhes sobre quem acessa sua API e como ela é acessada, você pode usar para troubleshooting.
+
+* Execution Log :
+   * Logs de execução contain informações úteis que você pode usar para identificar e corrigir erros com a sua API
+
 ### API Gateway - WebSocket 
 
 In API Gateway you can create a WebSocket API as a stateful frontend for an AWS service (such as Lambda or DynamoDB) or for an HTTP endpoint. The WebSocket API invokes your backend based on the content of the messages it receives from client apps.
