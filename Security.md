@@ -149,6 +149,11 @@ Compativel com :
 * Microsoft CryptoNG
 * PKCS
 Os HSMs no seu cluster do AWS CloudHSM oferecem suporte à autenticação de quorum, também conhecida como controle de acesso M de N. Com a autenticação de quorum, nenhum usuário único no HSM pode fazer operações controladas pelo quorum no HSM. Em vez disso, um número mínimo de usuários do HSM (pelo menos 2) deve cooperar para realizar essas operações. Com a autenticação de quorum, você pode adicionar uma camada adicional de proteção, exigindo aprovação de mais de um usuário do HSM.
+    * Steps :
+        * To use quorum authentication, each CO must create an asymmetric key for signing (a signing key). This is done outside of the HSM. Keys can be personal keys or public keys.
+
+        *  A CO must log in to the HSM and then set the quorum minimum value, also known as the m value. This is the minimum number of CO approvals that are required to perform HSM user management operations. Any CO on the HSM can set the quorum minimum value, including COs that have not registered a key for signing.
+
 A autenticação de quorum pode controlar as seguintes operações:
 * Gerenciamento de usuários do HSM poroficiais de criptografia (CoS)— Criar e excluir usuários do HSM e alterar a senha de um usuário do HSM diferente.
 	
