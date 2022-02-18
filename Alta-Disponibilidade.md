@@ -160,6 +160,9 @@ Crie endpoints: de entrada, de saída ou ambos.
 Para endpoints de saída, crie uma ou mais regras de encaminhamento, que especificam os nomes de domínio para os quais você deseja rotear consultas de DNS para sua rede.
 Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.			
 			
+### forwarding rules
+Se você quiser que o Resolvedor encaminhe consultas de nomes de domínio especificados para sua rede, crie uma regra de encaminhamento para cada nome de domínio e especifique o nome do domínio para o qual deseja encaminhar consultas
+
 ## Triade de serviços escaláveis
 - ELB
 - CloudWatch
