@@ -142,3 +142,17 @@ Cada partição na mesa pode atender a até 3.000 unidades de solicitação de l
 * Store more frequently and less frequently accessed data in separate tables.
 * If possible compress larger attribute values.
 * Store objects larger than 400KB in S3 and use pointers (S3 Object ID) in DynamoDB.
+
+## EMR
+O Amazon EMR (Elastic Map Reduce) fornece uma estrutura Hadoop gerenciada que torna mais fácil, rápido e econômico processar grandes quantidades de dados em instâncias do Amazon EC2 dinamicamente escalonáveis. Ele lida de forma segura e confiável com um amplo conjunto de casos de uso de big data, incluindo análise de log, indexação da web, transformações de dados (ETL), aprendizado de máquina, análise financeira, simulação científica e bioinformática. Você também pode executar outras estruturas distribuídas populares, como Apache Spark, HBase, Presto e Flink no Amazon EMR, e interagir com dados em outros armazenamentos de dados AWS, como Amazon S3 e Amazon DynamoDB.
+			
+- Permite controle administrativo ao cluster EC2, pode ser acessado via SSH
+- EMR é usado para processamento de Big Data
+- Consiste de um Master Node, um Core Node e opicionalmente um Task Node
+- Por default o log é armazenado no Master Node
+- Você pode configurar a replicação de todo o log do Master Node para o S3 em intervalos de 5 minutos, porém isso pode ser feito apenas na primeira vez que é criado o cluster.
+- Também suporta Apache Spark, HBase, Presto e Flink
+- EMR Configuração de instancias
+- Grupo de Instancia uniforme
+- Seleciona um unico tipo de instancia e comprando a opção para cada nó(tem auto scaling)
+- Fronta de Instancia (Instance Fleets): seleciona o alvo como capacidade, mistura de instancias e compare as opções (não tem auto scaling)
