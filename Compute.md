@@ -1,6 +1,10 @@
 ## Docker
 Produtos que podem rodar o docker Nativamente (Sem a necessidade de instalação)  Fargate, ECS e Elastic BeanStalk
-		
+
+## EC2
+### Lauch Time
+É possível fazer o mount do EFS durante o tempo de inicialização através do Lauch Instance Wizard;
+	
 ## Amazon Workspace 
 Desktop Virtual AWS
 	
