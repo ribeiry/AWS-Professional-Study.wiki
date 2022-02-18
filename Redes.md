@@ -35,6 +35,11 @@
 
 * [VPC endpoint services for Gateway Load Balancer endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoint-services-gwlbe.html)
 
+
+Quando voce cria uma VPC endpoint service, nos geramos um endpoint DNS hostnames que voce pode usar para comunicar com esse service. Estes nomes incluem o VPC endpoint ID, o Availability Zone nome e Região Name. Por default, seu consumidores podem acessar os serviços com que o DNS name e usualmente precisa para modificar a configuração aplicação.
+Se um endpoint service é um serviço para um AWS Service, ou a serviço disponivel no AWS Marketplace, aonde por default DNS name. Para outro serviços, o serviço provider pode configurar um private DNS name para consumidores poder acessar esses serviços usando um existente DNS name sem fazer mudanças da sua aplicações. 
+Servicos providers pode especificar um private DNS name para um novo endpoint service, ou um existente endpoint service. Para usar um private DNS name, habilitar a feature, e especificar um private DNS name. Antes consumidores pode usar um private DNS name, voce deve verificar que voce pode controle de dominio/subdominio. voce pode iniciar um domino propriedade de verificação usando o Amazon VPC console ou API. Depois do dominio de propriedade  verificação completa, consumidores pode acessar o endpoint usando o private DNS name.
+
 ### VPC Peering
 * É a conexão entre duas VPC					 
 * VPC Peering não suporta rota EDGE-TO-EDGE
