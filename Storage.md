@@ -276,6 +276,7 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
    * Compatível com POSIX (Uma sigla, que significa Portable System Operation Unix)
    * Precisa estar na mesma zona de disponibilidade que as instancias
    * Posso montar em mais de uma zona de disponibilidade
+   * É possível fazer o mount do EFS durante o tempo de inicialização da instancia através do Lauch Instance Wizard;
    * Não é possivel efetuar uma transferencia cross-region com EFS sem o uso do DataSync, para isso é preciso instalar o DataSync dentro de uma instancia EC2					
    * É necessário ter acesso ao security group do EFS
    * Pode ser acessado do On Premise via Direct Connect
