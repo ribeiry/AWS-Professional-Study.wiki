@@ -102,6 +102,17 @@ Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gat
 ## Diferença entre Direct Connect Gateway e Transit Gateway
 [Link](https://www.linkedin.com/pulse/saa-takeaways-where-use-different-gateways-when-connecting-alex-chang/)
 
+
+### Virtual Private Gateway
+![image](https://user-images.githubusercontent.com/12723720/155413319-ebdce38c-ff77-4903-b7ba-19f29f95a507.png)
+
+### Private Gateway
+![image](https://user-images.githubusercontent.com/12723720/155413422-8c526073-69c3-49e8-8e97-f7cc657cf9e8.png)
+
+### Transit Gateway
+![image](https://user-images.githubusercontent.com/12723720/155413454-5a11f6d8-ed06-480d-9336-b8a22a820f0b.png)
+
+
 ## CloudFront
 * Entrega de conteúdo dinâmico e estático o Edge Location é onde os usuários finais acessam os serviços localizados na AWS. 
 * Eles estão localizados na maioria das principais cidades do mundo e são usados ​​especificamente pelo CloudFront (CDN) para distribuir conteúdo ao usuário final e reduzir a latência.
