@@ -133,12 +133,12 @@ Um Launch Constraint especifica o AWS Identity and Access Management (IAM) role 
 
 Launch Constraints aplica para os produtos no portifólio (product-portifolio association). Lauch Constraint não aplica no nível de portifólio ou para um produto entre todos os portifólios. Para associar a launch constraint com todos os produtos em um portifólio, você deve aplicar o lauch constraint para cada produto individualmente.
 
-Sem uma lauch constraint, os usuários finais devem lançar e gerenciar produtos usando suas próprias credenciais de IAM. Para fazer isso, eles devem ter permissões para AWS CloudFormation, serviços da AWS que os produtos usam e AWS Service Catalog. Ao usar uma função de inicialização, você pode limitar as permissões dos usuários finais ao mínimo que eles exigem para aquele produto.
+Sem uma launch constraint, os usuários finais devem lançar e gerenciar produtos usando suas próprias credenciais de IAM. Para fazer isso, eles devem ter permissões para AWS CloudFormation, serviços da AWS que os produtos usam e AWS Service Catalog. Ao usar uma função de inicialização, você pode limitar as permissões dos usuários finais ao mínimo que eles exigem para aquele produto.
 
 Para criar e atribuir papéis de IAM, você deve ter as seguintes permissões administrativas de IAM:
 
-iam:CreateRole
-iam:PutRolePolicy
-iam:PassRole
-iam:Get*
-iam:List*
+- iam:CreateRole
+- iam:PutRolePolicy
+- iam:PassRole
+- iam:Get*
+- iam:List*
