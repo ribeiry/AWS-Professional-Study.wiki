@@ -58,6 +58,15 @@ Servicos providers pode especificar um private DNS name para um novo endpoint se
 ### VPC Egress Only
 * Para centralizar, criamos uma VPC de saída na conta de serviços de rede e roteamos todo o tráfego de saída das VPCs spoke por meio de um NAT Gateway localizado nessa VPC, aproveitando o Transit Gateway
 
+* Obs.: 
+O Transit Gateway não é um balanceador de carga e não distribuirá seu tráfego uniformemente entre instâncias em duas AZs. O tráfego no Transit Gateway permanecerá dentro de uma AZ, se possível. Você está limitado pelos recursos de largura de banda de uma única instância do EC2. Você pode dimensionar verticalmente essa instância do EC2 à medida que o uso aumenta.
+
+Se o fornecedor escolhido para inspeção de tráfego de saída não oferecer suporte à automação para detecção de falhas ou se você precisar de dimensionamento horizontal, poderá usar um design alternativo. Não criamos um anexo de VPC no gateway de trânsito para VPC de saída, em vez disso, criamos um anexo de VPN IPsec e criamos uma VPN IPsec do Transit Gateway para as instâncias do EC2, aproveitando o BGP para rotas de troca e balanceamento.
+
+Vantagens:
+> Detecção de falhas e reencaminhamento de tráfego tratado pelo BGP. Nenhuma automação de tabela de rotas de sub-rede VPC é necessária.
+> O BGP ECMP pode ser usado para balancear a carga do tráfego em várias instâncias do EC2 — é possível dimensionar horizontalmente.
+
 ### VPC Flow Logs
 * Útil para diagnóstico de restrição de Security Groups, identificar trafego de entrada e saída, O VPC Flow Logs é um recurso Aplicável ao nível de Interface de Rede, Subnet ou VPC. Seus logs podem ser enviados para o S3 ou CloudWatch para posterior análise
 
