@@ -161,7 +161,9 @@ Para endpoints de saída, crie uma ou mais regras de encaminhamento, que especif
 Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.			
 			
 ### forwarding rules
-Se você quiser que o Resolvedor encaminhe consultas de nomes de domínio especificados para sua rede, crie uma regra de encaminhamento para cada nome de domínio e especifique o nome do domínio para o qual deseja encaminhar consultas
+Se você quiser que o Resolvedor encaminhe consultas de nomes de domínio especificados para sua rede, crie uma regra de encaminhamento para cada nome de domínio e especifique o nome do domínio para o qual deseja encaminhar consultas;
+
+Obs.: Você não pode configurar forwarding rule em um inbound resolver.
 
 ## Triade de serviços escaláveis
 - ELB
