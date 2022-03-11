@@ -271,24 +271,25 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
        * Alerta de exame:
            * Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
-
-   * Athena
-       * Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
-       * Tipos de Formatos suportados :
-           * Apache ORC 
-           * Apache Parquet
-           * JSON
-       * Cobrado por query e por montante de dados analisados
-       * Suporta ODBC
-
-   * S3 Anti Pattern
+ * S3 Anti Pattern
        * Cheio de Arquivos Pequenos
        * Arquivos no sistema POSIX
        * WebSite com conteudos Dinamicos
        * Features de buscas e queries, rapidamente alterando o dado
-	
 
-***
+### Cobrança
+As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.
+
+
+
+## Athena
+Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
+Tipos de Formatos suportados :
+  * Apache ORC 
+  * Apache Parquet
+  * JSON
+Cobrado por query e por montante de dados analisados
+Suporta ODBC
 			
 ## Amazon EFS	
    * Elastic File System (Utilizado para Linux NFS)
