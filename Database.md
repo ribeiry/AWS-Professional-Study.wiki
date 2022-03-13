@@ -157,6 +157,8 @@ Por exemplo, voce pode querer uma operação de PutItem com sucesso apenas se n�
 
 Escrita condicional ajuda em casos aonde tem multiplos usuarios para modificar o mesmo item.
 
+Referencia: [Link](https://aws.amazon.com/pt/blogs/developer/performing-conditional-writes-using-the-amazon-dynamodb-transaction-library/#:~:text=Conditional%20writes%20are%20a%20way,before%20the%20write%20goes%20through.)
+
 ## EMR
 O Amazon EMR (Elastic Map Reduce) fornece uma estrutura Hadoop gerenciada que torna mais fácil, rápido e econômico processar grandes quantidades de dados em instâncias do Amazon EC2 dinamicamente escalonáveis. Ele lida de forma segura e confiável com um amplo conjunto de casos de uso de big data, incluindo análise de log, indexação da web, transformações de dados (ETL), aprendizado de máquina, análise financeira, simulação científica e bioinformática. Você também pode executar outras estruturas distribuídas populares, como Apache Spark, HBase, Presto e Flink no Amazon EMR, e interagir com dados em outros armazenamentos de dados AWS, como Amazon S3 e Amazon DynamoDB.
 			
