@@ -41,7 +41,8 @@ Se um endpoint service é um serviço para um AWS Service, ou a serviço disponi
 Servicos providers pode especificar um private DNS name para um novo endpoint service, ou um existente endpoint service. Para usar um private DNS name, habilitar a feature, e especificar um private DNS name. Antes consumidores pode usar um private DNS name, voce deve verificar que voce pode controle de dominio/subdominio. voce pode iniciar um domino propriedade de verificação usando o Amazon VPC console ou API. Depois do dominio de propriedade  verificação completa, consumidores pode acessar o endpoint usando o private DNS name.
 
 ### VPC Peering
-* É a conexão entre duas VPC					 
+* É a conexão entre duas VPC
+* Não é possível configurar uma conexão de peering de VPC com outra VPC se houver intervalos de endereços IP sobrepostos. Esse fato é verdade mesmo se você adicionar intervalos de endereços IP (CIDR) adicionais.					 
 * VPC Peering não suporta rota EDGE-TO-EDGE
 
 ### Transit Gateway
