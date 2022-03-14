@@ -15,10 +15,6 @@
 * As NACL's tem precedencia em cima dos security groups
 
 
-![truck](https://user-images.githubusercontent.com/12723720/158270504-2c99756c-26ec-4253-a99b-c1468bb9c792.jpg)
-
-
-
 
 ## Firewall Manager
 
