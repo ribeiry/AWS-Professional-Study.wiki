@@ -13,7 +13,9 @@
 * As regras são executadas do menor para o maior (aconselhável enumera-las de 100 em 100)
 * Permite acesso entre subnetes
 * As NACL's tem precedencia em cima dos security groups
-![Uploading truck.jpg…](teste)
+
+
+![truck](https://user-images.githubusercontent.com/12723720/158270504-2c99756c-26ec-4253-a99b-c1468bb9c792.jpg)
 
 
 
