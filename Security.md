@@ -13,6 +13,10 @@
 * As regras são executadas do menor para o maior (aconselhável enumera-las de 100 em 100)
 * Permite acesso entre subnetes
 * As NACL's tem precedencia em cima dos security groups
+![Uploading truck.jpg…](teste)
+
+
+
 
 ## Firewall Manager
 
