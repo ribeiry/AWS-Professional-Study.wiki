@@ -39,63 +39,64 @@ is4gen.4xlarge	|500,000	        |400,000
 is4gen.8xlarge	|1,000,000	        |800,000
 		
 ## EBS	
-   * Criptografia
-       * EBS encryptado os dados são encryptados em transito e em repouso
-       * EBS não pode encryptar um volume existente
-       * EBS não pode criar um volume descriptografado de um snapshot criptografado
-       * Suporta apenas criptografia KMS
+### Criptografia
+* EBS encryptado os dados são encryptados em transito e em repouso
+* EBS não pode encryptar um volume existente
+* EBS não pode criar um volume descriptografado de um snapshot criptografado
+* Suporta apenas criptografia KMS
 				
-   * Características de Disco:
+### Características de Disco:
+* SSD 
+  * Uteis para radom I/O Operations, 
+  * São butáveis,
+  * Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
 
-       * SSD 
-           * Uteis para radom I/O Operations, 
-           * São butáveis,
-           * Otimizado para workload transacional onde envolve grande volume de leitura e escrita e o atributo dominante é o IOPS
+* HDD
+  * Uteis para sequencial I/O Operations 
+  * Volumes HDD não podem ser utilizados para boot.
+  * Otimizado para grandes processamentos de streaming, onde o atributo dominante é o throuput
 
-       * HDD
-           * Uteis para sequencial I/O Operations 
-           * Volumes HDD não podem ser utilizados para boot.
-           * Otimizado para grandes processamentos de streaming, onde o atributo dominante é o throuput
-
-   * Custo		
-       * Armazenamento incremental e vc paga apenas pelo bloco alterado			
-       * SSDs serão sempre mais caros em relação ao HDDs, 
-       * Definição de Preço do Maior para o menor :
-           * Volume Provisionado IOPS (IO1) - SSD - $ 0,125 gb/m e $ 0,065 IOPS/m
-           * Volume de Proposta Geral(GP2) - SSD - $ 0,10 gb/m
-           * Volume Throuput Otimizado (STI) - HDD - $ 0,045 gb/m 
-           * Volume Could HDD (SC1) - HDD - $ 0,025 gb/m		
-
+### Custo		
+* Armazenamento incremental e vc paga apenas pelo bloco alterado			
+* SSDs serão sempre mais caros em relação ao HDDs, 
+* Definição de Preço do Maior para o menor :
+  * Volume Provisionado IOPS (IO1) - SSD - $ 0,125 gb/m e $ 0,065 IOPS/m
+  * Volume de Proposta Geral(GP2) - SSD - $ 0,10 gb/m
+  * Volume Throuput Otimizado (STI) - HDD - $ 0,045 gb/m 
+  * Volume Could HDD (SC1) - HDD - $ 0,025 gb/m		
 						
-   * Tipos e Caso de Uso:
-       * Provisionado IOPS
-           * Banco de Dados SQL e NoSql que demanda alta capacidade de IOPS/m
-       * General Propouse:
-           * Para Maquinas virtuais e aplicações interaticas e sensiveis a latencia
-           * **MÍNIMO**: De 100 IOPS (aproximadamente 33,33 GiB) e **MÁXIMO**: De 16,000 IOPS (aproximadamente 5,334 GiB) - escala de 3 IOPS para cada 1GB
-       * Throuput Otimizado
-           * Big Data, WareHouse e processamento de Logs
-       * Could HDDs
-           * Dados mais frios menos acessados como Backups
+### Tipos e Caso de Uso:
+* Provisionado IOPS
+  * Banco de Dados SQL e NoSql que demanda alta capacidade de IOPS/m
+* General Propouse:
+  * Para Maquinas virtuais e aplicações interaticas e sensiveis a latencia
+  * **MÍNIMO**: De 100 IOPS (aproximadamente 33,33 GiB) e **MÁXIMO**: De 16,000 IOPS (aproximadamente 5,334 GiB) - escala de 3 IOPS para cada 1GB
+* Throuput Otimizado
+  * Big Data, WareHouse e processamento de Logs
+* Could HDDs
+  * Dados mais frios menos acessados como Backups
 				
-   * Atached
-       * Volume não Root, pode ser desanexado e anexado da instancia durante o snapshot
-       * RAID0 - Possível juntar multiplos HDs.
-       * RAID1 - Possível espelhar multiplos HDs
-       * EBS Volume não pode ser desanexado e anexado em uma AZ diferente, para isso é necessário realizar um Snapshot do EBS Volume e criar um outro a partir do Snapshot na outra AZ.
+### Atached
+* Volume não Root, pode ser desanexado e anexado da instancia durante o snapshot
+* EBS Volume não pode ser desanexado e anexado em uma AZ diferente, para isso é necessário realizar um Snapshot do EBS Volume e criar um outro a partir do Snapshot na outra AZ.
+* RAID0 - Possível juntar multiplos HDs.
+* RAID1 - Possível espelhar multiplos HDs
+
+![RAID's drawio](https://user-images.githubusercontent.com/12723720/158465113-4ac5807c-1af9-48b2-95b4-068f61c33795.png)
+
+
 					
-   * EBS Multi-Attach (Não cai na prova)
-       * O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisionadas (io1) a até 16 instâncias baseadas em Nitro que estejam na mesma zona de disponibilidade. Você pode anexar vários volumes habilitados para Multi-Attach a uma instância ou conjunto de instâncias. Cada instância à qual o volume está anexado tem permissão completa de leitura e gravação no volume compartilhado. O Multi-Attach facilita obter maior disponibilidade do aplicativo em aplicativos Linux clusterizados que gerenciam operações de gravação simultâneas.
+### EBS Multi-Attach (Não cai na prova)
+O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisionadas (io1) a até 16 instâncias baseadas em Nitro que estejam na mesma zona de disponibilidade. Você pode anexar vários volumes habilitados para Multi-Attach a uma instância ou conjunto de instâncias. Cada instância à qual o volume está anexado tem permissão completa de leitura e gravação no volume compartilhado. O Multi-Attach facilita obter maior disponibilidade do aplicativo em aplicativos Linux clusterizados que gerenciam operações de gravação simultâneas.
 					
-   * Snapshot
-       * O snapshot é uma fotografia no tempo de um EBS Volume
-       * Volume root precisa parar a instancia para efetuar o snapshot
-       * você não pode criar um snapshot diretamente em outra região, você deve criá-lo na mesma região e fazer a cópia da imagem
-       * Ao efetuar uma copia de imagem de uma região para outra é gerado um snapshot automaticamente
-       * Através de um snapshot é possivel se criar uma imagem de AMI
-       * O Snapshot é salvo automaticamente em um S3
+### Snapshot
+* O snapshot é uma fotografia no tempo de um EBS Volume
+* Volume root precisa parar a instancia para efetuar o snapshot
+* você não pode criar um snapshot diretamente em outra região, você deve criá-lo na mesma região e fazer a cópia da imagem
+* Ao efetuar uma copia de imagem de uma região para outra é gerado um snapshot automaticamente
+* Através de um snapshot é possivel se criar uma imagem de AMI
+* O Snapshot é salvo automaticamente em um S3
 	
-***
 
 ## S3
    * Características do Serviço	
