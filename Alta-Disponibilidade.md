@@ -138,6 +138,9 @@ Raiz do domínio, ex.: www.minhamarca.com
 - SPF (sender policy framework)
 - SRV (service locator)
 - TXT (text record)
+
+![CNAME drawio](https://user-images.githubusercontent.com/12723720/158467279-c999a791-862e-4b03-9bf6-c12582747a3c.png)
+
 				
 ### Configuração de Multi Regions
 - Ativo-Ativo
