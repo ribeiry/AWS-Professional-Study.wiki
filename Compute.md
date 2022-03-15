@@ -219,6 +219,11 @@ rapidamente, como de Big Data)
 * Spread : 
 
     Dividido entre AZs - Instancia separadas, mais disponibilidade, e alta distribuição (HDFS, Kafka) 
+
+
+
+![Placement Group drawio](https://user-images.githubusercontent.com/12723720/158465476-ccde9fee-8de3-42ad-ac84-227a4f05af39.png)
+
 			
 **Obs.:**
 Não existe limite para número de instancias alocadas, no entanto se ao adicionar uma instancia ocorrer "insufficient capacity error." você deve reiniciar as instancias do placemente group, restartando as instancias podem migra para um hardware que tenha a capacidade para todas as instancias requisitadas.
