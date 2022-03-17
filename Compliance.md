@@ -104,6 +104,8 @@ Você não pode usar SCP's para restringir as seguintes tarefas:
 * Prover uma funcionalidade de assinante confiavel para um CloudFront de conteudo privado;
 * Configuração do DNS reverso para um Amazon LightSail servidor de email e instancia EC2 para um usuario raiz;
 * SCP's não afeta nenhum service-linked role. Service-linked roles habilita outro serviço para integrar com AWS Organization e não pode restringi pelo SCP.
+
+![Hierarquia SPC](C:\Users\wfs_b\OneDrive\Imagens\Radiografia\Hieraquia SCP.jpeg)
 				
 #### Lista de controles de acessos (ACLS)
 Use ACLs para controlar quais entidades de segurança em outras contas podem acessar o recurso ao qual a ACL está anexada. As ACLs são semelhantes às políticas baseadas em recurso, embora sejam o único tipo de política que não usa a estrutura de documento de política JSON. As ACLs são políticas de permissões entre contas que concedem permissões para a entidade principal especificada. As ACLs não podem conceder permissões para entidades na mesma conta.
