@@ -110,6 +110,7 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
 * Consumer Enhanced Fan0-Out Pattern
      * 2Mb/s de leitra por Shard, por Enhanced Consumer
      * Não tem a necessidade de chamada de API, usa o modelo de push
+* Pode pode ser consumido por função lambda, Kinesis Data Analytics, Kinesis Data Firehouse e Containers
 
 #### Kinesis Producer e Kinesis Consumer
 
