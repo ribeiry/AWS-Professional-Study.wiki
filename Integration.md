@@ -102,22 +102,28 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
    * Se um descarregamento de buffer para um S3 em tempo real for necessário use um Lambda
 			
 ### Amazon Kinesis Data Streams
+
 * O Amazon Kinesis Data Streams pode coletar e processar grandes streamings de registros de dados em tempo real.
+* A coleta pode ser feita por sensores, agent instalado no host da aplicação, Library do próprio Kinesis, Microserviços e outros serviços AWS.
 * Gerenciamento manual de Shards
 * Uma vez o dado inserido dentro do Kinesis Data Stream ele não pode ser deletado é um tipo immutavel
 * Consumer Enhanced Fan0-Out Pattern
      * 2Mb/s de leitra por Shard, por Enhanced Consumer
      * Não tem a necessidade de chamada de API, usa o modelo de push
+
 #### Kinesis Producer e Kinesis Consumer
-   #### Kinesis Consumer
-    KPL (Kinesis Producer Library) por batch, compressão, retentativas, C++ e Java
-    Kinesis Agent: Monitora log e arquivos e envia-os para o Kinesis diretamente
-    Pode escrever no Kinesis Data Streams e Kinesis Data Firehouse
-    1Mb/s ou 1000 menssagens escritas por Shard
-   #### Producer:
-    KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
-    2Mb/s de leitura por Shard atraves de todos os consumos
-    5 API chamadas por segundo por Shard atraves de todos os consumidores
+
+   #### Kinesis Producer
+    * KPL (Kinesis Producer Library) por batch, compressão, retentativas, C++ e Java
+    * Kinesis Agent: Monitora log e arquivos e envia-os para o Kinesis diretamente
+    * Pode escrever no Kinesis Data Streams e Kinesis Data Firehouse
+    * 1Mb/s ou 1000 menssagens escritas por Shard
+
+   #### Kinesis Consumer :
+    * KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
+    * 2Mb/s de leitura por Shard atraves de todos os consumos
+    * 5 API chamadas por segundo por Shard atraves de todos os consumidores
+
 
 * O período default de retenção do dado no Kinesis Data Stream é de 24horas, o período de retenção pode ser configurado para até 168 horas ou 7 dias.
 * A seguir, alguns cenários típicos de uso do Kinesis Data Streams:
