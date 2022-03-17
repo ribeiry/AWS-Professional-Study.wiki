@@ -113,13 +113,15 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
 
 #### Kinesis Producer e Kinesis Consumer
 
-   #### Kinesis Producer
+   #### Kinesis Producer :
+
     * KPL (Kinesis Producer Library) por batch, compressão, retentativas, C++ e Java
     * Kinesis Agent: Monitora log e arquivos e envia-os para o Kinesis diretamente
     * Pode escrever no Kinesis Data Streams e Kinesis Data Firehouse
     * 1Mb/s ou 1000 menssagens escritas por Shard
 
    #### Kinesis Consumer :
+
     * KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
     * 2Mb/s de leitura por Shard atraves de todos os consumos
     * 5 API chamadas por segundo por Shard atraves de todos os consumidores
