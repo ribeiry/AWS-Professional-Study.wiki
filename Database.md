@@ -83,6 +83,9 @@ Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguin
 ### Aurora Read Replica
 Aurora Replicas trabalha bem para scaling para leitura por que eles são totalmente dedicados para operações de leitura em seu cluster. Operações de escrita são gerenciada pela instancia primaria. Por que o volume do cluster é compartilhado através de todas DB instancias, minimo e adicionais trabalham quando é requerida para replicação a uma copia de dados para cada Aurora Replica.
 
+![Aurora Read Replica drawio](https://user-images.githubusercontent.com/12723720/158912873-a23c0109-b77c-4eae-8999-e17389fd71f4.png)
+
+
 ### Analise de Logs
 Você pode acompanhar logs do Banco de dados Aurora MySql através do Console, API, CLI ou SDK. Voce pode acessar o nivel de Logs diretamente para a database direcionando para uma tabela principal do banco de dados e consultando essa tabela.Você pode usar o utilitário mysqlbinlog para baixar o log binário
 
