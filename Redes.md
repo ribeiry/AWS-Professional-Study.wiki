@@ -30,6 +30,10 @@
     * O EC2 não consegue resolver o DNS Name atrelado a um Interface endpoint, pois ele usa Domain Controller e DCs não tem registro para o interface endpoint. Neste cenário uma solução pode ser alterar o DC para encaminhar consultas não autoritativas para o VPC Resolver, ou modificar o DHCP das as instancias EC2 para usar os servidores de DNS oferecidos pela AWS
 * Um Gateway Load Balancer endpoint é um elastic network interface que com um endereço de IP privado de um range de endereço de IP privado na sua subnet. Esse servidores são um entry point para intecerptar um trafico e routa é um rede ou serviço de segurança que voce configurou usando um gateway load balancer. Voce especifica um gateway load balancer endpoint como um alvo para uma tabela de rota. Gateway load balancer endpoint são suportados somente para endpoint de serviços que são configurados usando um gateway load balancer.
 
+
+![Private Link drawio](https://user-images.githubusercontent.com/12723720/158913536-a8d6a8fd-6263-4707-b679-1c5946622ac3.png)
+
+
 ### VPC Endpoint Service
 * [VPC endpoint services for interface endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/endpoint-service-overview.html)
 
