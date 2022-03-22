@@ -278,13 +278,13 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
        * WebSite com conteudos Dinamicos
        * Features de buscas e queries, rapidamente alterando o dado
 
-* Cobrança
+* Preço
 
-    * Armazenamento : Você paga pelo armazenamento de objetos nos buckets do S3. A taxa cobrada depende do tamanho do objeto, do tempo de armazenamento dos objetos durante o mês e da classe de armazenamento
+    * **Armazenamento **: Você paga pelo armazenamento de objetos nos buckets do S3. A taxa cobrada depende do tamanho do objeto, do tempo de armazenamento dos objetos durante o mês e da classe de armazenamento
 
-    * Solicitação : paga pelas solicitações efetuadas em buckets e objetos do S3. Os custos de solicitação do S3 são baseados no tipo de solicitação e são cobrados de acordo com a quantidade de solicitações.
+    * **Solicitação **: paga pelas solicitações efetuadas em buckets e objetos do S3. Os custos de solicitação do S3 são baseados no tipo de solicitação e são cobrados de acordo com a quantidade de solicitações.
 
-    * Transferência : Você paga por toda a largura de banda para dentro e para fora do Amazon S3, exceto pelo seguinte:
+    * **Transferência **: Você paga por toda a largura de banda para dentro e para fora do Amazon S3, exceto pelo seguinte:
         * Dados transferidos para a Internet nos primeiros 100 GB por mês, agregados em todos os produtos e regiões da AWS (exceto China e GovCloud)
         * Transferência de dados para DENTRO: da Internet para o Amazon S3;
         * Dados transferidos entre buckets do S3 na mesma região da AWS. 
@@ -292,13 +292,13 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
         * Dados transferidos para fora para o Amazon CloudFront (CloudFront).
         ** O preço a seguir é baseado nos dados transferidos para dentro e para fora do Amazon S3 (via Internet pública)
 
-    * Gerenciameno e análise : Você paga pela análise e recursos de gerenciamento de armazenamento (inventário do Amazon S3, S3 Storage Class Analysis, S3 Store Lens e marcação de objetos do S3) habilitados nos buckets da sua conta. A cobrança da análise e do gerenciamento de armazenamento do S3 é feita por recurso,
+    * **Gerenciameno e análise** : Você paga pela análise e recursos de gerenciamento de armazenamento (inventário do Amazon S3, S3 Storage Class Analysis, S3 Store Lens e marcação de objetos do S3) habilitados nos buckets da sua conta. A cobrança da análise e do gerenciamento de armazenamento do S3 é feita por recurso,
 
-    * Replicação : Para Cross-Region Replication (CRR) e Same-Region Replication (SRR), você paga as cobranças do S3 para armazenamento nas classes de armazenamento do S3 de destino selecionadas, para a cópia primária, para solicitações PUT de replicação e para cobranças de recuperação de armazenamento de acesso infrequente aplicáveis. Para a CRR, você também paga pela transferência de dados para FORA entre regiões, do S3 para cada região de destino. Ao usar o S3 Replication Time Control, você também paga uma taxa de transferência de dados do Replication Time Control e as cobranças de métricas do S3 Replication, que são feitas na mesma taxa que as métricas personalizadas do Amazon CloudWatch.
+    * **Replicação **: Para Cross-Region Replication (CRR) e Same-Region Replication (SRR), você paga as cobranças do S3 para armazenamento nas classes de armazenamento do S3 de destino selecionadas, para a cópia primária, para solicitações PUT de replicação e para cobranças de recuperação de armazenamento de acesso infrequente aplicáveis. Para a CRR, você também paga pela transferência de dados para FORA entre regiões, do S3 para cada região de destino. Ao usar o S3 Replication Time Control, você também paga uma taxa de transferência de dados do Replication Time Control e as cobranças de métricas do S3 Replication, que são feitas na mesma taxa que as métricas personalizadas do Amazon CloudWatch.
 
-   * S3 Object Lamdba: Quando você usa o S3 Object Lambda, sua solicitação S3 GET invoca uma função do AWS Lambda que você define. Esta função processará seus dados e retornará um objeto processado de volta a sua aplicação. Na região Leste dos EUA (Norte da Virgínia), você paga 0,0000167 USD por GB/segundo pela duração de sua função do AWS Lambda, e 0,20 USD por 1 milhão de solicitações do AWS Lambda. 
+   * **S3 Object Lamdba**: Quando você usa o S3 Object Lambda, sua solicitação S3 GET invoca uma função do AWS Lambda que você define. Esta função processará seus dados e retornará um objeto processado de volta a sua aplicação. Na região Leste dos EUA (Norte da Virgínia), você paga 0,0000167 USD por GB/segundo pela duração de sua função do AWS Lambda, e 0,20 USD por 1 milhão de solicitações do AWS Lambda. 
 
-    * As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.
+    * **As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.**
 
 
 
