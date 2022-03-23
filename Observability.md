@@ -70,6 +70,10 @@ Centraliza os logs de todos os sistemas, aplicativos e serviços da AWS que voc�
 * O bucket deve ser criptografado com AES-256
 * O log pode demorar mais que 12 horas para começar a ser analisados
 * A API pode chamar a tarefa CreateExportTask
+
+### Cloudwatch Logs Cross-Account
+Uma forma de entralizar o log da companhia para análise de compartamento em tempo real etc é o uso de uma conta centralizada de log (Cross-account log data), para isso Você pode usar um filtro de assinatura com o Kinesis, Lambda ou Kinesis Data Firehose. Portanto, você não pode simplesmente encaminhar o eventos diretamente para o CloudWatch Logs em outra conta. Além disso, o stream do Kinesis Data Firehose não pode se inscrever no CloudWatch Events, para isso use o Data Stream e ele será o source do Firehouse.
+
 		
 ### Cloudwatch Events 
 Observa as alterações nos recursos da Amazon Web Services (AWS). O Eventos do CloudWatch responde a essas alterações operacionais e executa a ação corretiva conforme necessário, enviando mensagens para responder ao ambiente, ativando funções, fazendo alterações e capturando informações de estado. Com regras configurável, é possível associar eventos e roteá-los para um ou mais fluxos ou funções de destino.
