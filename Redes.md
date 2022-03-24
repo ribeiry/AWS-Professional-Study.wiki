@@ -108,9 +108,10 @@ Servicos providers pode especificar um private DNS name para um novo endpoint se
     * 100Gbps
 * Direct Connect Locations : A AWS recomenda conectar a partir de vários data centers para redundância de localização física. Ao projetar conexões remotas, considere o uso de fornecedores redundantes de hardware e telecomunicações. Além disso, é uma prática recomendada usar conexões ativas / ativas roteadas dinamicamente para balanceamento de carga automático e failover em conexões de rede redundantes. Provisione capacidade de rede suficiente para garantir que a falha de uma conexão de rede não sobrecarregue e prejudique as conexões redundantes.
 * Como solução de custo mais efetivo para backup ou failover, uma VPN pode ser utilizada com prioridade mais alta no mesmo BGP (Border Gateway Protocol), o Direct Conection sempre terá preferência, a menos que não esteja disponível.
+* Um Direct Conect é permitido apenas para um Data Center, não é possivel ter mais de um Data Center atrelado a um Direct Connect.
 
 ## Direct Connect Gateway
-Permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gateways : 
+A sua conexão é feita apartir de um Direct Connect comum, o que permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gateways : 
 * Virtual Private Gateway
 * Transit Gateway
 
