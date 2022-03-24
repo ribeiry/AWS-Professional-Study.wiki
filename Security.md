@@ -175,7 +175,8 @@ Elastic Load Balancer e Cloud Front são serviços AWS que suportam essa feature
 ## Trusted Advisor
 Trusted Advisor é um recurso online para ajudá-lo a reduzir custos, aumentar o desempenho e melhorar a segurança, otimizando seu ambiente AWS. O Trusted Advisor fornece orientação em tempo real para ajudá-lo a provisionar seus recursos de acordo com as práticas recomendadas da AWS.
 O AWS Trusted Advisor oferece uma verificação de Limites de serviço (na categoria Desempenho) que exibe seu uso e limites para alguns aspectos de alguns serviços.
-		
+O Trusted Advisor tem uma feature de notificação que ajuda voce se manter up-to-date como os seus recursos deployados. Voce irá receber a notificação semanalmente por e-mail quando voce optar para este serviço. A atualização dessa checagem é requirida para validar o up-to-date sumario de status check do seu e-mail.
+
 ## Teste de Penetração 
 Os clientes da AWS podem realizar avaliações de segurança ou testes de penetração em sua infraestrutura da AWS sem aprovação prévia em oito serviços
 Instâncias do Amazon EC2, NAT Gateways e Elastic Load Balancers
