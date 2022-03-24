@@ -41,6 +41,20 @@ Migração de base de dados entre ambientes On-Premis -> AWS e Vise-Versa
    * Continuos Data Replication usando CDC
 Obs.:Você deve criar uma instancia EC2 para performar a tarefa de replicação 
 
+### AWS DMS Validation
+AWS DMS prove um suporte para validação de dados para validar se seu dado foi migrado com precisão da origem para a fonte. Se habilitado, a validação inicia imediatamente depois das cargas completas é performada para a tabela. Validação compara incrementalmente as mudanças para um CDC habilitado da tarefa quando ocorre.
+Durante a validação do dado, AWS DMS compara cada linha com a origem com a linha correspondente do alvo, verifica as linhas se contem o mesmo dado e reporta qualquer incompatibilidade. para acompanhar o AWS DMS uma querie retorna o dado apropriado. Note que essas queries iram adicionar custo adicionais em seu recurso da origem e do alvo como aumento de custo dos recursos de rede.
+Para um CDC somente a tarefa com a validação habilitada, todas as pré-existentes na tabela irá ser validada antes de iniciar a validação do novo dado.
+Dados de validação trabalha com as seguintes databases tanto como fonte como Origem:
+
+* Oracle
+* PostgreSQL-compatible database (PostgreSQL, Aurora PostgreSQL, or Aurora Serverless for PostgreSQL)
+* MySQL-compatible database (MySQL, MariaDB, Aurora MySQL, or Aurora Serverless for MySQL)
+* Microsoft SQL Server
+* IBM Db2 LUW
+
+Data validation requer um tempo adicional, além do tempo da migração em si. O tempo extra é requerido dempedendo de quanto dado está sendo migrado.
+
 ## AWS Schema Conversion Tool (SCT)
 * Converte o seu schema de banco de dados para uma outra
 * Exemplo OLTP : (SQL Server or Oracle) to MySQL, PostgreSQL, Aurora
