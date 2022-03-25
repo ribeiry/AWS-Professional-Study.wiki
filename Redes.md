@@ -197,3 +197,10 @@ O client que inicia a requisição escolhe o range de porta ephemeral. O range v
    * A NAT gateway uses ports 1024-65535.
 
    * AWS Lambda functions use ports 1024-65535.
+
+## Global Accelarator
+   * Serviço de rede que envia o tráfego do seu usuário por meio da infraestrutura de rede global do Amazon Web Service, melhorando o desempenho do usuário da Internet em até 60%.
+   * Não é utilizado para HTTP. É mais apropriado para usos como gaming (UDP), IoT (MQTT), or Voice over IP. E não existe uma forma de integra-lo diretamente ao S3. Para HTTP use o CloudFront
+   * Para mitigar a falha do endpoint, o Global Accelerator redireciona automaticamente seu tráfego para o endpoint disponível mais próximo utilizando edge location
+   * Permite a migração de endereço de IPs existentes
+   * AWS Global Accelerator, permite mudar o tráfego gradualmente ou de uma só vez entre o ambiente blue e green e vice-versa sem estar sujeito ao cache de DNS em dispositivos clientes (isso porque são criados dois ip's státicos que nunca mudam) e resolvedores de internet, as alterações de discagem de tráfego e weight de endpoint são efetivadas em segundos.
