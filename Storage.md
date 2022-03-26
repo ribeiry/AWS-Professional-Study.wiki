@@ -99,145 +99,140 @@ O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisi
 	
 
 ## S3
-   * Características do Serviço	
-       * SaaS - escala automaticamente
-       * Armazenamento baseado em objeto de de chave e valor, sendo o nome e o diretório a chave, e o objeto o valor.
-       * O tamanho máximo de upload de objetos por requisição é de 5GB
-       * Multipart Upload : Upload de objeto pesado, como melhor throughput, recovery de problemas de rede, consegue pausar e finalizar um upload e o conhece o tamanho do objeto antes de fazer upload (recomendado para arquivos maiores do que 5GB).
-       * S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
-       * Tamanho limite de objeto é de 5TB
-       * Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
-       * Melhor custo efetivo entre storage de log					
-       * Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
-       * S3 Transfer Acceleration:
-          * Somente para Upload ;
-          * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
-          * Compativel com o Multipart upload
+### Características do Serviço	
+* SaaS - escala automaticamente
+* Armazenamento baseado em objeto de de chave e valor, sendo o nome e o diretório a chave, e o objeto o valor.
+* O tamanho máximo de upload de objetos por requisição é de 5GB
+* Multipart Upload : Upload de objeto pesado, como melhor throughput, recovery de problemas de rede, consegue pausar e finalizar um upload e o conhece o tamanho do objeto antes de fazer upload (recomendado para arquivos maiores do que 5GB).
+* S3 CLI de alto (API ) e baixo nivel (Comandos como aws s3 cp) fazem multi part upload automaticamente
+* Tamanho limite de objeto é de 5TB
+* Serviço regional (Você escolhe a região onde será criado o bucket), com visão global (o domínio é global e não pode haver nome de bucket repetidos dentro da AWS)
+* Melhor custo efetivo entre storage de log					
+* Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
 
-						
+### S3 Transfer Acceleration:
+    * Somente para Upload ;
+    * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
+    * Compativel com o Multipart upload
 
-   * Criptografia
-       * SSE-S3
-          * SSE-S3 : Encrypt de objetos S3 usando chaves manipuladas e gerenciadas pela a AWS
-          * Objeto é encryptado do lado do servidor
-          * Tipo de encryptação : AES-256
-          * Deve setar o header : "x-amz-server-side-encryption": "AES256"
+### Criptografia
+* SSE-S3
+  * SSE-S3 : Encrypt de objetos S3 usando chaves manipuladas e gerenciadas pela a AWS
+  * Objeto é encryptado do lado do servidor
+  * Tipo de encryptação : AES-256
+  * Deve setar o header : "x-amz-server-side-encryption": "AES256"
 							
-       * SSE-KMS
-          * SS3-KMS : encryptação usando chaves manipuladas e gerenciadas pelo KMS
-          * Vantagens KMS : Controle sobre quem pode acessar suas chaves e trail de auditoria.
-          * Objeto é encryptado do lado do servidor 
-          * Deve setar um header “x-amz-server-side-encryption": ”aws:kms"
+* SSE-KMS
+  * SS3-KMS : encryptação usando chaves manipuladas e gerenciadas pelo KMS
+  * Vantagens KMS : Controle sobre quem pode acessar suas chaves e trail de auditoria.
+  * Objeto é encryptado do lado do servidor 
+  * Deve setar um header “x-amz-server-side-encryption": ”aws:kms"
 							
-       * SSE-C
-          * SSE-C : Encryptação do lado do servidor usando chaves gerenciada pelo cliente
-          * Amazon S3 não armazena a chave que você provê
-          * HTTPS deve ser usado uma vez que a sua chave é trafegada no header
-          * Chave de encrypt deve ser provida no HTTP header, para toda requisição HTTP feita
+* SSE-C
+  * SSE-C : Encryptação do lado do servidor usando chaves gerenciada pelo cliente
+  * Amazon S3 não armazena a chave que você provê
+  * HTTPS deve ser usado uma vez que a sua chave é trafegada no header
+  * Chave de encrypt deve ser provida no HTTP header, para toda requisição HTTP feita
 							
-       * Client Side Encryption
-          * Biblioteca do client tal como Amazon S3 Encryption Client
-          * Clients devem encryptar o seu próprio dado antes de enviar para o S3
-          * Clients devem decryptar seus próprios dados quando leverem do S3
-          * Clients gerenciam completamente a chave e o ciclo de encryption
+* Client Side Encryption
+  * Biblioteca do client tal como Amazon S3 Encryption Client
+  * Clients devem encryptar o seu próprio dado antes de enviar para o S3
+  * Clients devem decryptar seus próprios dados quando leverem do S3
+  * Clients gerenciam completamente a chave e o ciclo de encryption
 							
-   * Glacier - 
-       * Características do serviço
-           * Criptografia AES-256 nativa
-           * Não pode ser usado diretamente como destino, deve ser utilizado com política de ciclo de vida inclusive para as opções Snowball
+### Glacier
+* Características do serviço
+  * Criptografia AES-256 nativa
+  * Não pode ser usado diretamente como destino, deve ser utilizado com política de ciclo de vida inclusive para as opções Snowball
 
-       * Opções de leitura :
-           * Expedited - 1 a 5 minutos, acesso urgente normalmente para arquivo maiores de 250 MB
-           * Standard - 3 a 5 horas, opção default 
-           * Bulk - de 5 a 12 horas, é o menor custo, pode ser para leitura de grandes (até petabyte) de tamanho de objeto.
+* Opções de leitura :
+  * Expedited - 1 a 5 minutos, acesso urgente normalmente para arquivo maiores de 250 MB
+  * Standard - 3 a 5 horas, opção default 
+  * Bulk - de 5 a 12 horas, é o menor custo, pode ser para leitura de grandes (até petabyte) de tamanho de objeto.
        
-       * Glacier Vault
-           * O S3 Glacier Vault Lock permite implantar e impor facilmente controles de conformidade para cofres do S3 Glacier individuais com uma política de bloqueio do cofre. Você pode especificar controles como "Write Once Read Many" (WORM – Uma gravação e muitas leituras) em uma política de bloqueio do cofre e bloquear a política de edições futuras. Depois de bloqueada, a política não poderá mais ser alterada.
+### Glacier Vault
+* O S3 Glacier Vault Lock permite implantar e impor facilmente controles de conformidade para cofres do S3 Glacier individuais com uma política de bloqueio do cofre. Você pode especificar controles como "Write Once Read Many" (WORM – Uma gravação e muitas leituras) em uma política de bloqueio do cofre e bloquear a política de edições futuras. Depois de bloqueada, a política não poderá mais ser alterada.
 
-   * S3 Object Lock
-       * Característica do Serviço : 
-           * Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
+### S3 Object Lock
+* Característica do Serviço : 
+  * Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
 							
-       * Retention Períod : 
-           * Especifica um período fixo de tempo que um objeto ou bucket se mantém bloqueado. Durante esse período o objeto é WORM, e não pode ser alterado ou deletado.
+### Retention Períod : 
+* Especifica um período fixo de tempo que um objeto ou bucket se mantém bloqueado. Durante esse período o objeto é WORM, e não pode ser alterado ou deletado.
 							
-       * Legal hold : 
-           * Prove a mesma proteção do Retention Períod mas não tem data de expiração, pelo contrário, ele se mantém até que explicitamente seja removido.
+* Legal hold : 
+  * Prove a mesma proteção do Retention Períod mas não tem data de expiração, pelo contrário, ele se mantém até que explicitamente seja removido.
 							
-       * Diferença entre o S3 Object Lock e Glacier Vault : 
-           *  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
+### Diferença entre o S3 Object Lock e Glacier Vault : 
+*  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
 							
-   * Integrações suportadas 
-       * SNS
-       * SQS
-       * Lambda Functions
+### Integrações suportadas 
+* SNS
+* SQS
+* Lambda Functions
 									
-   * Lifecycle
-       * Os objetos podem ser elencados por tags ou prefixos para serem movidos.
-       * O lifeciclye pode levar em consideração apenas para a versão corrente ou para versões anteriores.
-       * O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
-       * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
-       * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
-       * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
-       * Tipos de Lifecicly :
-           * Transition actions—Define : 
-when objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after you created them, or archive objects to the S3 Glacier storage class one year after creating them.There are costs associated with the lifecycle transition requests.
-           * Expiration actions—Define : 
-when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecycle expiration costs depend on when you choose to expire objects.
+### Lifecycle
+* Os objetos podem ser elencados por tags ou prefixos para serem movidos.
+* O lifeciclye pode levar em consideração apenas para a versão corrente ou para versões anteriores.
+* O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
+* O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
+* A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
+* Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
+* Tipos de Lifecicly :
+  * Transition actions—Define : 
+When objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after you created them, or archive objects to the S3 Glacier storage class one year after creating them.There are costs associated with the lifecycle transition requests.
+  * Expiration actions—Define : 
+When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecycle expiration costs depend on when you choose to expire objects.
 					
-   * Replication
-       * Mantem o metadados do objeto de origem
-       * O owner se mantém, porém você pode configurar a regra de replicação para alteração do owner
-       * A réplica pode ser feita para bucket de da mesma conta ou diferente conta AWS,
-       * Você pode escolher a chave KMS ou SSE-S3 de encrypt de dados da réplica.
-       * Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
-       * A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
-						
-   * Analytics
-       * Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
+### Replication
+* Mantem o metadados do objeto de origem
+* O owner se mantém, porém você pode configurar a regra de replicação para alteração do owner
+* A réplica pode ser feita para bucket de da mesma conta ou diferente conta AWS,
+* Você pode escolher a chave KMS ou SSE-S3 de encrypt de dados da réplica.
+* Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
+* A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
+					
+### Analytics
+* Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
 										
-   * Consistencia
-       * S3 possui consistencia forte para leitura após escrita ou sobrescrita, trazendo sempre a versão mais atualizada do objeto
+### Consistencia
+* S3 possui consistencia forte para leitura após escrita ou sobrescrita, trazendo sempre a versão mais atualizada do objeto
 				
-   * Durabilidade (Resiliencia)
-       * Projetado para 11 noves de durabilidade (99,999999999%) independente do tipo de classe
+### Durabilidade (Resiliencia)
+* Projetado para 11 noves de durabilidade (99,999999999%) independente do tipo de classe
 				
-   * Disponibilidade
-       * Projetado para 99,99 para todos os tipos de classe, exceto Standard IA (99,9) e IA One Zone (99,5)
+### Disponibilidade
+* Projetado para 99,99 para todos os tipos de classe, exceto Standard IA (99,9) e IA One Zone (99,5)
 						
-   * Reduced Reduncy 
-       * Reduced Reduncy é uma opção de armazenamento com níveis de redundância mais baixos do que o armazenamento padrão do Amazon S3. Utéis para armazenamento de objetos facilmente reproduzidos. No entanto a sua durabilidade é 400 vezes maior que a de uma unidade comum de disco, mas não replica objetos tantas vezes quanto o armazenamento padrão do Amazon S3.
+### Reduced Reduncy 
+* Reduced Reduncy é uma opção de armazenamento com níveis de redundância mais baixos do que o armazenamento padrão do Amazon S3. Utéis para armazenamento de objetos facilmente reproduzidos. No entanto a sua durabilidade é 400 vezes maior que a de uma unidade comum de disco, mas não replica objetos tantas vezes quanto o armazenamento padrão do Amazon S3.
 
-   * Log de Acesso
+### Log de Acesso
 
-       * O registro em log de acesso ao servidor fornece detalhes sobre as solicitações que são feitas a um bucket do Amazon S3. Os logs de acesso ao servidor são úteis para muitos aplicativos. Por exemplo, as informações do log de acesso podem ser úteis em auditorias de segurança e acesso. Isso também pode ajudá-lo a conhecer sua base de clientes e entender a conta do Amazon S3.
+* O registro em log de acesso ao servidor fornece detalhes sobre as solicitações que são feitas a um bucket do Amazon S3. Os logs de acesso ao servidor são úteis para muitos aplicativos. Por exemplo, as informações do log de acesso podem ser úteis em auditorias de segurança e acesso. Isso também pode ajudá-lo a conhecer sua base de clientes e entender a conta do Amazon S3.
 
-       * Por padrão, o Amazon S3 não coleta logs de acesso ao servidor. Quando você habilita o registro em log, o Amazon S3 entrega logs de acesso a um bucket de origem ou de destino de sua escolha. O bucket de destino deve estar na mesma região da Região da AWS que o bucket de origem e não deve ter uma configuração de período de retenção.
+* Por padrão, o Amazon S3 não coleta logs de acesso ao servidor. Quando você habilita o registro em log, o Amazon S3 entrega logs de acesso a um bucket de origem ou de destino de sua escolha. O bucket de destino deve estar na mesma região da Região da AWS que o bucket de origem e não deve ter uma configuração de período de retenção.
 
-       * Um registro do log de acesso contém detalhes sobre as solicitações feitas a um bucket. Essa informação pode incluir o tipo de solicitação, os recursos que foram especificados na solicitação e a hora e data em que a solicitação foi processada.
+* Um registro do log de acesso contém detalhes sobre as solicitações feitas a um bucket. Essa informação pode incluir o tipo de solicitação, os recursos que foram especificados na solicitação e a hora e data em que a solicitação foi processada.
 
 
-   * Security
+### Security
 
-       * Block Public Access :
+* Block Public Access :
 
-           * O S3 Block Public Access fornece quatro configurações. Você pode aplicar essas configurações em qualquer combinação à pontos de acesso individuais, buckets ou contas AWS inteiras. Se você aplicar uma configuração a uma conta, ela aplicará a todos os buckets e pontos de acesso pertencentes a essa conta. Da mesma forma, se você aplicar uma configuração a um bucket, ela se aplicará a todos os pontos de acesso associados a esse bucket. O Amazon S3 não oferece suporte a configurações de bloqueio de acesso público por objeto.
+* O S3 Block Public Access fornece quatro configurações. Você pode aplicar essas configurações em qualquer combinação à pontos de acesso individuais, buckets ou contas AWS inteiras. Se você aplicar uma configuração a uma conta, ela aplicará a todos os buckets e pontos de acesso pertencentes a essa conta. Da mesma forma, se você aplicar uma configuração a um bucket, ela se aplicará a todos os pontos de acesso associados a esse bucket. O Amazon S3 não oferece suporte a configurações de bloqueio de acesso público por objeto.
 
-           * IgnorePublicAcls : 
+* IgnorePublicAcls : 
+  * causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains.
 
-               * causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains.
+* BlockPublicAcls : 
+  * PUT bucket ACL and PUT objects requests are blocked if granting public access.
 
-           * BlockPublicAcls : 
-               
-               * PUT bucket ACL and PUT objects requests are blocked if granting public access.
+* BlockPublicPolicy : 
+  * Rejects requests to PUT a bucket policy if granting public access.
 
-           * BlockPublicPolicy : 
-
-               * Rejects requests to PUT a bucket policy if granting public access.
-
-           * RestrictPublicBuckets : 
-
-               * Restricts access to principles in the bucket owners’ AWS account.
+* RestrictPublicBuckets : 
+  * Restricts access to principles in the bucket owners’ AWS account.
 
        * S3 Signed URL					
            * Emite uma requisição como usuário do IAM que cria uma URL Pré assinada
@@ -259,48 +254,43 @@ when objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
    * S3 sync command
        * The sync command uses the CopyObject APIs to copy objects between S3 buckets. The sync command lists the source and target buckets to identify objects that are in the source bucket but that aren't in the target bucket. The command also identifies objects in the source bucket that have different LastModified dates than the objects that are in the target bucket. When you use the sync command on a versioned bucket, only the current version of the object is copied—previous versions are not copied. By default, this behavior preserves object metadata, although the access control lists (ACLs) are set to FULL_CONTROL for your AWS account, which removes any additional ACLs. If the operation fails, you can run the sync command again without duplicating previously copied objects
 					
-   * S3 pattern de URL (Site Static)
-       * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
-           * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
-           * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
+* S3 pattern de URL (Site Static)
+  * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
+    * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
+    * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
 							
-   * S3 Byte Range Fetch						
-       * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
+* S3 Byte Range Fetch						
+  * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
 					
    * S3 Select 
        * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
-       * Alerta de exame:
-           * Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
- * S3 Anti Pattern
-       * Cheio de Arquivos Pequenos
-       * Arquivos no sistema POSIX
-       * WebSite com conteudos Dinamicos
-       * Features de buscas e queries, rapidamente alterando o dado
+**Alerta de exame:**
+Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
-* Preço
+### S3 Anti Pattern
+* Cheio de Arquivos Pequenos
+* Arquivos no sistema POSIX
+* WebSite com conteudos Dinamicos
+* Features de buscas e queries, rapidamente alterando o dado
 
-    * **Armazenamento** : Você paga pelo armazenamento de objetos nos buckets do S3. A taxa cobrada depende do tamanho do objeto, do tempo de armazenamento dos objetos durante o mês e da classe de armazenamento
+### Preço
 
-    * **Solicitação** : paga pelas solicitações efetuadas em buckets e objetos do S3. Os custos de solicitação do S3 são baseados no tipo de solicitação e são cobrados de acordo com a quantidade de solicitações.
+* Armazenamento : Você paga pelo armazenamento de objetos nos buckets do S3. A taxa cobrada depende do tamanho do objeto, do tempo de armazenamento dos objetos durante o mês e da classe de armazenamento
 
-    * **Transferência** : Você paga por toda a largura de banda para dentro e para fora do Amazon S3, exceto pelo seguinte:
-        * Dados transferidos para a Internet nos primeiros 100 GB por mês, agregados em todos os produtos e regiões da AWS (exceto China e GovCloud)
-        * Transferência de dados para DENTRO: da Internet para o Amazon S3;
-        * Dados transferidos entre buckets do S3 na mesma região da AWS. 
-        * Dados transferidos de um bucket do Amazon S3 para qualquer serviço da AWS dentro da mesma região AWS que o bucket do S3 (incluindo para uma conta diferente na mesma região da AWS).
-        * Dados transferidos para fora para o Amazon CloudFront (CloudFront).
-        ** O preço a seguir é baseado nos dados transferidos para dentro e para fora do Amazon S3 (via Internet pública)
+* Solicitação : paga pelas solicitações efetuadas em buckets e objetos do S3. Os custos de solicitação do S3 são baseados no tipo de solicitação e são cobrados de acordo com a quantidade de solicitações.
 
-    * **Gerenciameno e análise** : Você paga pela análise e recursos de gerenciamento de armazenamento (inventário do Amazon S3, S3 Storage Class Analysis, S3 Store Lens e marcação de objetos do S3) habilitados nos buckets da sua conta. A cobrança da análise e do gerenciamento de armazenamento do S3 é feita por recurso,
-
-    * **Replicação** : Para Cross-Region Replication (CRR) e Same-Region Replication (SRR), você paga as cobranças do S3 para armazenamento nas classes de armazenamento do S3 de destino selecionadas, para a cópia primária, para solicitações PUT de replicação e para cobranças de recuperação de armazenamento de acesso infrequente aplicáveis. Para a CRR, você também paga pela transferência de dados para FORA entre regiões, do S3 para cada região de destino. Ao usar o S3 Replication Time Control, você também paga uma taxa de transferência de dados do Replication Time Control e as cobranças de métricas do S3 Replication, que são feitas na mesma taxa que as métricas personalizadas do Amazon CloudWatch.
-
-   * **S3 Object Lamdba** : Quando você usa o S3 Object Lambda, sua solicitação S3 GET invoca uma função do AWS Lambda que você define. Esta função processará seus dados e retornará um objeto processado de volta a sua aplicação. Na região Leste dos EUA (Norte da Virgínia), você paga 0,0000167 USD por GB/segundo pela duração de sua função do AWS Lambda, e 0,20 USD por 1 milhão de solicitações do AWS Lambda. 
-
-    * **As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.**
-
-
+* Transferência : Você paga por toda a largura de banda para dentro e para fora do Amazon S3, exceto pelo seguinte:
+  * Dados transferidos para a Internet nos primeiros 100 GB por mês, agregados em todos os produtos e regiões da AWS (exceto China e GovCloud)
+  * Transferência de dados para DENTRO: da Internet para o Amazon S3;
+  * Dados transferidos entre buckets do S3 na mesma região da AWS. 
+  * Dados transferidos de um bucket do Amazon S3 para qualquer serviço da AWS dentro da mesma região AWS que o bucket do S3 (incluindo para uma conta diferente na mesma região da AWS).
+  * Dados transferidos para fora para o Amazon CloudFront (CloudFront).
+  ** O preço a seguir é baseado nos dados transferidos para dentro e para fora do Amazon S3 (via Internet pública)
+* Gerenciameno e análise : Você paga pela análise e recursos de gerenciamento de armazenamento (inventário do Amazon S3, S3 Storage Class Analysis, S3 Store Lens e marcação de objetos do S3) habilitados nos buckets da sua conta. A cobrança da análise e do gerenciamento de armazenamento do S3 é feita por recurso,
+* Replicação : Para Cross-Region Replication (CRR) e Same-Region Replication (SRR), você paga as cobranças do S3 para armazenamento nas classes de armazenamento do S3 de destino selecionadas, para a cópia primária, para solicitações PUT de replicação e para cobranças de recuperação de armazenamento de acesso infrequente aplicáveis. Para a CRR, você também paga pela transferência de dados para FORA entre regiões, do S3 para cada região de destino. Ao usar o S3 Replication Time Control, você também paga uma taxa de transferência de dados do Replication Time Control e as cobranças de métricas do S3 Replication, que são feitas na mesma taxa que as métricas personalizadas do Amazon CloudWatch.
+* S3 Object Lamdba : Quando você usa o S3 Object Lambda, sua solicitação S3 GET invoca uma função do AWS Lambda que você define. Esta função processará seus dados e retornará um objeto processado de volta a sua aplicação. Na região Leste dos EUA (Norte da Virgínia), você paga 0,0000167 USD por GB/segundo pela duração de sua função do AWS Lambda, e 0,20 USD por 1 milhão de solicitações do AWS Lambda. 
+* As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.
 
 ## Athena
 Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
