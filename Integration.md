@@ -12,10 +12,9 @@ A funcionalidade pub/sub de A2A fornece tópicos para sistemas de mensagens de a
 * Standard : Maior performace, não garante ordem, garante a entrega de pelo menos uma vez a mensagem
 * FIFO : Menor performace, garante ordem, não tem mensagem duplicada
     * O nome de uma fila FIFO deve terminar com o sufixo .fifo. O sufixo conta para a cota de nomes de fila de 80 caracteres. Para determinar se uma fila é FIFO, você pode verificar se o nome da fila termina com o sufixo.
-		
-			Obs.: Uma vez criada, não é possível a conversão do tipo da fila, caso necessite deve ser deletada e criada uma nova.
-	
-    * Suporta até 3,000 mensagens por segundo
+**Obs.: Uma vez criada, não é possível a conversão do tipo da fila, caso necessite deve ser deletada e criada uma nova.**
+* Suporta até 3,000 mensagens por segundo
+* Suporta até 10 transações por operação
 	
 * Tamanho :
 Ilimitado			
