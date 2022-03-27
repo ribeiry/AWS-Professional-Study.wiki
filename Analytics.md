@@ -46,6 +46,8 @@ O processo para configurar a conceção para copiar o snapshot seguindo os segui
    *  Especifica o KMS Key ID para que você está criando a concessão. Se voce não especificar um Key ID, a permissão aplicada sera a chave default.
 2. Na Região de origem, habilite a copia do snapshots e espeficica o nome do snapshot copia a garantia que voce irá cria no destino da Região. 
 
+O procedimento dos processos é somente necessário se voce habilitar a copia de snapshots usando o AWS CLI, O Amazon RedShift API, ou SDKs. Se voce usar o console, Amazon RedShift prove e propõe workflow para configurar a permissão quando você habilitar o cross-Region copia do snapshot.  
+Depois do snapshot foi copiado para a região de destino, Amazon Redshift descriptografa o snapshot usando a chave raiz na sua região de Origem e re-encripta temporariamente usando uma chave randomica gerada pelo RSA que o Amazon RedShift gerencia internamente. O Amazon Redshift então copia o snapshot sobre o canal de segurança da região de destino, descriptografando o snapshot usando a chave gerada internamente gerenciada pelo RSA, e então re-encripta o snapshot usando a chave raiz para a região de destino.
 
 ## SageMaker
 
