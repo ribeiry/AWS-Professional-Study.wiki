@@ -97,6 +97,9 @@ O Multi-Attach do Amazon EBS permite anexar um único volume SSD de IOPS provisi
 * Através de um snapshot é possivel se criar uma imagem de AMI
 * O Snapshot é salvo automaticamente em um S3
 	
+### Custo
+O custo do EBS é cobrar pela alocação do recurso e não pelo uso de armazenamento. Vale lembrar que o EBS do tipo Could o minimo de armazenamento é de 128 GB
+
 
 ## S3
 ### Características do Serviço	
