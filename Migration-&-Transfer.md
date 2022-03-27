@@ -80,6 +80,8 @@ Data validation requer um tempo adicional, além do tempo da migração em si. O
 ### Snowmobile
 * Escala acima de 100PB	
 
+**Snowball tem um tempo médio de tem tipicamente de 5 à 7 dias**
+
 ## AWS Application Discovery Service
 O AWS Application Discovery Service ajuda você a planejar sua migração para a nuvem AWS, coletando dados de uso e configuração sobre seus servidores locais. O Application Discovery Service é integrado ao AWS Migration Hub, o que simplifica seu rastreamento de migração, pois agrega suas informações de status de migração em um único console
 		
