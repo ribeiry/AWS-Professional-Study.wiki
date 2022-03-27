@@ -1,5 +1,5 @@
 ## ElasticCache
-   ### Elasticache for Redis: 
+   ### Elasticache for Redis
   ElastiCache for Redis é um datastore na memória com performance excepcional que oferece latência inferior a um milissegundo a aplicativos em tempo real na escala da Internet.
    * Operações disponíveis :
        * Sorted Sets
@@ -14,7 +14,7 @@
   * Quando utilizar : 
 Building real-time apps across versatile use cases like gaming, geospatial service, caching, session stores, or queuing, with advanced data structures, replication, and point-in-time snapshot support.
 	
-### Elasticache for Memcached : 
+### Elasticache for Memcached
 Serviço de armazenamento chave e valor em memória, que pode ser usado como cache ou data store
 * Armazenamento de Sessão
 * Não suporta replicação de dados e entrega menor disponibilidade
