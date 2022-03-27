@@ -32,7 +32,7 @@ Developers can use one of the supported programming languages to define reusable
 ## Serveless
 A computação 'sem servidor' não consiste em eliminar servidores, mas em transferir a maior parte da responsabilidade pela infraestrutura e operação da infraestrutura para um fornecedor, para que você possa se concentrar mais nos serviços de negócios.
 	
-### Lambda : 
+### Lambda
 * Serviços que acessam : ELB, Kinesys, SQS, API Gateway
 * Cobrado por quantidade de memoria e tempo de consumo.
 * Tempo máximo de execução de uma função Lambda é de 15 min.
@@ -67,8 +67,14 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 - Tempo de resposta maximo de 15 minutos
 - Concorrencia máxima de 1000
 - /tmp no maximo de 512 MB
-- 
 
+#### Lambda Redes
+
+Funções lambdas sempre opera em sua propria VPC. Por defautl, sua função tem habilitada tudo para fazer requisições de rede para qualquer endereço publico na internet, isso inclui acesso para qualquer API da AWS publica. Por exemplo:
+
+Sua função pode interagir com AWS DynamoDb API para PutItem ou queries para dados. Voce deve somente habilitar suas funções para VPC quando voce precisa para interagir com um recurso privado locado em uma private subnet. Um RDS instancia é um bom exemplo.
+
+Uma vez que suas funções é VPC-habilitado, todos os traficos de redes de sua função é sujeito ao encaminhamento da sua regra de rota da sua VPC/Subnet. Se sua função precisa interagir com um recurso publico, voce irá precisar de uma navegar através de um NAT gateway ou em uma subnet publica.
 
 #### Proxy Lambda :
 Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
