@@ -84,8 +84,15 @@ O Amazon Aurora Global Database fornece acesso apenas de leitura a um banco de d
 Em caso de indisponibilidade da instancia Master o cluster Aurora toma as seguintes ações: 
 1. Promove uma réplica saudável para a instancia master de acordo com a prioridade setada para a réplica ou de acordo com o tamanho, réplica ou de maneira aleatória.	
 2. Se nenhuma Read Réplica saudável está disponível uma nova Instancia Master é criada, levando o aumento de down time.
+
 ### Multi AZ
 É possível transformar um cluster existente do Aurora em um cluster Multi-AZ adicionando uma nova instância de leitor e especificando uma zona de disponibilidade diferente.
+
+O Aurora armazena cópias dos dados em um cluster de banco de dados em várias zonas de disponibilidade em uma única região da AWS. O Aurora armazena essas cópias independentemente de as instâncias no cluster de banco de dados abrangerem várias zonas de disponibilidade. Para obter mais informações sobre o Aurora, consulte Gerenciar um cluster de banco de dados do Amazon Aurora.
+
+Quando os dados são gravados na instância de banco de dados primária, o Aurora replica de forma síncrona os dados nas zonas de disponibilidade para seis nós de armazenamento associados ao volume do cluster. Isso fornece redundância de dados, elimina congelamentos de E/S e minimiza picos de latência durante os backups do sistema. A execução de uma instância de banco de dados com alta disponibilidade pode aumentar a disponibilidade durante a manutenção planejada do sistema e ajudar a proteger seus bancos de dados contra falhas e interrupção da zona de disponibilidade. Para obter mais informações sobre zonas de disponibilidade,
+
+
   * Tipos de EndPoint
     * Built-in Cluster
 		Built-in Cluster é o endpoint de escrita que se conecta a instancia primária do cluster
