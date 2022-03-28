@@ -58,7 +58,7 @@ Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha n
     2. A nova DB é restaurada do snapshot na nova AZ
     3. A sincronização é estabelecida entre as duas instancias
 
-[ Multi AZ RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/images/multi-az-db-cluster.png)
+![Multi AZ RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/images/multi-az-db-cluster.png)
 
 ### Cross-Region Read Replicas for Amazon RDS for MySQL
 É possivel criar uma read replica aonde voce pode criar instancias de leitura em outras regiões e master fica em uma unica area.
