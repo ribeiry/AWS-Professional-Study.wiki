@@ -64,6 +64,13 @@ Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha n
 É possivel criar uma read replica aonde voce pode criar instancias de leitura em outras regiões e master fica em uma unica area.
 [ Como criar um read replica cross region](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html)
 
+* Melhore seus recursos de recuperação de desastres.
+* Dimensione as operações de leitura para uma região da AWS mais próxima de seus usuários.
+* Facilite a migração de um datacenter em uma região da AWS para um datacenter em outra região da AWS.
+* Não suportado para SQL Server.
+
+![RDS Cross Region Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/images/read-replica-cross-region.png)
+
 
 
 ## Aurora
