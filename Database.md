@@ -69,6 +69,7 @@ Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha n
 * Dimensione as operações de leitura para uma região da AWS mais próxima de seus usuários.
 * Facilite a migração de um datacenter em uma região da AWS para um datacenter em outra região da AWS.
 * Não suportado para SQL Server.
+* Read Replicas can be manually promoted to a standalone database instance for RDS MySQL
 
 ![RDS Cross Region Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/images/read-replica-cross-region.png)
 
@@ -101,7 +102,8 @@ Quando os dados são gravados na instância de banco de dados primária, o Auror
 		Built-in Reader é o endpoint de leitura que balanceia a carga de leitura entre as Read Réplicas do cluster aurora, caso não haja Read Replicas definidas esse endpoint passa a consumir os dados da Instancia primária. 
 
 ### Aurora Read Replica
-Aurora Replicas trabalha bem para scaling para leitura por que eles são totalmente dedicados para operações de leitura em seu cluster. Operações de escrita são gerenciada pela instancia primaria. Por que o volume do cluster é compartilhado através de todas DB instancias, minimo e adicionais trabalham quando é requerida para replicação a uma copia de dados para cada Aurora Replica.
+* Aurora Replicas trabalha bem para scaling para leitura por que eles são totalmente dedicados para operações de leitura em seu cluster. Operações de escrita são gerenciada pela instancia primaria. Por que o volume do cluster é compartilhado através de todas DB instancias, minimo e adicionais trabalham quando é requerida para replicação a uma copia de dados para cada Aurora Replica.
+* Read Replicas for Aurora MySQL can be promoted to the primary instance
 
 ![Aurora Read Replica drawio](https://user-images.githubusercontent.com/12723720/158912873-a23c0109-b77c-4eae-8999-e17389fd71f4.png)
 
