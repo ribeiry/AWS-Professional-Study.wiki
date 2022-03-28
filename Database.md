@@ -51,7 +51,7 @@ O AWSAuthenticationPlugin  é um plugin fornecido pela AWS, do qual ele se conec
 
 ### Multi-AZ
 Multi-AZ RDS creates a replica in another AZ and synchronously replicates to it (DR only). 
-* Multi-AZ deployments for the MySQL, MariaDB, Oracle and PostgreSQL engines utilize synchronous physical replication. 
+* Multi-AZ deployments for the MySQL, MariaDB, Oracle and PostgreSQL engines utilize **synchronous** physical replication. 
 * Multi-AZ deployments for the SQL Server engine use synchronous logical replication (SQL Server-native Mirroring technology).
 Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha necessidade de para a instancia, o que acontece é :
     1. É tirado um snapshot
@@ -65,6 +65,7 @@ Para sair de um modelo Single-AZ para Multi-AZ apenas click em modify, não ha n
 [ Como criar um read replica cross region](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html)
 
 * Melhore seus recursos de recuperação de desastres.
+* Replicação **Asynchronous**
 * Dimensione as operações de leitura para uma região da AWS mais próxima de seus usuários.
 * Facilite a migração de um datacenter em uma região da AWS para um datacenter em outra região da AWS.
 * Não suportado para SQL Server.
