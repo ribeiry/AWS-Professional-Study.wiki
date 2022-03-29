@@ -163,10 +163,30 @@ Crie endpoints: de entrada, de saída ou ambos.
 Para endpoints de saída, crie uma ou mais regras de encaminhamento, que especificam os nomes de domínio para os quais você deseja rotear consultas de DNS para sua rede.
 Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.			
 			
-### forwarding rules
+### Forwarding rules
 Se você quiser que o Resolvedor encaminhe consultas de nomes de domínio especificados para sua rede, crie uma regra de encaminhamento para cada nome de domínio e especifique o nome do domínio para o qual deseja encaminhar consultas;
 
 Obs.: Você não pode configurar forwarding rule em um inbound resolver.
+
+
+### FQDN
+
+A Fully Qualified Domain Name (FQDN), as vezes se refere para um nome de dominio absoluto, é um nome de dominio que especifica exatamente qual é o local em que a arvore hierarquica do DNS. Isso especifica todos os niveis de dominio, incluindo o dominio do topo e raiz da zona. O FDN é distinguido pelo falta de ambiguidade em termos de localização da zona DNS na hierarquia dos rótulos DNS: ela pode ser interpretada apenas de uma maneira. 
+O DNS são leituras de direito e esquerdo, entretanto nós precisamos saber iniciar para encontrar para local explicito de um host usando DNS. Usando essa informação nós podemos ver como DNS requisita/pesquisadas (A zona DNS checa) os seguintes processos:
+
+1. A zona raiz, inicia no topo hierarquico, é representado simplesmente por um full stop(periodo), como um sem nome e sem rotulo. Tipico DNS que irá usar um longo-estabilizada zona de raiz que é coordenado pela IANA (um departamento da ICANN). 
+2. Sob a zona raiz está o domínio de primeiro nível (TLD).
+3. Sob estes está um Domínio de Segundo Nível (SLD), que é um subdomínio do TLD acima dele.  
+4. Sob estes pode haver um Domínio de Terceiro Nível, ainda outro subdomínio do SLD acima dele. 
+
+
+Cada subdomínio é um domínio filho de cada domínio acima dele (seu domínio pai) e separado por um ponto final. Com o ponto final representando a zona raiz. Devido à falta de um rótulo/nome para esta zona, muitas vezes ela não é representada em muitos softwares, como navegadores da web. Resultando em uma hierarquia DNS terminando com o domínio de nível superior sem ponto final, no entanto, este é na verdade apenas um nome de domínio parcialmente qualificado (PQDN), já que podemos supor com segurança que queremos usar o mesmo, acordado, raiz para interagir com o domínio que queremos (embora existam zonas raiz alternativas).
+
+Devido à distinta falta do ponto final representando a zona raiz. Nos casos em que o FQDN é crítico, como em registros de arquivo/servidor de zona DNS, o caractere ponto final (ponto) é necessário para formar o nome de domínio totalmente qualificado.
+
+
+![DNS_schema svg](https://user-images.githubusercontent.com/12723720/160718009-6440a7ac-b118-431c-9949-d95874a826fd.png)
+
 
 ## Triade de serviços escaláveis
 - ELB
