@@ -111,7 +111,7 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
      * Não tem a necessidade de chamada de API, usa o modelo de push
 * Pode pode ser consumido por função lambda, Kinesis Data Analytics, Kinesis Data Firehouse e Containers
 
-#### Kinesis Producer e Kinesis Consumer
+#### Enhanced Fan-Out
 Você deve usar enhanced fan-out se tiver vários consumidores recuperando dados de um fluxo em paralelo. Com o fan-out aprimorado, os desenvolvedores podem registrar consumidores de stream para usar o fan-out aprimorado e receber seu próprio canal de 2 MB/segundo de throughput de leitura por shard, e esse throughput é dimensionado automaticamente com o número de shards em um stream.
 ![Enhaced Fan-Out](https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2018/08/16/enhanced_fan-out-1024x504.png)
 
