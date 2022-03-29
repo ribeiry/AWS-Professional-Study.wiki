@@ -37,6 +37,12 @@ AWS CloudFormation StackSet extends the functionality of stacks by enabling you 
 O AWS CloudFormation fornece várias funções internas que ajudam você a gerenciar as stacks. Use funções intrínsecas nos modelos para atribuir valores às propriedades que não estão disponíveis até o runtime.
 Você só pode usar funções intrínsecas em partes específicas de um modelo. Atualmente, você pode usar funções intrínsecas em propriedades de resources, outputs, metadata attributes, e update policy attributes. Você também pode usar funções intrínsecas para criar condicionalmente recursos da stack.		
 
+## SAM
+
+O AWS Serverless Application Model (SAM) é um framework open-source para construir aplicações serverless. Isso prove syntax de funções abreviadas, apis, databases e eventos de mapeamento de origem. somente algumas linhar por recurso, voce pode definir a aplicação voce pode modelar usando YAML. Durante deploys, SAM transforma e expande sua syntax dentro do CloudFormation syntax, habilitando voce construir aplicações serverless mas rapido.
+Para iniciar a construção de aplicações baseada em SAM, use o AWS SAM CLI. SAM CLI prove o a execução do ambiente deixando que voce deixe o seu ambiente de construção, para testar e debugar as suas aplicações definido pelo SAM template ou através do CDK. Voce pode usar também o SAM CLI para deployar suas aplicações na AWS, ou criar integração continua de segurança e CI/CD que segue as melhores praticas de integrações com AWS nativa. SAM e SAM CLI são open source abaixo da liçenca Apache 2.0. 
+Voce pode endereça seus casos de uso, voce pode usar a feature de divisão  de trafego do SAM facilmente testando a nova versão de Lambda function sem ter que mover manualmente 100% do seu trafico para a nova versão de uma vez.
+
 ## AWS CDK
 
 O AWS CDK é um framework de desenvolvimento de software para definir uma infraestrutura cloud em codigo e provisionar através do CloudFormation. Voce pode usar o AWS CDK para definir seu recurso cloud em sua linguagem familiar. O AWS CDK suporta TypeScript, JavaScript, Python, Java e C#/.Net.
