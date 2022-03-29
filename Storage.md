@@ -248,7 +248,7 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
            * Utilizado quando não é utilizado cloud front para entrega de conteúdo.
            * Validade default é 3600 segundos, voce pode alterar no parametro --expires-in-time_by_seconds
 
-**Observação: As listas de controle de acesso (ACLs) do Amazon S3 permitem que você gerencie o acesso a buckets e objetos. Ele não pode ser usado para impor controles de conformidade. **						
+**Observação: As listas de controle de acesso (ACLs) do Amazon S3 permitem que você gerencie o acesso a buckets e objetos. Ele não pode ser usado para impor controles de conformidade.**						
    * Event Notification
        * O recurso de notificação do Amazon S3 permite que você receba notificações quando certos eventos acontecem em seu bucket. Para habilitar notificações, você deve primeiro adicionar uma configuração de notificação que identifica os eventos que você deseja que o Amazon S3 publique e os destinos para onde deseja que o Amazon S3 envie as notificações.
 						
