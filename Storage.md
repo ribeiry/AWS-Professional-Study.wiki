@@ -194,6 +194,11 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 * Você pode escolher a chave KMS ou SSE-S3 de encrypt de dados da réplica.
 * Voce pode determinar quais objetos replicar por prefixo ou tags ou ambos
 * A replicação acontece apenas de novos objetos a patir do momento que a replicação foi configurado
+
+### UNLOAD from Redshift  to S3 Bucket
+* Por padrão, um objeto do S3 pertence à conta da AWS que o carregou. Isso é verdade mesmo quando o bucket pertence a outra conta. Como os arquivos de dados do Amazon Redshift do comando UNLOAD foram colocados em seu bucket por outra conta, você (o proprietário do bucket) não tem permissão padrão para acessar esses arquivos.
+* Para obter acesso aos arquivos de dados, uma função do AWS Identity and Access Management (IAM) com permissões entre contas deve executar o comando UNLOAD novamente.
+
 					
 ### Analytics
 * Analisa o comportamento de utilização dos objetos e sugere um período de lifeciclye rule
