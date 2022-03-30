@@ -6,6 +6,14 @@
 * Avalia todas as regras antes de decidir em que momento permitir o trafego
 * Suporta apenas regra de permissão "allows"
 * Tanto Security Groups quanto NACL são refletidas as alterações imediatamente.
+* Regras Default de um Security Group Default : 
+    * Permite tráfego de entrada de interfaces de rede e instâncias atribuídas ao mesmo grupo de segurança.
+    * Permite todo o tráfego IPv4 de saída.
+    * Permite todo o tráfego IPv6 de saída. (Essa regra será adicionada somente se sua VPC tiver um bloco CIDR IPv6 associado.)
+
+* Regras Default de um Security Group Custom : 
+    * Não permite nenhum tráfego de entrada.
+    * Permite todo o tráfego de saída. 
 
 ## NACL
 * Regras são stateless (Não mantém o estado) regra de entrada não vale para saída
@@ -13,8 +21,6 @@
 * As regras são executadas do menor para o maior (aconselhável enumera-las de 100 em 100)
 * Permite acesso entre subnetes
 * As NACL's tem precedencia em cima dos security groups
-
-
 
 ## Firewall Manager
 
