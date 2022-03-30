@@ -161,8 +161,16 @@ Obs.: Habilitada por default quando utilizado VPC interface endpointSecret Manag
 O console do Route 53 Resolver inclui um assistente que orienta você durante as etapas a seguir para começar a usar o Resolver:
 Crie endpoints: de entrada, de saída ou ambos.
 Para endpoints de saída, crie uma ou mais regras de encaminhamento, que especificam os nomes de domínio para os quais você deseja rotear consultas de DNS para sua rede.
-Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.			
-			
+Se você criou um endpoint de saída, escolha a VPC com a qual deseja associar as regras.	
+
+### Resolver consultas de DNS entre VPCs e sua rede On Premises
+
+* **Endpoint de entrada** : os resolvedores de DNS em sua rede on premise podem encaminhar consultas de DNS para o Route 53 Resolver, por meio desse endpoint. Isso permite que os resolvedores de DNS resolvam facilmente os nomes de domínio para recursos da AWS, como instâncias do EC2 ou registros em uma zona hospedada privada do Route 53
+![DNS Resolver - Endpoint de Entrada](https://docs.aws.amazon.com/pt_br/Route53/latest/DeveloperGuide/images/Resolver-inbound-endpoint.png)
+
+* **Endpoint de saída** : o Resolver encaminha condicionalmente consultas para resolvedores em sua rede por meio desse endpoint. Para encaminhar consultas selecionadas, crie regras do Resolver que especificam os nomes de domínio para as consultas de DNS que você quer encaminhar (como example.com) e os endereços IP dos resolvedores de DNS da sua rede on premise para os quais você quer encaminhar as consultas. Se uma consulta corresponder a várias regras (example.com, acme.example.com), o Resolver escolherá a regra com a correspondência mais específica (acme.example.com) e encaminhará a consulta aos endereços IP especificados nessa regra.
+![DNS Resolver - Endpoint de Saída.](https://docs.aws.amazon.com/pt_br/Route53/latest/DeveloperGuide/images/Resolver-outbound-endpoint.png)
+
 ### Forwarding rules
 Se você quiser que o Resolvedor encaminhe consultas de nomes de domínio especificados para sua rede, crie uma regra de encaminhamento para cada nome de domínio e especifique o nome do domínio para o qual deseja encaminhar consultas;
 
