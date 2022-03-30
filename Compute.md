@@ -25,6 +25,8 @@ Developers can use one of the supported programming languages to define reusable
         * Versão
         * Ambiente
     * Suporte ao Docker
+    * Economia de custo : 
+        * Para economia de custo, o ambiente pode ser provisionado e encerrado através de uma Lambda execution role concedendo as permissões de ambiente do Elastic Beanstalk necessárias e atribua a role às funções do Lambda. Configure regras do Amazon CloudWatch Events baseadas em expressão cron para trigar as funções do Lambda 
 
 * Deployment :
     * With AWS Elastic Beanstalk you can perform a blue/green deployment, where you deploy the new version to a separate environment, and then swap CNAMEs of the two environments to redirect traffic to the new version instant
