@@ -162,6 +162,28 @@ A sua conexão é feita apartir de um Direct Connect comum, o que permite a cone
     * Usa a chave IAM da assinatura do  IAM Principal
     * Tempo de vida limitado
 
+### Headers e distribuição - Overview
+
+Por padrão, CloudFront não considera headers quando cachea seus objetos em edge locations. Se sua origin retorna dois objetos e eles são somente diferentes por valores na requisição dos headers, CloudFront cacheia somente uma versão do objeto.
+Voce pode configurar CloudFront encaminhar dois headers para origin, quais causas CloudFront para cachear multiplas versões de um objeto baseado em valores de um ou mais requisição do header. Para configurar CloudFront para cachear objetos baseados no valores especificos headers, voce especifica cache atras das configurações para a sua distribuição.
+Por exemplo, suponhamos que uma visão de requisição para uma imagem "logo.jpg" contai um produto customizado no header que o valor qualquer "_Acme_" ou "_Apex_". 
+Quando sua configuração CloudFront para cachear seus objetos baseado no valor de um Product Header, CloudFront encaminha sua requisição para qual o valor do Product header é "_Acme_" e uma vez para a requisição para o valor "_Apex_"
+
+Voce pode configurar cada cache por comportamento de distribuição para um desse seguintes itens:
+
+* Encaminhamento de todos os headers para a sua origem
+
+` Importante`
+	`Se sua configuração de CloudFront encaminhar todos os headers para a sua origem, CloudFront não cacheia os objetos associados com esse comportamento de cache. Ao inves disso, ele envia sempre a requisição para a origem.`
+
+* Encaminhamento de uma lista de headers que voce especifica. CloudFront cacheia seus objetos no valor com todos os especificos headers. CloudFront também encaminha headers por default, mas esse cache de seus objetos são baseados somente nos headers que voce especificar.
+
+* Encaminhamento somente headers default. Nessa configuração, CloudFront não cacheia seu objeto baseado em valores na requisição do seu header.
+
+
+Para atual numero de cotas de headers que voce pode encaminhar em cada comportamento de cache por requisição de uma cota mais alta.
+
+
 ## API Gateway 
 * Características do serviço :
     * Não suporta GraphQL
