@@ -147,11 +147,11 @@ A sua conexão é feita apartir de um Direct Connect comum, o que permite a cone
     * RTMP : Usado para streaming de mídia, cuja a origem seja um bucket do S3. (não suportado para URL Assinada)
 * OAI previne que os usuarios possam visualizar os seus arquivos no S3 por está usando simplesmente uma URL direta para o arquivo. Ao invés de acessar via CloudFront
 
-# URL Assinada vs Cookies
+### URL Assinada vs Cookies
 * Uma signed URL é para um arquivo individual, (1 URL Assinada = 1 Arquivo), ex.: Um documento, um vídeo, ou um arquivo específico.
 * Um signed cookie é para multiplos arquivos, (1 Cookie assinado = multiplos arquivos), ex.: Uma plataforma que contém diversos vídeos, tutoriais etc
 
-# CloudFront Signed URL vs S3 Pre-Signed URL
+### CloudFront Signed URL vs S3 Pre-Signed URL
 * CloudFront Signed URL:
     * Permite acesso para um path, independente da origem
     * Par de chaves de toda a conta apenas o root pode gerenciar
