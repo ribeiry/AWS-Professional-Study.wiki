@@ -183,6 +183,31 @@ Voce pode configurar cada cache por comportamento de distribuição para um dess
 
 Para atual numero de cotas de headers que voce pode encaminhar em cada comportamento de cache por requisição de uma cota mais alta.
 
+### Selecionando Headers para ser cacheados
+
+O Header que voce pode encaminhar para a origem e que o CloudFront  baseia o cacheamento na dempedencia de sua origem é um bucket ou uma origem customizada.
+
+* Amazon S3 - Voce pode configurar o CloudFront para encaminhar e cachear o seus objetos baseados em um numero especifico de headers. Entretanto, nós recomendamos que voce evite encaminhamento de headers com um Amazon S3 origem a menos que voce precise implementar um  CORS ou voce queira personalizar um conteudo usando um Lambda@Edge em usa origin-facing events.
+  * Para configurar CORS, voce deve encaminhar headers que permite CloudFront distribuir o conteudo para websites que são habilitados para CORS.
+  * Para personalizar conteudo usando headers que voce encaminha para o seu Amazon S3 origem, voce deve escrever e adicionar um Lambda@Edge function e associar-la então a uma distribuição de CloudFront que será gatilhado por uma origin-facing event.
+Nós recomendamos que voce evite encaminhamento de headers que não são usados para personalizar conteudos por que encaminhamento de headers extra pode reduzir o cache hit ratio. Isso causará que o CloudFront não poderá servir muitas requisições de um edge cache, as proporções para todas requisições
+
+* Origem Customizada - Voce pode configurar CloudFront para cachear baseado no valor de muitas requisições do header exceto para as seguintes:
+
+  * Connection
+
+  * Cookies –  Se voce quer encaminhar e cachear baseado em cookies, voce usa um separador na configuração de sua distribuição.
+
+  * Host (for Amazon S3 origins)
+
+  * Proxy-Authorization
+
+  * TE
+
+  * Upgrade
+
+Voce pode configurar CloudFront para cachear objetos baseado em valores em Date e User-Agent headers, mas nós não recomendamos isso.
+Esses headers tem numeros possiveis de valores, e cacheia baseado em seus valores que pode causar CloudFront para encaminhar requisições significativas para sua origem.
 
 ## API Gateway 
 * Características do serviço :
