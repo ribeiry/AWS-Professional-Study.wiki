@@ -115,6 +115,25 @@ Servicos providers pode especificar um private DNS name para um novo endpoint se
 * Como solução de custo mais efetivo para backup ou failover, uma VPN pode ser utilizada com prioridade mais alta no mesmo BGP (Border Gateway Protocol), o Direct Conection sempre terá preferência, a menos que não esteja disponível.
 * Um Direct Conect é permitido apenas para um Data Center, não é possivel ter mais de um Data Center atrelado a um Direct Connect.
 
+## LAG
+
+Você pode usar várias conexões para aumentar a largura de banda disponível. LAG é uma interface lógica que usa o protocolo Link Aggregation Control Protocol (LACP) para agregar várias conexões a um único endpoint do AWS Direct Connect, o que permite tratá-las como uma única conexão gerenciada. Os LAGs simplificam a configuração porque a configuração LAG se aplica a todas as conexões do grupo.
+
+nota
+O LAG multi-chassis (MLAG) não é suportado porAWS.
+
+No diagrama a seguir, você tem quatro conexões, com duas conexões para cada local. Você pode criar um LAG para as conexões que são encerradas no mesmo local e, depois, usar os dois LAGs em vez das quatro conexões para configuração e gerenciamento.
+
+![LAG](https://docs.aws.amazon.com/pt_br/directconnect/latest/UserGuide/images/LAG_description.png)
+
+Você pode criar um LAG com base em conexões existentes ou provisionar conexões novas. Depois que tiver criado o LAG, você poderá associar conexões existentes (independentes ou parte de outro LAG) ao LAG.
+
+As seguintes regras se aplicam:
+   * Todas as conexões devem ser conexões dedicadas e ter uma velocidade de porta de 1 Gbps, 10 Gbps ou 100 Gbps.
+   * Todas as conexões no LAG devem usar a mesma largura de banda.
+   * Você pode ter no máximo duas conexões 100G ou quatro conexões com uma velocidade de porta inferior a 100G em um LAG. Cada conexão no LAG é contabilizada no limite geral de conexões para a Região.
+   * Todas as conexões no LAG devem ser encerradas no mesmo endpoint do AWS Direct Connect.
+
 ## Direct Connect Gateway
 A sua conexão é feita apartir de um Direct Connect comum, o que permite a conexão entre VPCs, em multiplas regiões, sobre um dos seguintes gateways : 
 * Virtual Private Gateway
