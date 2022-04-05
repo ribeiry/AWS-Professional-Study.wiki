@@ -17,6 +17,8 @@ Developers can use one of the supported programming languages to define reusable
 	
 ## Elastic BeanStalk
 * Características do Serviço :
+    * Utiliza componentes como : EC2, Auto Scaling Group, Elastic Load Balancers, RDS, etc…
+    * O ASG pode combinar as opções de compra do Amazon EC2 e manter uma combinação de instâncias sob demanda e spot.
     * Logs de aplicação são armazenados no S3
     * Arquivos de log do servidor podem opcionalmente serem armazenados em um S3 ou em um CloudWatch Logs
     * Permite controle administrativo ao cluster EC2, pode ser acessado via SSH.
