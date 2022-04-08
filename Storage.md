@@ -159,7 +159,9 @@ O custo do EBS é cobrar pela alocação do recurso e não pelo uso de armazenam
 ### S3 Object Lock
 * Característica do Serviço : 
   * Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
-							
+	
+  * Pode ser habilitado apenas durante a criação do bucket e apenas para buckets com versionamento habilitado.
+						
 ### Retention Períod : 
 * Especifica um período fixo de tempo que um objeto ou bucket se mantém bloqueado. Durante esse período o objeto é WORM, e não pode ser alterado ou deletado.
 							
