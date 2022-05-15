@@ -46,17 +46,14 @@ Essa feature é construida para usando padrões de algoritmos : SHA-256 para has
 
 #### Por que usar ?
 
-Validação de arquivos de log é muito valioso para segurança e investigações.
+Validação de arquivos de log é muito valioso para segurança e investigações. Por ecemplo, uma validação de arquivos de logs habilitados como assertivo positivamente que o proprio arquivo de log não foi modificado or que particular credenciais performou especifica atividade de API. O CloudTrail Log file intregrity validation processa também e deixa voce saber se um arquivo de log foi deletado ou alterad, ou assertivo positivamente que o arquivo de log não foi entregue para a sua conta durante um determinado periodo
 
-Why use it?
-Validated log files are invaluable in security and forensic investigations. For example, a validated log file enables you to assert positively that the log file itself has not changed, or that particular user credentials performed specific API activity. The CloudTrail log file integrity validation process also lets you know if a log file has been deleted or changed, or assert positively that no log files were delivered to your account during a given period of time.
+#### Como Funciona.
+Quando voce habilita a validação de intregridade do arquivo de log, CloudTrail cria um hash para todos os arquivos de log que irão ser entregues. Cada hora, CloudTrail também cria  e entrega um arquivo que referencia o arquivos de logs, para cada hora e contain um hash para cada um. este arquivo é chamado de arquivo de digestão. CloudTrail assina cada arquivo de digestão usando uma chave privada de um publico e privado par de chaves. Depois de entregue, voce pode usar a chave publica para validar a ingestão do arquivo. CloudTrail usa diferente par de chaves para cada região.
 
-How it works
-When you enable log file integrity validation, CloudTrail creates a hash for every log file that it delivers. Every hour, CloudTrail also creates and delivers a file that references the log files for the last hour and contains a hash of each. This file is called a digest file. CloudTrail signs each digest file using the private key of a public and private key pair. After delivery, you can use the public key to validate the digest file. CloudTrail uses different key pairs for each AWS region.
+A ingestão do arquivo é entregue pelo mesmo bucket S3 associado com o seu trail como seu CloudTrail log files. Se seu arquivo de log é entregue para todas regiões ou para multiplas contas dentra de um bucket S3, CloudTrail que irá entregar uma ingestão de arquivos para regiões e contas dentro do mesmo bucket.
 
-The digest files are delivered to the same Amazon S3 bucket associated with your trail as your CloudTrail log files. If your log files are delivered from all regions or from multiple accounts into a single Amazon S3 bucket, CloudTrail will deliver the digest files from those regions and accounts into the same bucket.
-
-The digest files are put into a folder separate from the log files. This separation of digest files and log files enables you to enforce granular security policies and permits existing log processing solutions to continue to operate without modification. Each digest file also contains the digital signature of the previous digest file if one exists. The signature for the current digest file is in the metadata properties of the digest file Amazon S3 object. For more information about digest file contents, see CloudTrail digest file structure.
+A ingestão de arquivos dentro da uma pasta separada do mesmo arquivo. A separação de arquivos e arquivos de log habilitado para validar granular a politica de segurança  e permitir e o processamento de soluções de logs para continuar operar sem a modificação. Cada ingestão de arquivo também contain uma assinatura digital para uma ingestão de arquivo prévia. A assinatura para a atual ingestão de arquivos de metadata de propriedades de ingestão de arquivos S3 por objeto.
 
 Storing log and digest files
 You can store the CloudTrail log files and digest files in Amazon S3 or S3 Glacier securely, durably and inexpensively for an indefinite period of time. To enhance the security of the digest files stored in Amazon S3, you can use Amazon S3 MFA Delete.
