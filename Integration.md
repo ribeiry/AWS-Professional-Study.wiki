@@ -126,19 +126,26 @@ Você deve usar enhanced fan-out se tiver vários consumidores recuperando dados
     * Pode escrever no Kinesis Data Streams e Kinesis Data Firehouse
     * 1Mb/s ou 1000 menssagens escritas por Shard
 
-   #### Kinesis Consumer :
 
-    * KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
-    * 2Mb/s de leitura por Shard atraves de todos os consumos
-    * 5 API chamadas por segundo por Shard atraves de todos os consumidores
-
-
+#### Kinesis Consumer :
 * O período default de retenção do dado no Kinesis Data Stream é de 24horas, o período de retenção pode ser configurado para até 168 horas ou 7 dias.
 * A seguir, alguns cenários típicos de uso do Kinesis Data Streams:
   * Accelerated log and data feed intake and processing
   * Real-time metrics and reporting
   * Real-time data analytics
   * Complex stream processing
+
+### Kinesis Client Library (KCL)
+
+* KCL (Kinesis Client Library) : Checkpoint, e coordena as leituras
+* 2Mb/s de leitura por Shard atraves de todos os consumos
+* 5 API chamadas por segundo por Shard atraves de todos os consumidores
+* KCL com DynamoDb:
+ * Cada aplicação de KCL deve usar sua própria tabela do DynamoDB.
+ * Uma Tabela de DynamoDb pode ser usada para um checkpoint do KCL.
+ * Shard IDs no streams são usadas como chaves primarias no DynamoDb table durante o checkpoint. Quando aplicações diferentes de aplicações de KCL usa a mesma a DynamoDb table e o mesmo shard IDs são usados no streams, inconsistencias em checkpoint pode ocorrer.
+ * Scan de operações são usados para obter o menor do DynamoDb table. Entretando se uma tabela contem menos de diferente aplicações KCL, e a cada aplicação pode receber um o menor que não é relacionada a aplicação propira.
+
 ### Kinesis Data Analitics
 O Amazon Kinesis Data Analytics é a maneira mais fácil de transformar e analisar dados de streaming em tempo real com o Apache Flink. O Apache Flink é uma estrutura e um mecanismo de código aberto para o processamento de streams de dados. O Amazon Kinesis Data Analytics reduz a complexidade de criar, gerenciar e integrar aplicações do Apache Flink com outros serviços da AWS.
 * Lambda pode ser usado para um pré processamento dos dados
