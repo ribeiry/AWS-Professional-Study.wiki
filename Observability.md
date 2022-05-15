@@ -55,16 +55,17 @@ A ingestão do arquivo é entregue pelo mesmo bucket S3 associado com o seu trai
 
 A ingestão de arquivos dentro da uma pasta separada do mesmo arquivo. A separação de arquivos e arquivos de log habilitado para validar granular a politica de segurança  e permitir e o processamento de soluções de logs para continuar operar sem a modificação. Cada ingestão de arquivo também contain uma assinatura digital para uma ingestão de arquivo prévia. A assinatura para a atual ingestão de arquivos de metadata de propriedades de ingestão de arquivos S3 por objeto.
 
+#### Armazenado log e ingestão de arquivos
+
+Voce pode armazenar o CloudTrail log files e ingerir arquivos em um S3 ou S3 Glacier seguramente, duravel e expansivelmente para um periodo indefinido.
 Storing log and digest files
-You can store the CloudTrail log files and digest files in Amazon S3 or S3 Glacier securely, durably and inexpensively for an indefinite period of time. To enhance the security of the digest files stored in Amazon S3, you can use Amazon S3 MFA Delete.
+You can store the CloudTrail log files and digest files in Amazon S3 or S3 Glacier securely, durably and inexpensively for an indefinite period of time.
+Para realçar a segurança da ingestão de arquivos armazenados no S3, voce pode usar o S3 MFA delete.
 
-Enabling validation and validating files
-To enable log file integrity validation, you can use the AWS Management Console, the AWS CLI, or CloudTrail API. For more information, see Enabling log file integrity validation for CloudTrail.
+#### Habilitando a validação e validando arquivos
+Para habilitar arquivos de log e integridade de arquivos, voce pode usar o Gerenciamento de Console, o AWS CLI ou CloudTrail API. 
 
-To validate the integrity of CloudTrail log files, you can use the AWS CLI or create your own solution. The AWS CLI will validate files in the location where CloudTrail delivered them. If you want to validate logs that you have moved to a different location, either in Amazon S3 or elsewhere, you can create your own validation tools.
-
-For information on validating logs by using the AWS CLI, see Validating CloudTrail log file integrity with the AWS CLI. For information on developing custom implementations of CloudTrail log file validation, see Custom implementations of CloudTrail log file integrity validation.
-
+Para validar a integridade do CloudTrail log files, voce pode usar o AWS CLI ou criar sua propria solição. A AWS CLI irá validar arquivos localmente onde o CloudTrail entrega. Se voce quer validar logs que voce tem movido para um diferente local, S3 ou em outro lugar, voce pode criar uma validação propria em suas ferramentas.
 
 ## CloudWatch
 Opções de Acesso
