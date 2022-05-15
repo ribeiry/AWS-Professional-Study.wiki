@@ -39,6 +39,36 @@ Você pode consolidar registros de várias contas usando um intervalo S3:
 * Crie uma política de intervalo que permite o acesso entre contas.
 * Ative o CloudTrail nas outras contas e use o balde na conta de pagamento.
 
+### CloudTrail log file integratity
+
+Para determinar quando um arquivo de log foi modificado, deletado ou não foi carregado depois do CloudTrail entregar-lo, voce pode usar o CloudTrail log file integratity validation. 
+Essa feature é construida para usando padrões de algoritmos : SHA-256 para hashing e SHA-256 com RSA para assinatura digital. Isso faz isso torna um faseamento a modificação, delção ou forjar CloudTrail log files sem detectar. Voce pode usar o AWS CLI para validar os arquivos em locais aonde o CloudTrail é entregado.
+
+#### Por que usar ?
+
+Validação de arquivos de log é muito valioso para segurança e investigações.
+
+Why use it?
+Validated log files are invaluable in security and forensic investigations. For example, a validated log file enables you to assert positively that the log file itself has not changed, or that particular user credentials performed specific API activity. The CloudTrail log file integrity validation process also lets you know if a log file has been deleted or changed, or assert positively that no log files were delivered to your account during a given period of time.
+
+How it works
+When you enable log file integrity validation, CloudTrail creates a hash for every log file that it delivers. Every hour, CloudTrail also creates and delivers a file that references the log files for the last hour and contains a hash of each. This file is called a digest file. CloudTrail signs each digest file using the private key of a public and private key pair. After delivery, you can use the public key to validate the digest file. CloudTrail uses different key pairs for each AWS region.
+
+The digest files are delivered to the same Amazon S3 bucket associated with your trail as your CloudTrail log files. If your log files are delivered from all regions or from multiple accounts into a single Amazon S3 bucket, CloudTrail will deliver the digest files from those regions and accounts into the same bucket.
+
+The digest files are put into a folder separate from the log files. This separation of digest files and log files enables you to enforce granular security policies and permits existing log processing solutions to continue to operate without modification. Each digest file also contains the digital signature of the previous digest file if one exists. The signature for the current digest file is in the metadata properties of the digest file Amazon S3 object. For more information about digest file contents, see CloudTrail digest file structure.
+
+Storing log and digest files
+You can store the CloudTrail log files and digest files in Amazon S3 or S3 Glacier securely, durably and inexpensively for an indefinite period of time. To enhance the security of the digest files stored in Amazon S3, you can use Amazon S3 MFA Delete.
+
+Enabling validation and validating files
+To enable log file integrity validation, you can use the AWS Management Console, the AWS CLI, or CloudTrail API. For more information, see Enabling log file integrity validation for CloudTrail.
+
+To validate the integrity of CloudTrail log files, you can use the AWS CLI or create your own solution. The AWS CLI will validate files in the location where CloudTrail delivered them. If you want to validate logs that you have moved to a different location, either in Amazon S3 or elsewhere, you can create your own validation tools.
+
+For information on validating logs by using the AWS CLI, see Validating CloudTrail log file integrity with the AWS CLI. For information on developing custom implementations of CloudTrail log file validation, see Custom implementations of CloudTrail log file integrity validation.
+
+
 ## CloudWatch
 Opções de Acesso
 * Console do Amazon CloudWatch
