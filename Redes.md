@@ -228,6 +228,10 @@ Nós recomendamos que voce evite encaminhamento de headers que não são usados 
 Voce pode configurar CloudFront para cachear objetos baseado em valores em Date e User-Agent headers, mas nós não recomendamos isso.
 Esses headers tem numeros possiveis de valores, e cacheia baseado em seus valores que pode causar CloudFront para encaminhar requisições significativas para sua origem.
 
+* Os paramentros `Cache-Control` e `Expires` para controlar o quanto tempo os objetos fica no CloudFront no cache.
+
+
+
 ## API Gateway 
 * Características do serviço :
     * Não suporta GraphQL
