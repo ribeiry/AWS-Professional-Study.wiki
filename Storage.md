@@ -142,6 +142,9 @@ O custo do EBS é cobrar pela alocação do recurso e não pelo uso de armazenam
   * Clients devem encryptar o seu próprio dado antes de enviar para o S3
   * Clients devem decryptar seus próprios dados quando leverem do S3
   * Clients gerenciam completamente a chave e o ciclo de encryption
+
+`Importante
+AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket que permite requisições anonimas ou acesso pulico não irá ser aplicado para os objetos sejam encriptados com KMS. Voce deve remover a criptografia via KMS dos objetos para que você use o S3 para conteudos estaticos. Ao invés de usar o KMS encripto, voce pode usar AES-256 para encriptar os seus objetos.`
 							
 ### Glacier
 * Características do serviço
