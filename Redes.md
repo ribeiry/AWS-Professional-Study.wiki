@@ -230,7 +230,12 @@ Esses headers tem numeros possiveis de valores, e cacheia baseado em seus valore
 
 * Os paramentros `Cache-Control` e `Expires` para controlar o quanto tempo os objetos fica no CloudFront no cache.
 
+### CloudFront com S3 
 
+Depois de voce criar um S3 bucket, voce precisa de 24 horas passafas antes que o bucket name propage através de todas as regiões da AWS. Durante esse tempo voce deve receber erro http 307 Temporary Redirect para as suas requisições para um regional endpoint que não estão na mesma região do seu bucket.
+Para evitar a resposta 307 de suas requisições somente o Regional endpoint na mesma região que o seu S3 bucket. Se voce estiver usando uma distribuição de CloudFront com uma origem de S3, CloudFront encaminha a requisição default para o S3 endpoint(s3.amazonaws.com). O default endpoint do S3 é na região us-east-1. Se voce precisar acessar o S3 na primeira 24 horas de criação do bucket, voce pode mudar a origem do dominio do nome de sua distribuição; O nome do dominio deve incluir a Região do endpoint do bucket. Por exemplo:
+Se seu bucket é na região us-west-2, voce pode mudar a origem do dominio nome para awsexamplebucketname.s3.amazonaws.com para 
+awsexamplebucket.s3.us-west-2.amazon.com
 
 ## API Gateway 
 * Características do serviço :
