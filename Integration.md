@@ -141,9 +141,10 @@ Você deve usar enhanced fan-out se tiver vários consumidores recuperando dados
 * 2Mb/s de leitura por Shard atraves de todos os consumos
 * 5 API chamadas por segundo por Shard atraves de todos os consumidores
 * KCL com DynamoDb:
- * Cada aplicação de KCL deve usar sua própria tabela do DynamoDB.
- * Uma Tabela de DynamoDb pode ser usada para um checkpoint do KCL.
- * Shard IDs no streams são usadas como chaves primarias no DynamoDb table durante o checkpoint. Quando aplicações diferentes de aplicações de KCL usa a mesma a DynamoDb table e o mesmo shard IDs são usados no streams, inconsistencias em checkpoint pode ocorrer.
+  * Apenas o Dynamo pode ser usado como checkpoint para o KCL.
+  * Cada aplicação de KCL deve usar sua própria tabela do DynamoDB.
+  * Uma Tabela de DynamoDb pode ser usada para um checkpoint do KCL.
+  * Shard IDs no streams são usadas como chaves primarias no DynamoDb table durante o checkpoint. Quando aplicações diferentes de aplicações de KCL usa a mesma a DynamoDb table e o mesmo shard IDs são usados no streams, inconsistencias em checkpoint pode ocorrer.
  * Scan de operações são usados para obter o menor do DynamoDb table. Entretando se uma tabela contem menos de diferente aplicações KCL, e a cada aplicação pode receber um o menor que não é relacionada a aplicação propira.
 
 ### Kinesis Data Analitics
