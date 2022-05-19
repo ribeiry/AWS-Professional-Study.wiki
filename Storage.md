@@ -237,6 +237,13 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 * Um registro do log de acesso contém detalhes sobre as solicitações feitas a um bucket. Essa informação pode incluir o tipo de solicitação, os recursos que foram especificados na solicitação e a hora e data em que a solicitação foi processada.
 
 
+### Site Stático (Acesso Público)
+* Pontos chaves:
+  * A conta AWS que é dona do bucket também deve ser dona do objeto
+  * **Amazon S3 Block Public Access** deve ser desabilitado no nível da Conta AWS e do Bucket
+  * O bucket deve conter uma policy de acesso público (s3:GetObject action)
+  * O objeto no bucket não pode ser encryptado pelo KMS
+
 ### Security
 
 * Block Public Access :
