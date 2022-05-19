@@ -32,6 +32,15 @@ CloudFormation stack is a set of AWS resources that are created and managed as a
 			
 ### StacksSets
 AWS CloudFormation StackSet extends the functionality of stacks by enabling you to create, update, or delete stacks across multiple accounts and regions with a single operation. A stack set lets you create stacks in AWS accounts across regions by using a single AWS CloudFormation template. Using an administrator account of an "AWS Organization", you define and manage an AWS CloudFormation template, and use the template as the basis for provisioning stacks into selected target accounts of an "AWS Organization" across specified regions.
+
+* Como implementar StackSets em uma conta diferente usando CodePipeline: 
+  * (Na conta 1) Crie uma chave AWS KMS gerenciada pelo cliente (CMK) que conceda permissões de uso à role de serviço do CodePipeline da conta 1 e à conta 2
+  * (Na conta 1) Crie um bucket do Amazon S3 com uma política de bucket que conceda à conta 2 acesso ao bucket
+  * (Na conta 2) Crie um Cross-Account IAM Role
+  * (Na conta 1) Adicione a permissão de AssumeRole para a role de serviço do CodePipeline da conta 1, para permitir que ela assuma a Cross-Acount IAM Role da conta 2
+  * (Na conta 2) Crie uma role de serviço para a Stack do CloudFormation que inclua as permissões necessárias para os serviços implantados pela Stack
+  * (Na conta 1) Atualize a configuração do CodePipeline para incluir os recursos associados com a conta 2
+
 		
 ### Funções Intrícicas
 O AWS CloudFormation fornece várias funções internas que ajudam você a gerenciar as stacks. Use funções intrínsecas nos modelos para atribuir valores às propriedades que não estão disponíveis até o runtime.
