@@ -145,8 +145,40 @@ Raiz do domínio, ex.: www.minhamarca.com
 ### Configuração de Multi Regions
 - Ativo-Ativo
 Mantém todas as regiões ativas ao mesmo tempo, e não é possível ter recursos primários e secundários
+
 - Ativo-Passivo
 Mantém uma região ativas e demais em stand by, nesse caso é possível utilizar recursos primários e secundários.
+
+#### Ativo-Passivo (Com um recurso primario e um secundário)
+  * Para criar uma configuração de failover ativo-passivo com um registro primário e um secundário, basta criar os registros e especificar uma política de roteamento de Failover. Quando o recurso primário está Health, o Route 53 responde às consultas DNS usando o registro primário. Quando o recurso primário não está íntegro, o Route 53 responde às consultas DNS usando o registro secundário.
+
+#### Ativo-Passivo (Com multiplos recurso primarios e secundários)
+  * Você também pode associar vários recursos ao registro primário, ao registro secundário ou a ambos. Nessa configuração, o Route 53 considera o registro de failover primário como Health, desde que pelo menos um dos recursos associados esteja Health.
+
+#### Como o Amazon Route 53 escolhe registros quando a verificação de HealthCheck é configurada
+  * O Route 53 usa os seguintes critérios ao escolher um registro:
+    * Registros sem verificação de HealthCheck são sempre considerados Health
+    * Se nenhum registro estiver Health, todos os registros serão considerados Health
+    * Registros ponderados com peso 0 (Se você adicionar verificações de integridade a todos os registros em um grupo de registros ponderados, mas atribuir pesos diferentes de zero a alguns registros e pesos zero a outros, as verificações de integridade funcionarão da mesma forma que quando todos os registros têm pesos diferentes de zero, com as seguintes exceções:
+O Route 53 considera inicialmente apenas os registros com peso diferente de zero, se houver.
+Se todos os registros com peso maior que 0 não estiverem íntegros, o Route 53 considerará os registros com peso zero.)
+    * Registros de alias (Você também pode configurar a verificação de integridade para registros de alias definindo Avaliar integridade do destino como Sim para cada registro de alias. Isso faz com que o Route 53 avalie a integridade do recurso para o qual o registro roteia o tráfego para, por exemplo, um balanceador de carga ELB ou outro registro na mesma zona hospedada.)
+    * Registros de failover (Os registros de failover geralmente funcionam da mesma maneira que outros tipos de roteamento. Você cria verificações de integridade e as associa a registros sem alias e define Avaliar integridade do destino como Sim para registros de alias. Observe o seguinte:
+Os registros primário e secundário podem ser um registro sem alias ou um registro de alias.
+
+Se você associar verificações de integridade aos registros de failover primário e secundário, veja como o Route 53 responde às solicitações:
+
+Se o Route 53 considerar o registro primário íntegro (se o endpoint de verificação de integridade estiver íntegro), o Route 53 retornará apenas o registro primário em resposta a uma consulta DNS.
+
+Se o Route 53 considerar o registro primário não íntegro e o registro secundário íntegro, o Route 53 retornará o registro secundário.
+
+Se o Route 53 considerar os registros primário e secundário não íntegros, o Route 53 retornará o registro primário.
+
+Ao configurar o registro secundário, adicionar uma verificação de integridade é opcional. Se você omitir a verificação de integridade do registro secundário e se o endpoint de verificação de integridade do registro primário não estiver íntegro, o Route 53 sempre responderá às consultas DNS usando o registro secundário. Isso é verdade mesmo se o registro secundário não estiver íntegro.
+)
+
+
+
 				
 ### Hosted Zone	
 Hosted zone é um contêiner para registros, e os registros contêm informações sobre como você deseja rotear o tráfego para um domínio específico, como example.com e seus subdomínios (acme.example.com, zenith.example.com). Uma hosted zone e o domínio correspondente têm o mesmo nome. Existem dois tipos de hosted zone:
