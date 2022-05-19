@@ -241,8 +241,8 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 * Pontos chaves:
   * A conta AWS que é dona do bucket também deve ser dona do objeto
   * **Amazon S3 Block Public Access** deve ser desabilitado no nível da Conta AWS e do Bucket
-  * O bucket deve conter uma policy de acesso público (s3:GetObject action)
-  * O objeto no bucket não pode ser encryptado pelo KMS
+  * O bucket deve conter uma policy de acesso público (**s3:GetObject action**)
+  * O objeto no bucket não pode ser encryptado pelo KMS (KMS não suporta requisições anonimas, use AES-256)
 
 ### Security
 
