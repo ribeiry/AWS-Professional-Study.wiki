@@ -40,7 +40,7 @@ AWS CloudFormation StackSet extends the functionality of stacks by enabling you 
   * (Na conta 1) Adicione a permissão de AssumeRole para a role de serviço do CodePipeline da conta 1, para permitir que ela assuma a Cross-Acount IAM Role da conta 2
   * (Na conta 2) Crie uma role de serviço para a Stack do CloudFormation que inclua as permissões necessárias para os serviços implantados pela Stack
   * (Na conta 1) Atualize a configuração do CodePipeline para incluir os recursos associados com a conta 2
-
+[Deploy StackSet em uma conta diferente usando CodeDeploy](https://aws.amazon.com/premiumsupport/knowledge-center/codepipeline-deploy-cloudformation/)
 		
 ### Funções Intrícicas
 O AWS CloudFormation fornece várias funções internas que ajudam você a gerenciar as stacks. Use funções intrínsecas nos modelos para atribuir valores às propriedades que não estão disponíveis até o runtime.
