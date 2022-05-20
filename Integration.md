@@ -81,12 +81,13 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
 	
 ## Kinesis
 ### Kinesis Data Firehouse
-* Utilizado para caputra, transformação e carga de stream de dados, em um storage para análise de dados usando SQL padrão e ferramentas de Business Intelligence (BI) existentes. Não pode ser consumido diretamente por uma apliação, ele conecta-se apenas ao S3, Redshift, Elasticsearch or Splunk (mais usual para data base, data store e analítics.).
-* Auto Gerenciado
+* Utilizado para **caputra**, **transformação **e **carga de stream de dados**, em um storage para análise de dados usando SQL padrão e ferramentas de Business Intelligence (BI) existentes. **Não pode ser consumido diretamente** por uma apliação, ele **conecta-se apenas ao S3, Redshift, Elasticsearch or Splunk** (mais usual para data base, data store e analítics.).
+* Pode ser utilizado com **diferentes Data Sources**, como : AWS SDK, **Kinesis Data Stream, Amazon Kinesis Agent, Agents Open source e + 20 Serviços AWS**, 
+* **Auto Gerenciado**
 * Near Real Time
    * 60 segundos de Latencia
    * Minimo de 32MB de dados de uma vez
-* Suporta muitos formatos, conversão, transformação e compressão
+* Suporta muitos formatos, **conversão, transformação e compressão**
 * Dados que falham podem ser enviados para um bucket S3
 * FireHouse Buffer
    * Acumula registros em seu buffer
