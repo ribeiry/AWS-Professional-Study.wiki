@@ -321,6 +321,31 @@ Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um o
 * S3 Object Lamdba : Quando você usa o S3 Object Lambda, sua solicitação S3 GET invoca uma função do AWS Lambda que você define. Esta função processará seus dados e retornará um objeto processado de volta a sua aplicação. Na região Leste dos EUA (Norte da Virgínia), você paga 0,0000167 USD por GB/segundo pela duração de sua função do AWS Lambda, e 0,20 USD por 1 milhão de solicitações do AWS Lambda. 
 * As classes de armazenamento S3 Standard-IA e S3 One Zone-IA são adequadas para objetos maiores que 128 KB que você planeja armazenar por pelo menos 30 dias. Se um objeto tiver menos de 128 KB, o Amazon S3 cobrará 128 KB. Se você excluir um objeto antes do final do período mínimo de armazenamento de 30 dias, você será cobrado por 30 dias.
 
+### S3 Request to Pay
+
+Em geral, é o dono do bucket que para por todo armazenamento e custos de transferencias que são associados com seu bucket. Entretantovoce pode configurar um bucket para ser um Resquester Pays bucket. Com o Requester Pays buckets, o requester ao invés do dono do bucket pagar o custa da requisição e o download do dado vindo do bucket. O bucket owner sempre irá pagar o custo de armazenamento do dado.
+
+Tipicamente, voce configura o bucket para ser Requester Pays quando voce quer compartilhar os dados mas não quer pagar com os custos asscioados com outros acessando o seu conteudo. Por exemplo voce pode usar o Requester Pays buckets quando fazendo disponivel grande datasets, como um diretorio de codigo postal, dados de referencias, informações geospacial ou dados web crawling.
+
+Voce deve autenticar todas as requisições envolvendo o Requester Pays buckets. A autenticação da requisição habilita o S3 para indentificar e cobrar a requisição para uso do Resquester Pays bucket.
+
+Quando o consumidor assume uma IAM role antes de fazer a sua requisição, a conta à qual a role pertence é cobrada pela solicitação.
+
+Depois que voce configura um bucket para ser Requester Pays, o consumidor deve incluir `x-amz-request-payer` na sua requisição no header, para POS, GET e HEAD requisições, ou como um parametro na requisição REST para mostrar que eles não entendem que eles não irá ser cobrado pelo requisição do dado para o download.
+
+Requester Pays não suporta os seguintes cenários
+
+* Requisição Anonimas;
+* Requisições SOAP;
+* Usando um Requester Pays como algo do bucket para end-user logging, ou vice versa. Entretanto, voce pode habilitar o end-user logging como um Requester Pays bucket onde o alvo do bucket não é um Requester Bucket .
+Para cobrar com sucesso a requisição do Requester Pays encaminha: O cliente para pagar o dado transferido e a requisição, e o dono do bucket paga pelo armazenamento do dado. 
+Entretanto o dono do bucket é cobrado pela requisição seguindo as seguintes consições:
+
+* O consumidor não incluir o parametro `x-amz-request-payer` no header das operações REST (GET, HEAD ou POST) codigo HTTP 403;
+* Requisições de autenticação falha codigo HTTP 403;
+* Requisição anonima HTTP 403;
+* Requisição que é SOAP.
+
 ## Athena
 Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
 Tipos de Formatos suportados :
