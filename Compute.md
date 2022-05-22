@@ -102,6 +102,10 @@ Para rodar a sua aplicação no ECS, deve ser criado task definition. Task defin
 ### Roles :
 Você pode associar uma função do IAM a uma definição de tarefa (task) do ECS ou à operação da API RunTask. Você define a função do IAM a usar em suas definições de tarefa, ou pode usar um cancelamento taskRoleArn ao executar uma tarefa manualmente com a operação da API RunTask
 
+### Spot Instance em cluster de ECS
+
+Com provisionamento no modelo Spot, voce pode prover uma estratrégia de alocação entre "Diversified" ou "Lowest Price" qual voce irá definir como a instancia Spot irá ser provisionada. EC2 Spot apresenta uma boa escolha para containers por que são workloads naturais, do qual permitem interrupções. O recomendado para como melhor pratica é voce selecionar estratrégia "Diversified", para maximizar a escolha de provisionamento, enquanto reduz os custos. Se você quer otimizar os custos e escolher uma instancias que é de baixo custo, selecione a opção "Lowest Price". 
+
 ### Cluster Auto Scaling (CAS)
 
 Instancia warm-up define o numero de segundos que tem para que uma instancia nova seja iniciada. Uma vez especificada o tempo de warm-up expira, a instancia contado agregrado a metrica de Auto Scaling Group, e CAS processa junto com a proxima iteração de calculos estimados, o numero de instancias requerida. Isso preve que o ASG pode adicionar mais instancias do que necessário. Antes de iniciar. Antes de iniciar a instancia o tempo de warm-up é setado como default no valor de 3000 segundos. Agora, voce pode especificar uma instancia custom do tempo de warm-up quando voce cria uma nova capacidade  para prover ou atualizar a existencia de um AWS SDK ou CLI, fazendo a escala mais responsiva.
