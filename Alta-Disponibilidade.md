@@ -211,11 +211,13 @@ Obs.: Você não pode configurar forwarding rule em um inbound resolver.
 
 Voce pode usar host conditions para definir regras que routeiam a requisição baseada em seu hostname e no host header( também conhecido como host-based routing). Isso habilita voce suportar multiplos subdominos e diferentes nives de dominios usando um unico load balancer.
 Um hostname não é case-sensitive, voce pode ter mais de 128 caracteres de tamanho e pode conter qualquer um dos seguintes caracteres: 1. A–Z, a–z, 0–9 2. - . 3. * (matches 0 or more characters) 4. ? (matches exactly 1 character).
-Voce deve incluir no final o caracter ".". Voce incluir somente caracteres alfanumericos depois do caracter "."
+Voce deve incluir no final o caracter ".". Voce incluir somente caracteres alfanumericos depois do caracter ".".
+
 Exemplo:
-  example.com, teste.example.com, *.example.com
-  A regra *.example.com combina com test.example.com mas não comina com example.com. Conseuementement, ná também precisamos incluir ecomm.com junto com 
-  *.ecomm.com para incluir todos os hosts servindo a requisição.
+    example.com, teste.example.com, *.example.com
+   
+ A regra *.example.com combina com test.example.com mas não comina com example.com. Conseuementement, ná também precisamos incluir ecomm.com junto com 
+    *.ecomm.com para incluir todos os hosts servindo a requisição.
 
 
 ### FQDN
