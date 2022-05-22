@@ -284,3 +284,20 @@ O client que inicia a requisição escolhe o range de porta ephemeral. O range v
    * Para mitigar a falha do endpoint, o Global Accelerator redireciona automaticamente seu tráfego para o endpoint disponível mais próximo utilizando edge location
    * Permite a migração de endereço de IPs existentes
    * AWS Global Accelerator, permite mudar o tráfego gradualmente ou de uma só vez entre o ambiente blue e green e vice-versa sem estar sujeito ao cache de DNS em dispositivos clientes (isso porque são criados dois ip's státicos que nunca mudam) e resolvedores de internet, as alterações de discagem de tráfego e weight de endpoint são efetivadas em segundos.
+
+## CloudHub
+
+ Caso haja várias conexões AWS Site-to-Site VPN, garanta a segurança da comunicação entre os sites, usando o AWS VPN CloudHub. Isso permite que os sites remotos comuniquem-se entre si e, não somente, com a VPC. O VPN CloudHub opera em um modelo simples de hub e spoke que pode ser usado com ou sem uma VPN.
+
+## ENI
+
+É a interface de rede anexada a uma instancia EC2, ela responsavel a dar o IP para a instancia, exitem 3 tipos de ENI :
+
+* ENI - Redes Basica
+* ENA - Permite um aumento de banda (Auto Throuput) (10GBs a 100GBs), baixa latencia entre instancias, mas não oferece suporte aos recursos de um aplicativo fortemente acoplado
+* EFA - Auto poder computacional utilizado para Machine Learn (> 100GBs), permite que você aplique a escala, a flexibilidade e a elasticidade da Nuvem AWS a aplicativos HPC fortemente acoplados. É ideal para aplicativos fortemente acoplados, pois usa a Interface de passagem de mensagem (MPI).
+
+Obs.: Interface de Rede só podem ser anexadas em uma instancia stoped
+
+Uma elastic network interface é um componente de rede logico em uma VPC que representa um virtual network card. Uma ENI pode somente viver com uma unica
+subnet. Voce não pode anexar uma ENI provisionada para uma nova subnete para a EC2 instancia desde que a instancia esteja em uma diferente subnet para este use case.
