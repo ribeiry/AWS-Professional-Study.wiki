@@ -90,6 +90,18 @@ Servicos providers pode especificar um private DNS name para um novo endpoint se
 * Subnet Privada : Por default, não é acessível através da internet
 * DB Subnet Group : Grupo de subnets (tipicamente privadas) que vc destina a sua instancia de DB, e não tem acesso através da internet, mesmo que o grupo seja de subnets publicas.
 
+### IPAM ( IP Address Manager)
+
+Amazon VPC IP Address Manager (IPAM) é uma feature de VPC que habilita facilmente para voce planejar, rastrear e monitorar o endereço de IP para o seu workload. Voce pode usar IPAM para automatizar com mais eficiencia o seu gerenciamento de IP.
+Voce pode usar o IPA da seguinte formas:
+
+* Organizando o seu endereço de IP dentro da rota e dominio de segurança;
+* Monitorando o endereço de IP que usa e monitora os recursos que são usados no espaço contra a regra de negocios;
+* Visualizar a historia do endereço de IP para assinar em sua organização;
+* Alocação automatica de CIDR's para VPC usando regras de negocios especificas;
+* Troubleshoot de conectividade de redes;
+* Habilitar cross-region e cross-account compartilhando o seu endereço de ip através Bring Your Own IP (BYOIP) 
+
 ## VPN
 * Custumer Gateway : É criado dentro da AWS, mas contém informações sobre o site de terceiros, por exemplo, o endereço IP externo e o tipo de roteamento
 * Vitual Private Gateway : Tem as informações sobre o lado AWS da VPN e conecta um VPC especificado à VPN.			
@@ -300,3 +312,6 @@ O client que inicia a requisição escolhe o range de porta ephemeral. O range v
 Obs.: Interface de Rede só podem ser anexadas em uma instancia stoped
 
 Uma elastic network interface é um componente de rede lógico em uma VPC que representa um virtual network card. Uma ENI pode existir somente em uma única subnet. Voce não pode anexar uma ENI provisionada para instancia EC2 em uma nova subnete.
+
+
+
