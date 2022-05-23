@@ -170,9 +170,9 @@ Elastic Load Balancer e Cloud Front são serviços AWS que suportam essa feature
 
 ## ACM
 * Provisiona e gerencia certificados SSL/TLS públicos e privados.
-* ACM é um serviço Regional
-* Possibilita criar certificados publicos e privados
-* Possibilita efetuar a renovação de certificado
+* ACM é um serviço Regional, para utilizar em uma aplicação global você precisa emitir um em cada região onde a aplicação é deployada
+* Gerencia : possibilita criar/renovar certificados publicos e privados
+* Possibilita importe de certificado (neste caso, quem subiu o certificado será responsável por renová-lo ao)
 * Integrações com :
      * Load Balancer
      * CloudFront
