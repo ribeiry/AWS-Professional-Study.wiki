@@ -271,6 +271,9 @@ Com o tempo, todos os tipos de instancias usarão Hypervisor Nitro, hoje depende
 ### Hosting Instance 
 Alteração de hospedagem de instancia pode ser feita via CLI,  SDK ou API. Para alterar hospedagem de intancia já existente é necessário pará-la.
 	
+### Migração de Rede
+Não é possível mover uma instancia existente para outra subnet, Availability Zone, ou VPC.
+
 ### Status da Instancia
 Instancias em Stand by : Standby state pode ser usado para realizar atualizações / alterações / solução de problemas, etc., sem que verificações de saúde sejam realizadas ou instâncias de substituição sejam iniciadas.		
 		
