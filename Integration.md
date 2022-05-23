@@ -69,6 +69,10 @@ Quando uma regra de  serviço é criado ou gerenciado, isso pode criar uma polic
 * Voce esta olhando por confiança de 1:1 de comunicação assincrona e desacoplar as suas aplicações uma da outra;
 * Voce esta com limite de consumo de mensagens (talvez um gargalo no banco de dados ou algum outro caso)
 * Quando voce quer ordernar as menssagens de aberturas
+### Amazon MQ
+* O Amazon MQ é um serviço gerenciado de agente de mensagens para o [Apache ActiveMQ](http://activemq.apache.org/components/classic/) e [RabbitMQ](https://www.rabbitmq.com/) que facilita a configuração e a operação de agentes de mensagens na AWS. O Amazon MQ reduz suas responsabilidades operacionais gerenciando o provisionamento **(NÃO É SERVELESS)**, a configuração e a manutenção dos agentes de mensagem para você. Como o Amazon MQ se conecta às suas aplicações atuais com APIs e protocolos padrão do setor, você pode migrar facilmente para a AWS sem ter de reescrever o código.
+
+
 ### SNS
 * Quando voce quer publicar menssagens para diferentes inscritos com uma unica ações;
 * Requer alto throughput e escabilidade para publicar e entregar para os seus consumidores
