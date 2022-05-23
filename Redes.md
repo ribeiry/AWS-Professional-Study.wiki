@@ -299,5 +299,4 @@ O client que inicia a requisição escolhe o range de porta ephemeral. O range v
 
 Obs.: Interface de Rede só podem ser anexadas em uma instancia stoped
 
-Uma elastic network interface é um componente de rede logico em uma VPC que representa um virtual network card. Uma ENI pode somente viver com uma unica
-subnet. Voce não pode anexar uma ENI provisionada para uma nova subnete para a EC2 instancia desde que a instancia esteja em uma diferente subnet para este use case.
+Uma elastic network interface é um componente de rede lógico em uma VPC que representa um virtual network card. Uma ENI pode existir somente em uma única subnet. Voce não pode anexar uma ENI provisionada para instancia EC2 em uma nova subnete.
