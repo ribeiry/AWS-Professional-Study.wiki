@@ -15,6 +15,7 @@ A funcionalidade pub/sub de A2A fornece tópicos para sistemas de mensagens de a
 **Obs.: Uma vez criada, não é possível a conversão do tipo da fila, caso necessite deve ser deletada e criada uma nova.**
 * Suporta até 3,000 mensagens por segundo
 * Suporta até 10 transações por operação
+* Incompatível com RabbitMQ e ActiveMQ
 	
 * Tamanho :
 Ilimitado			
