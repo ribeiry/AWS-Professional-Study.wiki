@@ -194,11 +194,8 @@ AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket 
 * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
 * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
 * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
-* Tipos de Lifecicly :
-  * Transition actions—Define : 
-When objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after you created them, or archive objects to the S3 Glacier storage class one year after creating them.There are costs associated with the lifecycle transition requests.
-  * Expiration actions—Define : 
-When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecycle expiration costs depend on when you choose to expire objects.
+* Ações de transição : Quando os objetos fazem a transição para outra classe de armazenamento. Por exemplo, você pode optar por fazer a transição de objetos para a classe de armazenamento S3 Standard-IA 30 dias depois de criá-los ou arquivar objetos para a classe de armazenamento S3 Glacier um ano após criá-los. Há custos associados às solicitações de transição do ciclo de vida.
+* Ações de expiração—Defina: Quando os objetos expiram. O Amazon S3 exclui objetos expirados em seu nome. Os custos de expiração do ciclo de vida dependem de quando você escolhe expirar objetos.
 					
 ### Replication
 * Mantem o metadados do objeto de origem
