@@ -191,6 +191,7 @@ AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket 
 * Os objetos podem ser elencados por tags ou prefixos para serem movidos.
 * O lifeciclye pode levar em consideração apenas para a versão corrente ou para versões anteriores.
 * O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
+* O período mínimo de retenção de armazenamento para um S3-Standard-IA e S3-IA-One Zone é de 30 dias
 * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
 * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
 * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
