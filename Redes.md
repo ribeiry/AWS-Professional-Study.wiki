@@ -81,6 +81,15 @@ Servicos providers pode especificar um private DNS name para um novo endpoint se
 ### VPC Flow Logs
 * Útil para diagnóstico de restrição de Security Groups, identificar trafego de entrada e saída, O VPC Flow Logs é um recurso Aplicável ao nível de Interface de Rede, Subnet ou VPC. Seus logs podem ser enviados para o S3 ou CloudWatch para posterior análise
 
+
+#### Publicando em um CloudWatch Logs
+
+Você pode publicar para um CloudWatch Logs, flow log o dado é publicado para um log group, e cada interface de rede tem um unico log stream que esta em log group. Log Stream contém gravações de flow log. Voce pode criar multiplos flow log que publica um dado para o mesmo log group. Se a mesma network interface é presente em um ou mais flow logs no mesmo log group, e tem um combinado de log strea. Se voce especifica um flow loga deve capturar trafegos rejeitados, e o outro flow log deve capturar o trafego aceitados, quando combinado a captura de log stream para todos os trafegos.
+
+As cobranças de ingestão de dados e arquivamento para logs vendidos se aplicam quando você publica logs de fluxo no CloudWatch Logs. 
+
+No CloudWatch Logs, o campo timestamp corresponde o inicio da hora que é capturado na gravação do flow log. A ingestão do campo Time indica a data e hora quando a gravação do flow logs é recebidos pelo CloudWatch Logs.  Esse timestamp é posterior à hora de término capturada no registro do log de fluxo.
+
 ### CIDR
 * Uma VPC suporta entre um range de IPs entre /16 e /28 
 * Um novo bloco de CIDR pode ser adicionado para expandir a VPC, caso a quantidade de IPs disponíveis tenha acabado
