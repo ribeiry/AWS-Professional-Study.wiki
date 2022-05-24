@@ -86,6 +86,7 @@ Obs.: ALB não pode usar EC2 based health checks
 	
 ### Network Load Balancer
 - Decisão de roteamento na camada de transporte (TCP, UDP e SSL)
+- Possui endereço de IP estático (suporte à PrivateLink, IP estático por Availability Zone)
 - Cross - Zone Laod Balancing desabilitado por default, pode ser habilitado
 #### Tipos de Roteamento
 - flow hash routing algorithm
