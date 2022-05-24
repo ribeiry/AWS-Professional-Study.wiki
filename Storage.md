@@ -305,10 +305,17 @@ Suporta ODBC
   * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
 					
 #### S3 Select 
-  * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
+
+O S3 Select é um recurso do Amazon S3 que facilita a recuperação de dados específicos do conteúdo de um objeto usando expressões SQL simples sem precisar recuperar o objeto inteiro. O S3 Select simplifica e melhora o desempenho da verificação e filtragem do conteúdo de objetos em um conjunto de dados menor e direcionado em até 400%. Com o S3 Select, você também pode realizar investigações operacionais em arquivos de log no Amazon S3 sem a necessidade de operar ou gerenciar um cluster de computação.
+
+Você pode usar o S3 Select para recuperar um subconjunto de dados usando cláusulas SQL, como SELECT e WHERE, de objetos armazenados no formato CSV, JSON ou Apache Parquet. Ele também funciona com objetos compactados com GZIP ou BZIP2 (somente para objetos CSV e JSON) e objetos criptografados do lado do servidor.
+
+Você pode usar o S3 Select com o AWS Lambda para criar aplicativos sem servidor que usam o S3 Select para recuperar dados do Amazon S3 de maneira eficiente e fácil, em vez de recuperar e processar objetos inteiros. Você também pode usar o S3 Select com estruturas de Big Data, como Presto, Apache Hive e Apache Spark para verificar e filtrar os dados no Amazon S3.
+
+Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
 
 **Alerta de exame:**
-Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
+Observe que com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
 ### S3 Anti Pattern
 * Cheio de Arquivos Pequenos
