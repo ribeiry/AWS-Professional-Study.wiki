@@ -102,6 +102,22 @@ Voce pode usar o IPA da seguinte formas:
 * Troubleshoot de conectividade de redes;
 * Habilitar cross-region e cross-account compartilhando o seu endereço de ip através Bring Your Own IP (BYOIP) 
 
+Seguindo o diagrama abaixo mostra como o pool de um IPAM hierarquico para multiplas regiões AWS com um topo de nivel de IPAM pool. Cada pool de região tem dois IPAM desenvolvido com um pool para pré-produção e um pool para recursos de produção.
+
+![image](https://user-images.githubusercontent.com/12723720/169922414-2b26292a-b36d-4938-bb65-e35a25397af6.png)
+
+Para usar VPC IP Address Manager, voce primeiro cria um IPAM.
+
+Quando voce criar um IPAM, você escolhe qual região voce irá criar-lo. Quando você criar um IPAM, AWS VPC IPAM automaticamente cria dois scopes para um IPAM. O escopo, junto com pools e alocações, são chaves de componentes do seu IPAM.
+
+Um escopo é container de auto nivel contendo um IPAM. Um IPAM contain por padrão dois escopos. Cada escopo representa um espaço de IP para uma unica rede. O escopo privado é intencionada para todos os space privado. O escopo publico é intencionado para espaço publico. Escopo habilita o seu reuso de endereço de IP através multiplas redes não conectadas sem causar o overlap de IP ou conflitos de IP. Com um escopo, voce pode criar um pool de IPAM.
+
+Um pool é uma coleção de endereço de IP continuo e range( ou CIDRS). IPAM pool habilita voce organizar o seu endereço de IP de acordo com a sua rota e segurança necessária.Voce pode ter multiplos pools com um nivel-top de pool.Por exemplo, se voce separar a sua routa e sua segurança necessária para o desenvolvimento e produção de aplicações, voce pode criar um pool para cada um. Com um pool IPAM, voce pode alocar CIDRS para um recurso.
+
+Uma alocação é um CIDR assinado de um pool IPAM para um outro recurso ou para pool IPAM. Quando voce cria uma VPC e escolhe um IPAM pool para a VPC's CIDR, o CIDR é alocado para um CIDR provisonad para um pool IPAM. Voce pode monitorar e gerenciar e alocar com IPAM.
+
+IPAM pode gerenciar e monitorar o seu CIDR IPv4 privado e publico IPv4/IPv6 CIDR do qual voce é o dono. IPAM voce pode somente monitorar (não gerenciar) Amazon com o seu espaço de IP publico.
+
 ## VPN
 * Custumer Gateway : É criado dentro da AWS, mas contém informações sobre o site de terceiros, por exemplo, o endereço IP externo e o tipo de roteamento
 * Vitual Private Gateway : Tem as informações sobre o lado AWS da VPN e conecta um VPC especificado à VPN.			
