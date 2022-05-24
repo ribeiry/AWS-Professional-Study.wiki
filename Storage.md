@@ -164,6 +164,9 @@ AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket 
   * Com o S3 Object Lock, você pode armazenar objetos usando um modelo write-once-read-many (WORM). O Bloqueio de objeto pode ajudar a evitar que objetos sejam excluídos ou substituídos por um período de tempo fixo ou indefinidamente. Você pode usar o Object Lock para ajudar a atender aos requisitos regulamentares que exigem armazenamento WORM ou simplesmente adicionar outra camada de proteção contra alterações e exclusão de objetos.
 	
   * Pode ser habilitado apenas durante a criação do bucket e apenas para buckets com versionamento habilitado.
+
+#### Diferença entre o S3 Object Lock e Glacier Vault : 
+*  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
 		
 
 ### Retention Mode : 
@@ -178,9 +181,6 @@ AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket 
 							
 * Legal hold : 
   * Prove a mesma proteção do Retention Períod mas não tem data de expiração, pelo contrário, ele se mantém até que explicitamente seja removido.
-							
-### Diferença entre o S3 Object Lock e Glacier Vault : 
-*  [Link](https://awscert1.mrdeveloper2000.com/s3-object-lock-glacier-vault-lock.html)
 							
 ### Integrações suportadas 
 * SNS
@@ -244,6 +244,11 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
   * O bucket deve conter uma policy de acesso público (**s3:GetObject action**)
   * O objeto no bucket não pode ser encryptado pelo KMS (KMS não suporta requisições anonimas, use AES-256)
 
+* S3 pattern de URL (Site Estático)
+  * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
+    * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
+    * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
+
 ### Security
 
 * Block Public Access :
@@ -282,17 +287,25 @@ When objects expire. Amazon S3 deletes expired objects on your behalf.The lifecy
 						
    * S3 sync command
        * The sync command uses the CopyObject APIs to copy objects between S3 buckets. The sync command lists the source and target buckets to identify objects that are in the source bucket but that aren't in the target bucket. The command also identifies objects in the source bucket that have different LastModified dates than the objects that are in the target bucket. When you use the sync command on a versioned bucket, only the current version of the object is copied—previous versions are not copied. By default, this behavior preserves object metadata, although the access control lists (ACLs) are set to FULL_CONTROL for your AWS account, which removes any additional ACLs. If the operation fails, you can run the sync command again without duplicating previously copied objects
-					
-* S3 pattern de URL (Site Static)
-  * Dependendo da sua região, os endpoints do seu site Amazon S3 seguem um desses dois formato :
-    * s3-website dash (-) Região - http://bucket-name.s3-website.Region.amazonaws.com
-    * s3-website dot (.) Region - http://bucket-name.s3-website-Region.amazonaws.com
+
+
+### Leitura
+
+#### Athena
+Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
+Tipos de Formatos suportados :
+  * Apache ORC 
+  * Apache Parquet
+  * JSON
+Cobrado por query e por montante de dados analisados
+Suporta ODBC
 							
-* S3 Byte Range Fetch						
+#### S3 Byte Range Fetch
+
   * Usando o cabeçalho Range HTTP em uma solicitação GET Object, você pode buscar um intervalo de bytes de um objeto, transferindo apenas a parte especificada. Você pode usar conexões simultâneas com o Amazon S3 para buscar diferentes intervalos de bytes de dentro do mesmo objeto. Isso ajuda você a obter maior rendimento agregado em comparação a uma única solicitação de objeto inteiro. Buscar intervalos menores de um objeto grande também permite que seu aplicativo melhore os tempos de repetição quando as solicitações são interrompidas. Uma solicitação de intervalo de bytes é uma maneira perfeita de obter o início de um arquivo que contém metadados e garantir que permaneçamos eficientes durante a verificação do bucket.
 					
-   * S3 Select 
-       * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
+#### S3 Select 
+  * S3 Select é um novo recurso do Amazon S3 projetado para extrair apenas os dados de que você precisa de um objeto, o que pode melhorar drasticamente o desempenho e reduzir o custo dos aplicativos que precisam acessar dados no S3. Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer o bucket S3 e obter os primeiros bytes de um arquivo.
 
 **Alerta de exame:**
 Observe que, com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
@@ -345,15 +358,6 @@ Entretanto o dono do bucket é cobrado pela requisição seguindo as seguintes c
 * Requisições de autenticação falha codigo HTTP 403;
 * Requisição anonima HTTP 403;
 * Requisição que é SOAP.
-
-## Athena
-Athena é um serviço serveless da AWS, de consultas interativas que facilita a análise de dados no Amazon S3 usando SQL padrão;
-Tipos de Formatos suportados :
-  * Apache ORC 
-  * Apache Parquet
-  * JSON
-Cobrado por query e por montante de dados analisados
-Suporta ODBC
 			
 ## Amazon EFS	
    * Elastic File System (Utilizado para Linux NFS)
