@@ -90,6 +90,39 @@ As cobranças de ingestão de dados e arquivamento para logs vendidos se aplicam
 
 No CloudWatch Logs, o campo timestamp corresponde o inicio da hora que é capturado na gravação do flow log. A ingestão do campo Time indica a data e hora quando a gravação do flow logs é recebidos pelo CloudWatch Logs.  Esse timestamp é posterior à hora de término capturada no registro do log de fluxo.
 
+
+#### Publicando em um Bucket S3
+
+Quando você publica em um S3, dado flow log é publicado para um bucket existente que voce especifica. Flow log grava todos os dados da network interface monitorada são publicadas em uma serie de logs de arquivos para uma serie de log de arquivos que são armazenados em um bucket. Se o flow log captura o dado para um VPC, o flow log publica o flow log e grava todas as network interface na VPC selecionada.
+
+**Arquivos de Flow log**
+
+VPC Flow logs coleta e grava, consolidados então dentro do arquivo de log, e então publica o arquivo de log em um S3 bucket com intervalos de cada 5 minutos. Cada arquivo de log contem informações para o trafego de IP nos cinco minutos anteriores.
+
+O tamanho maximo de um arquivo de log é de 75 MB. Se um arquivo de log alcança o tamanho limite com o periodo de 5 minutos, o flow log para de adicionar dados nele. Então ele publica o flow log no S3 bucket e cria um novo arquivo de log.
+
+Em um S3 bucket, o ultimo campo modificado para o arquivo flow log indica que a data e hora no momento que o arquivo foi atualizado para o S3 bucket. Depois o timestamp no nome do arquivo, e dferencia a quantidade de horas para se subir o arquivo no bucket.
+
+
+**Formato do arquivo de Log**
+
+Voce pode especificar um dos seguintes formatos de arquivo de logs. Cada arquivo é comprimido dentro de um unico arquivo de GZIP.
+
+* Text - Plain text. Este é o formato padrão;
+* Parquest - Apache Parquet é um formato de dados colunar. Queries de dados em formato Parquet são 10 até 100 vezes mais rapido comparando uma querie em um arquivo de texto. Dados em formato Parquet com comprimido no formato GZIP leva 20% menor de armazenamento de espaço comparado ao GZIP de um arquivo texto.
+
+**Opções de arquivos de Log**
+
+Voce pode optar especificamente seguindo as opções.
+
+* Prefixo S3 compativel com HIVE- Habilita a compatibilidade com HIVe prefixos ao inves de importar partições dentro do seu HIVE. Antes de voce rodar queries use o comando `MSCK REPAIR TABLE`.
+
+* Partições por hora- Se você tem um grande volume de logs e tipicamente alvos queries para uma especifica hora, voce pode ter um resultado mais rapido e economizando particionando o seus logs por hora.
+
+**Log file S3 bucket structure**
+
+Arquivos de logs são salvos no S3 bucket usando uma estrutura de pasta que é baseada em flow log's ID, Região, data de criação e opção de destinação.
+
 ### CIDR
 * Uma VPC suporta entre um range de IPs entre /16 e /28 
 * Um novo bloco de CIDR pode ser adicionado para expandir a VPC, caso a quantidade de IPs disponíveis tenha acabado
