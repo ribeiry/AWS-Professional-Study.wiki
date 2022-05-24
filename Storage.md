@@ -317,6 +317,10 @@ Você não pode usar o parâmetro Byte Range Fetch com S3 Select para percorrer 
 **Alerta de exame:**
 Observe que com o Amazon S3 Select, você pode verificar um subconjunto de um objeto especificando um intervalo de bytes para consultar usando o parâmetro ScanRange. Esse recurso permite paralelizar a varredura de todo o objeto, dividindo o trabalho em solicitações separadas do Amazon S3 Select para uma série de intervalos de varredura não sobrepostos. Use o parâmetro Select ScanRange do Amazon S3 e Iniciar em (Byte) e Terminar em (Byte).
 
+##### Athena vs S3 Select
+
+O S3 Select é uma solução leve projetada para permitir que você use SQL para executar cláusulas SELECT simples em no máximo um arquivo. O Amazon Athena é uma ferramenta de análise que permite executar SQL em conjuntos de dados extremamente grandes, abrangendo muitos arquivos com excelente desempenho e com features complexas como group by, join, agregation etc.
+
 ### S3 Anti Pattern
 * Cheio de Arquivos Pequenos
 * Arquivos no sistema POSIX
