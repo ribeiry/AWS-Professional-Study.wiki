@@ -113,6 +113,11 @@ O custo do EBS é cobrar pela alocação do recurso e não pelo uso de armazenam
 * Melhor custo efetivo entre storage de log					
 * Byte Range Fetches efetua a paralelização do objeto quando é efetuado o download, isso aumenta a velocidade de download dos objetos
 
+### Transações concorrentes S3
+
+Sua aplicação pode facilmente arquivar centenas de transações por segundo em requisições de performance quando fazemos upload e recuperando arquivos armazenados no S3. O S3 escala automaticamente altas taxas de requisições. Por exemplo, sua aplicação pode atingir até 3,500 requisições de PUT/COPY/DELETE/POST ou 5,500 GET/HEAD.
+Os limites são numeros prefixados no bucket. Voce pode aumentar sua performance leitura ou escrita paralelizando as leituras, por exemplo, se voce criar 10 prefixos in um Amazon S3 bucket para paralelizar leituras, voce poderia escalar sua performance de leitura para 55,000 de requisições por segundo. Paea ser mais claro os prefixos: Se voce tem um arquivo armazenado no S3 com o caminho como s3://seubucket/pasta1/subpasta1/f1, então pasta1/subpasta1 inciando o prefixo do arquivo f1.
+
 ### S3 Transfer Acceleration:
     * Somente para Upload ;
     * Aumenta a velocidade de Upload subindo o arquivo atraves de um edge location que irá transferir o arquivo para o S3;
