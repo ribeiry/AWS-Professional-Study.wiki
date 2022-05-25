@@ -202,3 +202,31 @@ O Amazon EMR (Elastic Map Reduce) fornece uma estrutura Hadoop gerenciada que to
 
 O Amazon Neptune é um serviço de banco de dados de grafos rápido, confiável e totalmente gerenciado que facilita a criação e a execução de aplicações que trabalham com conjuntos de dados altamente conectados. O núcleo do Neptune é um mecanismo de banco de dados gráfico com projeto específico e de alto desempenho. Esse mecanismo é otimizado para armazenar bilhões de relacionamentos e consultar gráficos com latência de milissegundos. O Neptune oferece suporte a linguagens comuns de consulta a gráficos, como Apache TinkerPop Gremlin e SPARQL do W3C. Isso permite que você crie consultas que navegam com eficiência em conjuntos de dados altamente conectados. O Neptune habilita casos de uso de gráficos, como mecanismos de recomendação, detecção de fraudes, gráficos de conhecimento, descoberta de medicamentos e segurança de rede.
 O Neptune é altamente disponível, com réplicas de leitura, recuperação point-in-time, backup contínuo para o Amazon S3 e replicação entre zonas de disponibilidade. O Neptune oferece recursos de segurança de dados, com suporte à criptografia em repouso e em trânsito. O Neptune é totalmente gerenciado, portanto, você não precisa mais se preocupar com tarefas de gerenciamento de banco de dados, como provisionamento de hardware, aplicação de patches no software, instalação, configuração ou backups.
+
+## Tipos de Arquivo
+
+### Apache Parquet
+
+Parque é um formato de arquivo open-source para Hadoop, que armazena aninhado a estrutura do dado em um formato colunar.
+Comparado a uma abordagem tradicional aonde o dado é armazenado em um orientado por linha, Parquet é um formato de arquivo mais efeciente em termos de armazenamento e performance.
+Isso é especial para queries que ler colunas específicas de um "wide"(com muitas colunas) tabelas que somente precisa de colunas para ler e IO é minimizado.
+
+### Apache ORC
+
+A Optimized Row Columnar (ORC) é um formato de arquivo que prove uma alta eficiencia para um armazenamento de dados. Isso é designado para superar as limitações de outro formato de arquivo. ORC é um formato de arquivo ideal para armazenar um dado compacto e habilita pulando partes irrelevantes sem a necessidade de ampla, complexa ou manual de manutenção de indicies. O formato de arquivo ORC endereça todas essas questões.
+
+Vantagens do arquivo de formato ORC são:
+
+* Um Unico arquivo de saida para cada tarefa, que reduz a carga do NameNode's;
+* Cinco tipos suportados incluindo DateTime, decimal e tipos complexos (struct, list, map e união);
+* Leitura concorrentes do mesmo arquivo usando separador de Leitura (RecordReaders);
+* Formato de arquivo ORC habilita a divisão de arquivos sem escanear para marcadores;
+* Estime um limite superior em alocação de memory Heap por Leitura/Escrita baseada em uma informação do rodapé do arquivo;
+* Metada armazenado usando Protocolo Buffer, que permite adicionar e remover campos.
+
+### ORC vs. PARQUET
+
+* PARQUET é mais capaz de armazenar dados aninhados;
+* ORC é mais capaz de Empilhamento de Predicado;
+* ORC suporta propriedades ACID;
+* ORC é mais efeciente para compressão de arquivos
