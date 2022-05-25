@@ -82,11 +82,12 @@ A computação 'sem servidor' não consiste em eliminar servidores, mas em trans
 
 #### Lambda Redes
 
-Funções lambdas sempre opera em sua propria VPC. Por defautl, sua função tem habilitada tudo para fazer requisições de rede para qualquer endereço publico na internet, isso inclui acesso para qualquer API da AWS publica. Por exemplo:
+Por padrão, uma função do Lambda é executada em uma VPC segura com acesso aos serviços da AWS e à Internet. O Lambda possui esta VPC, que não está conectada à VPC padrão da sua conta. Quando você conecta uma função a uma VPC em sua conta, a função não pode acessar a Internet, a menos que sua VPC forneça acesso.
+
+O acesso à Internet de uma sub-rede privada requer NAT (conversão de endereços de rede). Para dar à sua função acesso à Internet, roteie o tráfego de saída para um gateway NAT em uma sub-rede pública. O gateway NAT tem um endereço IP público e pode se conectar à Internet por meio do gateway de Internet da VPC.Por exemplo:
 
 Sua função pode interagir com AWS DynamoDb API para PutItem ou queries para dados. Voce deve somente habilitar suas funções para VPC quando voce precisa para interagir com um recurso privado locado em uma private subnet. Um RDS instancia é um bom exemplo.
 
-Uma vez que suas funções é VPC-habilitado, todos os traficos de redes de sua função é sujeito ao encaminhamento da sua regra de rota da sua VPC/Subnet. Se sua função precisa interagir com um recurso publico, voce irá precisar de uma navegar através de um NAT gateway ou em uma subnet publica.
 
 #### Proxy Lambda :
 Todas a solicitação para o URL do APIGateway é encaminhada direto para o Lambda e a resposta é enviada de Lambda. ou seja, nenhuma modificação no solicitação (parâmetros de consulta, corpo, variáveis) e resposta (código de status, mensagem) são feitas pela APIGateway.
