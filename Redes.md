@@ -3,6 +3,32 @@
 * Associada por default a uma VPC,
 * Não tem por padrão saída para internet
 
+**Principal conceitos de Route Table**
+
+* Principal Route Table - O Route Table que vem com a sua VPC. O seu controle roteia para todas as subnets que não são explicitamente associadas com outra route table.
+
+* Route Table custom - Um Route Table que é criado para a sua VPC
+
+* Destino - O range do endereço IP aonde voce queira que seu trafego irá (destino CIDR. Por exemplo, uma corporação de rede externa com CIDR 172.16.0.0/12
+
+* Alvo - O gateway, network interface ou conexões através com o envio do trafego de destino, por exemplo um internet gateway.
+
+* Associação de Route Table - A associação entre um route table e um subnet, internet gateway ou virtual private gateway.
+
+* Subnet Route Table - Um Route Table que é associada a sua subnet.
+
+* Local Route - Um padrão de rota para comunicação com a VPC.
+
+* Propagação - Propagação de rota que permite um virtual private gateway para propagar a rota automaticamente no route table. Isso significa que você não precisa inserir manualmente  rotas de VPN para a sua route table.
+
+* Gateway Route Table - Uma Route Table que é associada com um internet gateway ou virtual private gateway;
+
+* Edge Associação - Um Route Table que voce usa para uma rota de entrada de trafego da sua VPC para um aparelho. Voce associa uma tabela de rota com o internet gateway ou virtual private gateway, e especifica o network interface de seu aparelho como target para o trafego da sua VPC.
+
+* Transit gateway Route Table - Um Route Table que é associado com um transit gateway.
+
+*Local Gateway Route Table - Um Route Table que é associado associado a um gateway local Outposts
+
 ### NAT Gateway e NAT Instance 
 * são utilizadas a nível de subnet, e serve primariamente para dar acesso a uma ou mais instancias EC2 da sua subnete privada para a internet ou outros serviços AWS, mas evita que a haja conexão da internet com todas as instancias da sua subnet privada.			
 * Necessário Internet Gateway anexado à VPC para que hava saída para internet através do NAT Instance ou NAT Gateway.			
