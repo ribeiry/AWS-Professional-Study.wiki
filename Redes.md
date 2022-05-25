@@ -27,7 +27,13 @@
 
 * Transit gateway Route Table - Um Route Table que é associado com um transit gateway.
 
-*Local Gateway Route Table - Um Route Table que é associado associado a um gateway local Outposts
+* Local Gateway Route Table - Um Route Table que é associado associado a um gateway local Outposts
+
+#### Subnet Route Table
+
+Sua VPC tem uma routa implicita, e voce usa o controle de route table aonde o trafego de rede é direcionado. Cada subnete em sua VPC deve ser associado com uma route table, com controles de routa para a subnete(sunete route table). Voce pode explicitar associada a um subnete com uma route table particular.
+Por outro lado, a subnete é implicitamente associada com uma tabela de rota principal. A subnete pode somente ser associada como uma route table até o momento, mas voce pode associar multiplas subnetes com a mesma route table.
+Subnets que são associadas na VPC com Outposts que pode adicionalmente como tipo de target de um gateway local. Isso é somente em routa diferente para uma não Subnete Outposts.
 
 ### NAT Gateway e NAT Instance 
 * são utilizadas a nível de subnet, e serve primariamente para dar acesso a uma ou mais instancias EC2 da sua subnete privada para a internet ou outros serviços AWS, mas evita que a haja conexão da internet com todas as instancias da sua subnet privada.			
