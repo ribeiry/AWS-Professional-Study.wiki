@@ -18,6 +18,7 @@ Developers can use one of the supported programming languages to define reusable
 ## Elastic BeanStalk
 * Características do Serviço :
     * Utiliza componentes como : EC2, Auto Scaling Group, Elastic Load Balancers, RDS, etc…
+    * Anexar uma instância de banco de dados RDS a um ambiente Elastic Beanstalk é ideal para ambientes de desenvolvimento e teste. No entanto, não é recomendado para ambientes de produção porque o ciclo de vida da instância de banco de dados está vinculado ao ciclo de vida do seu ambiente de aplicativo. Se você encerrar o ambiente, perderá seus dados porque a instância de banco de dados do RDS foi excluída pelo ambiente.
     * O ASG pode combinar as opções de compra do Amazon EC2 e manter uma combinação de instâncias sob demanda e spot.
     * Logs de aplicação são armazenados no S3
     * Arquivos de log do servidor podem opcionalmente serem armazenados em um S3 ou em um CloudWatch Logs
