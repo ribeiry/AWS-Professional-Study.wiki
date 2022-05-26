@@ -413,7 +413,7 @@ Entretanto o dono do bucket é cobrado pela requisição seguindo as seguintes c
 					
 					
 ## Amzon FSx
-   * FSx - File Server para Windows, mesmas capacidades do EFS, exceto que nele eu tenho a opção de escolher single AZ enquanto o EFS é multi AZ por default.
+   * FSx - File Server para Windows, mesmas capacidades do EFS, exceto que nele eu tenho a opção de escolher single AZ enquanto o EFS é multi AZ por default (Não é possível alterar após criado).
    * É necessario efetuar o provisionamento de capacidade
 					
 	
@@ -423,7 +423,6 @@ Entretanto o dono do bucket é cobrado pela requisição seguindo as seguintes c
    * Serviço de Armazenamento de Arquivo de alta performace computacional como workload de Machine Learning reinderização de vídeos etc. - - - - Compatível com linux e que pode ser vinculado ao S3
    * É necessario efetuar o provisionamento de capacidade
    * A Capacidade de throughput é diretamente ligada ao tamanho da capacidade provisionada do Fsx
-
 
 ***
 
