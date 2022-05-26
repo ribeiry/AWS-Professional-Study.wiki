@@ -159,6 +159,7 @@ Mantém uma região ativas e demais em stand by, nesse caso é possível utiliza
 #### Como o Amazon Route 53 escolhe registros quando a verificação de HealthCheck é configurada
   * O Route 53 usa os seguintes critérios ao escolher um registro:
     * Registros sem verificação de HealthCheck são sempre considerados Health
+    * Se você especificar o endpoint por nome de domínio, o Route 53 usará apenas IPv4 para enviar verificações de Health Check ao endpoint.
     * Se nenhum registro estiver Health, todos os registros serão considerados Health
     * Registros ponderados com peso 0 (Se você adicionar verificações de integridade a todos os registros em um grupo de registros ponderados, mas atribuir pesos diferentes de zero a alguns registros e pesos zero a outros, as verificações de integridade funcionarão da mesma forma que quando todos os registros têm pesos diferentes de zero, com as seguintes exceções:
       * O Route 53 considera inicialmente apenas os registros com peso diferente de zero, se houver.
