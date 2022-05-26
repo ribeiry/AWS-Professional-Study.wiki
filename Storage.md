@@ -198,10 +198,12 @@ AWS KMS não suporta requisições anonimas. Como um resultado, qualquer Bucket 
 * O período mínimo de retenção de um objeto para transitar para um S3-Standard-IA e S3-IA-One Zone é de 30 dias. Para Glacier Archive e Deeep Archive não existe período mínimo de retenção 
 * O período mínimo de retenção de armazenamento para um S3-Standard-IA e S3-IA-One Zone é de 30 dias
 * O período mínimo de retenção de armazenamento para um Glacier Archive é de 90 dias e do Glacier Deep Archive é de 180 dias
+* Não possui período mínimo de retençaõ para Standard e Inteligent Tiering
 * A avaliação da regra do ciclo de vida é feita na ordem em que ela é inserida.
 * Você pode setar a limpeza (quantidade de dias parametrizável) de objetos que não concluiram o upload via multipart upload com sucesso, para que não gere custo.
 * Ações de transição : Quando os objetos fazem a transição para outra classe de armazenamento. Por exemplo, você pode optar por fazer a transição de objetos para a classe de armazenamento S3 Standard-IA 30 dias depois de criá-los ou arquivar objetos para a classe de armazenamento S3 Glacier um ano após criá-los. Há custos associados às solicitações de transição do ciclo de vida.
 * Ações de expiração—Defina: Quando os objetos expiram. O Amazon S3 exclui objetos expirados em seu nome. Os custos de expiração do ciclo de vida dependem de quando você escolhe expirar objetos.
+
 					
 ### Replication
 * Mantem o metadados do objeto de origem
