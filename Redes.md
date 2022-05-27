@@ -76,6 +76,21 @@ Quando voce cria uma VPC endpoint service, nos geramos um endpoint DNS hostnames
 Se um endpoint service é um serviço para um AWS Service, ou a serviço disponivel no AWS Marketplace, aonde por default DNS name. Para outro serviços, o serviço provider pode configurar um private DNS name para consumidores poder acessar esses serviços usando um existente DNS name sem fazer mudanças da sua aplicações. 
 Servicos providers pode especificar um private DNS name para um novo endpoint service, ou um existente endpoint service. Para usar um private DNS name, habilitar a feature, e especificar um private DNS name. Antes consumidores pode usar um private DNS name, voce deve verificar que voce pode controle de dominio/subdominio. voce pode iniciar um domino propriedade de verificação usando o Amazon VPC console ou API. Depois do dominio de propriedade  verificação completa, consumidores pode acessar o endpoint usando o private DNS name.
 
+### Tipos de Endpoints Services
+
+Você pode usar dois tipos de endpoint da VPC para acessar o Amazon S3: endpoints de gateway e endpoints de interface (com o uso do AWS PrivateLink). Um endpoint de gateway é um gateway que você especifica em sua tabela de rotas para acessar o Amazon S3 da sua VPC pela rede da AWS. Os endpoints de interface estendem a funcionalidade dos endpoints de gateway usando endereços IP privados para rotear solicitações para o Amazon S3 de dentro da sua VPC on-premises ou de uma PVC em outra Região da AWS usando emparelhamento da VPC ou o AWS Transit Gateway.
+Os endpoints de interface são compatíveis com os endpoints de gateway. Se você tiver um endpoint de gateway existente na VPC, poderá usar ambos os tipos de endpoints na mesma VPC.
+
+Endpoints gateway para o S3            			| Endpoints de interface para o S3    																  |
+------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+Em ambos os casos, o tráfego de rede permanece na rede AWS.		 																					  |
+Usar endereços IP públicos do Amazon S3			|Usar endereços IP privados da VPC para acessar o Amazon S3											  |
+Usar os mesmos nomes DNS do Amazon S3  			|Exigir nomes DNS do Amazon S3 específicos do endpoint												  |
+Não permite o acesso a partir do local 			|Permitir acesso desde on-premises																	  |
+Não permitir o acesso usando outra Região da AWS|Permitir acesso de uma VPC em outra Região da AWS usando emparelhamento da VPC ou AWS Transit Gateway|
+Não faturado									|	Faturado																						  |
+
+
 ### VPC Peering
 * É a conexão entre duas VPC
 * Não é possível configurar uma conexão de peering de VPC com outra VPC se houver intervalos de endereços IP sobrepostos. Esse fato é verdade mesmo se você adicionar intervalos de endereços IP (CIDR) adicionais.					 
