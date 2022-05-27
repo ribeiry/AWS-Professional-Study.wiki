@@ -55,6 +55,31 @@ Dados de validação trabalha com as seguintes databases tanto como fonte como O
 
 Data validation requer um tempo adicional, além do tempo da migração em si. O tempo extra é requerido dempedendo de quanto dado está sendo migrado.
 
+### Limitações DMS com o RedShift
+
+
+As seguintes limitações aplicam-se ao uso de um banco de dados do Amazon Redshift como destino:
+
+* Não ative o controle de versão para o bucket do S3 que você usa como armazenamento intermediário para o destino do Amazon Redshift. Se você precisar de controle de versão do S3, use políticas de ciclo de vida para excluir ativamente versões antigas. Caso contrário, você pode encontrar falhas de conexão de teste de endpoint devido a um `S3list-object` Tempo-limite da chamada. Para criar uma política de ciclo de vida para um bucket do S3, consulte. Para excluir uma versão de um objeto do S3.
+
+* O DDL a seguir não tem suporte:
+
+`ALTER TABLE table name MODIFY COLUMN column name data type;`
+ 
+* O AWS DMS não pode migrar ou replicar alterações para um esquema com um nome iniciado com sublinhado (_). Se você tiver esquemas com um nome que começa com um sublinhado, usar transformações de mapeamento para renomear o esquema no destino.
+
+* O Amazon Redshift não oferece suporte a VARCHARs maiores que 64 KB. LOBs de bancos de dados tradicionais não podem ser armazenados no Amazon Redshift.
+
+* A aplicação de uma instrução DELETE a uma tabela com uma chave primária de várias colunas não tem suporte quando qualquer um dos nomes de coluna da chave primária usa uma palavra reservada.
+
+* Você pode ter problemas de desempenho se o sistema de origem executar operações UPDATE na chave primária de uma tabela de origem. Esses problemas de desempenho ocorrem ao aplicar alterações ao alvo. Isso ocorre porque as operações UPDATE (e DELETE) dependem do valor da chave primária para identificar a linha de destino. Se você atualizar a chave primária de uma tabela de origem, seu log de tarefas conterá mensagens como as seguintes:
+
+`Update on table 1 changes PK to a PK that was previously updated in the same bulk update.`
+
+* O DMS não oferece suporte a nomes DNS personalizados ao configurar um endpoint para um cluster do Redshift, e você precisa usar o nome DNS fornecido pela Amazon. Como o cluster do Amazon Redshift deve estar no mesmoAWSconta e Região como a instância de replicação, a validação falhará se você usar um endpoint DNS personalizado.
+
+* O Amazon Redshift tem um tempo limite padrão de sessão ociosa de 4 horas. Quando não há nenhuma atividade na tarefa de replicação DMS, o Redshift desconecta a sessão após 4 horas. Erros podem resultar de o DMS não conseguir se conectar e potencialmente precisar reiniciar. Como solução alternativa, defina um limite de TIMEOUT DE SESSÃO maior que 4 horas para o usuário de replicação DMS. Ou consulte a descrição do ALTER USER.
+
 ## AWS Schema Conversion Tool (SCT)
 * Converte o seu schema de banco de dados para uma outra
 * Exemplo OLTP : (SQL Server or Oracle) to MySQL, PostgreSQL, Aurora
