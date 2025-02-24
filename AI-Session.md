@@ -1,0 +1,289 @@
+Tokens 
+são as unidades básicas de texto que os modelos de IA processam. Eles podem ser palavras inteiras, partes de palavras ou até caracteres, dependendo do contexto.
+Usado para 
+Cálculo de custo: Muitos serviços de IA cobram com base no número de tokens.
+Limite de entrada/saída: Os modelos têm limites no número de tokens que podem processar por vez.
+
+## BedRock
+Voce so pode customizar modelos no modo provisioned throughput mode
+    Não é possível RHLF no Amazon Bedrock
+### BedRock Agents
+    Criar agentes que podem chamar APIs e executar ações.
+    Pode chamar API`s ou Base de Dados
+O que 'e Prompting
+Prompting é o processo de criar instruções ou perguntas (chamadas de prompts) para que uma inteligência artificial, como pergunta ou comandos
+
+mais temperatura no prompt mais criativo
+top P % de palavras baseada em probabilidades
+top k quantas palavras sera considerada para escolher a proxima palavra
+
+## Tecnicas de prompt
+ **-Zero-Shot Prompting**
+    é uma técnica usada em interações com modelos de inteligência artificial onde você pede que o modelo realize uma tarefa sem fornecer exemplos ou instruções específicas sobre como a tarefa deve ser feita. 
+    A IA deve entender e resolver a tarefa apenas com base no contexto fornecido pelo prompt.
+**-Fews-Shot Prompting**
+    é uma técnica de interação com modelos de IA onde você fornece alguns exemplos (shots) de como realizar uma tarefa dentro do próprio prompt. Esses exemplos ajudam a IA a entender melhor o que você espera como resposta.
+**-Chain of Thought Prompting**
+    é uma técnica de prompting que incentiva o modelo de IA a explicar seu raciocínio passo a passo antes de fornecer uma resposta final. Essa abordagem ajuda a IA a lidar melhor com tarefas complexas que 
+    exigem várias etapas de raciocínio lógico ou matemático.
+**-Retrieval - Argumented Generation (RAG)**
+   é uma técnica que combina busca de informações externas com a geração de texto por modelos de IA. Essa abordagem melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento 
+   atualizado ou especializado.
+
+ Amazon Q é construido BedRock, voce pode escolher o FM
+ Amazon Q 'e construido com o conhecimento dos seus dados da sua companhia
+ Data conectors (Totalmente gerenciado pelo RAG)
+    +40 fontes de dados enterprise (Sharepoint, S3, RDS, Aurora)
+Plugins para terceiros
+    Jira, SalesForces,ZenDesk ,ServiceNow
+    Custom Plugins via API
+Login via IAM Center
+Admin Controls == GuardRails BedRock
+
+Amazon Q Developer
+    Responde perguntas sobre a sua conta AWS como quantidade e onde estao determinados recursos
+    Sugere comandos CLI, resolucao de erros e Throblooshoting
+
+GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
+BERT (Bidirecional Encoder Representations from Transformers) - similar a intencao para o GPT, mas ele le textos em duas direcoes
+RNN (Recurent Neural Network) - sequencial de dados significativos como time-serials ou textos usuais em reconhecimento de fala, ou predicao de tempo
+ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial
+SM (Support Vector Machine) - ML algoritmo para classificacao e regressao.
+WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas
+GAN(Generative Adversarial NetWork) - modelo usado para gerar dados sinteticos como imagens, videos ou sons que assemelham-se a treinamento de dados. Util para argumentacao de 
+dados 
+
+Dados Tagueados 
+Labeled
+    Usado tags sao atribuidos por humanos em seus dados.
+    Usado em:
+        Supervised onde o modelo aprende de acordo com as tags atribuidada
+
+Unlabeled Tag
+    Usado em que nao possuem tags, modelo nao tem informacao explicita sobre a saida.
+    Usado em:
+        Unsupervised Learning onde o modelo tenta encontrar padrões nos dados, como agrupamento de clientes (clustering) ou redução de dimensionalidade.
+        Semi - supervised onde há uma pequena parte dos dados rotulados e o modelo tenta inferir os rótulos para o restante.
+
+🔥 Resumo Rápido
+Tipo de Aprendizado	Precisa de label?	                    O que faz?
+Supervised	        ✅ Sim	                               Aprende padrões a partir de dados rotulados
+Unsupervised	    ❌ Não	                               Encontra padrões ocultos e grupos nos dados
+Self-Supervised	    ⚠️ Não (gera seus próprios rótulos)	     Aprende representações úteis para outras tarefas
+
+👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, 
+mas cria seus próprios rótulos internamente. 🚀
+
+BERTScore
+    - Similiar e semantico gerado por texto
+    - Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) para comparar a contextualizacao incorporacoes de ambos textos e calcula a 
+      semelhanca de cosseno entre eles
+    - Capaz de capturar mais nunaces entre textos
+
+BLEU: Bilingual Evaluation Understudy
+    - Avaliar a qualidade de geracao de textos, especiais para traducoes
+    - Considera ambas precisao e penaliza muito a breviadade
+    - Avalia a combinacao de n-grams(1,2,3,4)
+
+Comprehend - 
+
+    Usa tokens para cobrar
+    Organiza DOcumentos em categorias
+    Suporta diferentes tipos de documentos
+    Analise sync e async de documentos
+    Named Entity Recognization (NER)
+        Extrai e predefine o proposito do documento
+
+AWS Artifact – Third-Party Reports
+• On-demand access to security compliance reports of Independent Software Vendors (ISVs)
+• ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
+• Ability to receive notifications when newreports are available
+
+ArgumentedAI
+Amazon A2I prove uma construcao por humanos de revisao de workflows para use cases de machine learning, como conteudo de moderacao e extracao de texto de documentos, podendo
+habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras 
+ferramentas.
+
+Comprehend Medical
+Dados medicos de facil entendimento para qualquer pessoa
+
+Hardwares
+Instancias com GPU otimizadas familia P.... e G...
+
+AWS Trainium
+     reduz 50% de custo para treinar modelos
+     100B+ modelos de parametros suportados
+AWS Inferentia
+     chip construido com alta perfromance e baixo cuto
+     4x throughput e 70% reducao de custo
+
+Sage Maker AI
+    Cria Dominio
+    Add Usuario
+    Add Apps como docker, canvas e IR
+    Sage Maker Data Wrangler
+        Suporta SQL
+        Prepara imagem e dados tabular
+        Transforma dados
+            Exemplo: data de nascimento em idade
+    Sage Maker Clarify
+        Esta insights sobre o modelos
+        De acordo com fator humanos
+        Usando m'etricas para construir algoritmos
+        Parte do SageMaker
+        Ajuda a entender o modelo
+        Detector de preconceitos 
+    Sage Maker Ground Truth
+        RLHF - Reinforcement Learning from Human Feedback (Reforco de aprendizado por feedback humano)
+        trabalha com labels
+    Sage Maker Ground Truth Plus 
+        usa forca de trabalho para colocar labels nos dados
+    Sage Maker - Governance
+        Modelo de cards
+        Dashbords de Modelos
+            Repositorio centralizado
+            informacoes e insights para todos os modelos
+        SageMaker Gerenciamento de Role
+            Defina roles para papeis
+        SageMaker Pipelines
+            Workflow que automatiza o processo de construcao, treinametno e deploy do modelo
+            CI/CD para ML Steps:
+                Processamento para o dados
+                Trainamento do Modelo
+                Tuning para hyperparametrizacao de otimizacao
+                AutoML - Treinamento automatico do modelo
+                Model - para criar ou registrar um Sage Maker model
+                Clarify Check - perfomance ou rascunho contra baselines (preconceito nos dados, modelo dos dados)
+                QualityCheck - performance do rascunho contra baselines( qualidade dos dados, qualidade do modelo)
+Core e responsabilidade de AI
+    Determinismo nao 'e uma capacidade do GenAI
+    AI nāo é responsavel por escabilidade
+    Responsabilidade de AI 
+        Mitigando ponteciais riscos e saidas negativas que pode emanar de um AI System
+    Fairness
+    Explainability
+    Privacy and security
+    Transparency
+    Veracity and robustness
+    Governance
+    Safety
+    Controllability
+    Entendimento de preconceitos utilizar o Explicabilidade
+    Com AWS AI Service Cards voce pode encontrar informacoes sobre praticas de AI 
+    Um modelo prove transparencias dentro de um sistema humana paode explicar a saida do modelo e considerado de interpretacao facil
+    TradeOff de Interpretacao  
+        Mais facil interpretacao mais pobre de performance
+    Partial Dependecia Plots (PDP)
+        Mostra como um unica feature pode influenciar a predicao de saida enquanto outras features constantes
+    Human Center Desging (HCD)
+        Abordagem para desenho de sistemas de AI para humanos
+        Desenhado para amplificar a tomada de decisao
+    Uso Indevido de Prompt
+        Hijacking e injecao de Prompt
+        Envenenamento
+        Exposicao
+            Vazamento de dados Sensiveis
+        Vazamento de Prompt
+        JailBreaking
+Melhores praticas de Seguranca
+    Avaliando a qualidade do dado
+        Acuracia do dado
+        Tempo de armazenamento do dado
+        Consistencia do dado
+        Monitoramento do Dado
+    Privacidade do Dado
+        Encryptar o dado
+        Obfuscando o dado
+        Tokenizacao para proteger o dado durante o precesamento e uso
+    Controle de Acesso ao dado
+        Compreensao a governanca do dado com politicas claras
+        roles baseadas em controle de acessos
+        Single-sign on, multifactor authentication
+        Monitoracao e logs dos acessos e atividades
+    Integridade dos dados
+        Dados completo e consistentes sem erros
+        Backup dos dados e estrategia de recuperacao
+        Auditacao dos dados
+        Monitoramente e testes de intregridades dos dados e controle de validacao
+Context Window
+    Uma janela de contexto em modelos de linguagem de grande escala (LLMs) refere-se ao número máximo de tokens que um modelo pode processar em uma única entrada. 
+    Tokens são unidades de texto, como palavras ou subpalavras, que são codificadas e interpretadas pelo modelo durante o treinamento e a inferênciax
+Continued Pre Training
+    Provem de dados (unlabeled) nao tagueados para continuar um treino
+    Deixa o modelo mais esperto em um especifico dominio
+    Ideal para industrias com a suas proprias terminologias
+Regression Metrics
+    MAE - Mean Absolute Error (Entre Valores previstos e Reais)
+    MAPE - Mean Absolute Percentage Error
+    RMSE - Root Mean Square Error
+    R2 - Explica a variancia do Modelo R2 perto 1 mean predictions are good
+LLM x Foundation Models
+    Foundation Models provide a broad base with generalized capabilities that can be applied to various tasks such as natural language processing (NLP), question answering, 
+    and image classification. The size and general-purpose nature of FMs make them different from traditional ML models, which typically perform specific tasks, like 
+    analyzing text for sentiment, classifying images, and forecasting trends.
+    Generally, an FM uses learned patterns and relationships to predict the next item in a sequence. For example, with image generation, the model analyzes the image and 
+    creates a sharper, more clearly defined version of the image. Similarly, with text, the model predicts the next word in a string of text based on the previous words 
+    and their context. It then selects the next word using probability distribution techniques.
+    In contrast, Large Language Models are specifically designed for tasks involving the understanding and generation of human language, making them more specialized. 
+    LLMs are specifically focused on language-based tasks such as summarization, text generation, classification, open-ended conversation, and information extraction.
+
+Conceito	Definição
+Token	    Unidade básica do texto (palavra, subword ou caractere).
+Embedding	Representação numérica (vetor) de um token para processamento matemático.
+
+Exemplo de embedding
+"gato" -> [0.1, 0.8, -0.5, 0.3]
+"cachorro" -> [0.2, 0.7, -0.4, 0.4]
+"computador" -> [0.9, -0.2, 0.3, 0.1]
+
+Underfitting = Modelo performa mal no dado de treinamento e em dados novos nunca vistos antes. Possui High BIAs
+Como evitar : Escolher um modelo mais adequado ao cenário desejado
+
+Overfitting = Performa bem no dado de treinamento, mas mal em dados novos e nunca vistos antes. High Variance
+Como evitar : Ter maior quantidade e variados datasets de treinamento
+
+Resumo das diferenças:
+
+Etapa	        Função	                    Ajuste de Parâmetros?	            Uso
+Treinamento	    Ensinar o modelo	        Sim	                                Maior parte dos dados
+Validação	    Ajustar hiperparâmetros	    Sim	                                Pequena parte dos dados
+Teste	        Avaliação final	            Não	                                Apenas para medir a performance
+
+
+Característica	Modelo Determinístico	                Modelo Probabilístico
+Saída	        Sempre a mesma para a mesma entrada	    Pode variar com base em distribuições
+Incerteza	    Não considera incerteza	                Lida com incerteza e ruído
+Exemplo	        Regressão linear fixa 𝑦=3𝑥+2            Classificação com probabilidades (70% gato, 30% cachorro)
+Aplicações	    Cálculos físicos, regras fixas	        IA, reconhecimento de padrões, estatística
+
+📌 Quando usar cada um?
+Modelos determinísticos → Quando os processos são bem definidos e previsíveis.
+Modelos probabilísticos → Quando há incerteza e precisamos considerar variações nos dados.
+🚀 Conclusão: Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajudam a lidar com incertezas do mundo real, enquanto os 
+determinísticos são úteis quando as regras são fixas e previsíveis.
+
+AWS AI Service Cards
+Form of responsible AI documentation
+• Help understand the service and its features
+• Find intended use cases and limitations
+• Responsible AI design choices
+• Deployment and performance optimization best practices
+
+Security Scoping Matrix
+
+O AI Security Scoping Matrix é uma estrutura desenvolvida pelo MITRE para ajudar a definir os requisitos de segurança em sistemas de inteligência artificial (IA). 
+Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças específicas que podem afetar modelos de Machine Learning (ML) e IA ao longo do ciclo de vida.
+
+🎯 Como usar essa matriz?
+1️⃣ Identifique os riscos mais relevantes para sua aplicação de IA.
+2️⃣ Defina controles de mitigação para cada risco.
+3️⃣ Implemente monitoramento contínuo para detectar novas ameaças.
+4️⃣ Eduque sua equipe sobre boas práticas de segurança em IA.
+
+🚀 Essa matriz ajuda a garantir que sua solução de IA seja segura desde a concepção até a implantação! Quer um exemplo mais detalhado para um caso específico?
+
+============================================================================================================== 
+Precisa melhorar
+
+Dados Estruturados
+    https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/
