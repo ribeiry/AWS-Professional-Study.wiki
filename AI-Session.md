@@ -55,13 +55,17 @@ Admin Controls == GuardRails BedRock
 * GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
 * BERT (Bidirecional Encoder Representations from Transformers) - Para comparar a contextualizacao incorporacoes de ambos textos e calcula a semelhanca de cosseno entre eles
 > * Similiar e semantico gerado por texto
-  * Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) 
-  * Capaz de capturar mais nunaces entre textos
+> * Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) 
+> * Capaz de capturar mais nunaces entre textos
 * RNN (Recurent Neural Network) - sequencial de dados significativos como time-serials ou textos usuais em reconhecimento de fala, ou predicao de tempo
 * ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial
 * SM (Support Vector Machine) - ML algoritmo para classificacao e regressao.
 * WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas
 * GAN(Generative Adversarial NetWork) - modelo usado para gerar dados sinteticos como imagens, videos ou sons que assemelham-se a treinamento de dados. Util para argumentacao de dados .
+* BLEU: Bilingual Evaluation Understudy
+> * Avaliar a qualidade de geracao de textos, especiais para traducoes
+> *  Considera ambas precisao e penaliza muito a breviadade
+> *  Avalia a combinacao de n-grams(1,2,3,4)
 
 Dados Tagueados 
 Labeled
@@ -82,16 +86,8 @@ Resumo Rápido
 | Unsupervised        | ❌ Não            | Encontra padrões ocultos e grupos nos dados    |
 | Self-Supervised     | ⚠️ Não (gera seus próprios rótulos) | Aprende representações úteis para outras tarefas |
 
-👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, 
-mas cria seus próprios rótulos internamente. 🚀
+👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
 
-BERTScore
-    
-
-BLEU: Bilingual Evaluation Understudy
-    - Avaliar a qualidade de geracao de textos, especiais para traducoes
-    - Considera ambas precisao e penaliza muito a breviadade
-    - Avalia a combinacao de n-grams(1,2,3,4)
 
 Comprehend - 
 
@@ -102,67 +98,67 @@ Comprehend -
     Named Entity Recognization (NER)
         Extrai e predefine o proposito do documento
 
-AWS Artifact – Third-Party Reports
+### AWS Artifact – Third-Party Reports
 • On-demand access to security compliance reports of Independent Software Vendors (ISVs)
 • ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
 • Ability to receive notifications when newreports are available
 
-ArgumentedAI
+### ArgumentedAI
 Amazon A2I prove uma construcao por humanos de revisao de workflows para use cases de machine learning, como conteudo de moderacao e extracao de texto de documentos, podendo
 habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras 
 ferramentas.
 
-Comprehend Medical
+### Comprehend Medical
 Dados medicos de facil entendimento para qualquer pessoa
 
-Hardwares
+### Hardwares
 Instancias com GPU otimizadas familia P.... e G...
 
-AWS Trainium
+### AWS Trainium
      reduz 50% de custo para treinar modelos
      100B+ modelos de parametros suportados
-AWS Inferentia
+### AWS Inferentia
      chip construido com alta perfromance e baixo cuto
      4x throughput e 70% reducao de custo
 
-Sage Maker AI
-    Cria Dominio
-    Add Usuario
-    Add Apps como docker, canvas e IR
-    Sage Maker Data Wrangler
-        Suporta SQL
-        Prepara imagem e dados tabular
-        Transforma dados
-            Exemplo: data de nascimento em idade
-    Sage Maker Clarify
-        Esta insights sobre o modelos
-        De acordo com fator humanos
-        Usando m'etricas para construir algoritmos
-        Parte do SageMaker
-        Ajuda a entender o modelo
-        Detector de preconceitos 
-    Sage Maker Ground Truth
-        RLHF - Reinforcement Learning from Human Feedback (Reforco de aprendizado por feedback humano)
-        trabalha com labels
-    Sage Maker Ground Truth Plus 
-        usa forca de trabalho para colocar labels nos dados
-    Sage Maker - Governance
-        Modelo de cards
-        Dashbords de Modelos
-            Repositorio centralizado
-            informacoes e insights para todos os modelos
-        SageMaker Gerenciamento de Role
-            Defina roles para papeis
-        SageMaker Pipelines
-            Workflow que automatiza o processo de construcao, treinametno e deploy do modelo
-            CI/CD para ML Steps:
-                Processamento para o dados
-                Trainamento do Modelo
-                Tuning para hyperparametrizacao de otimizacao
-                AutoML - Treinamento automatico do modelo
-                Model - para criar ou registrar um Sage Maker model
-                Clarify Check - perfomance ou rascunho contra baselines (preconceito nos dados, modelo dos dados)
-                QualityCheck - performance do rascunho contra baselines( qualidade dos dados, qualidade do modelo)
+## Sage Maker AI
+* Cria Dominio
+* Add Usuario
+* Add Apps como docker, canvas e IR
+### Sage Maker Data Wrangler
+* Suporta SQL
+* Prepara imagem e dados tabular
+* Transforma dados
+> * Exemplo: data de nascimento em idade
+### Sage Maker Clarify
+* Esta insights sobre o modelos
+* De acordo com fator humanos
+* Usando métricas para construir algoritmos
+* Parte do SageMaker
+* Ajuda a entender o modelo
+* Detector de preconceitos 
+### Sage Maker Ground Truth
+* RLHF - Reinforcement Learning from Human Feedback (Reforco de aprendizado por feedback humano) (trabalha com labels)
+### Sage Maker Ground Truth Plus 
+* Usa forca de trabalho para colocar labels nos dados
+### Sage Maker - Governance
+* Modelo de cards
+* Dashbords de Modelos
+> * Repositorio centralizado
+> * Informacoes e insights para todos os modelos
+### SageMaker Gerenciamento de Role
+* Defina roles para papeis
+### SageMaker Pipelines
+* Workflow que automatiza o processo de construcao, treinametno e deploy do modelo
+* CI/CD para ML Steps:
+> * Processamento para o dados
+> * Trainamento do Modelo
+> * Tuning para hyperparametrizacao de otimizacao
+> * AutoML - Treinamento automatico do modelo
+> * Model - para criar ou registrar um Sage Maker model
+> * Clarify Check - perfomance ou rascunho contra baselines (preconceito nos dados, modelo dos dados)
+> * QualityCheck - performance do rascunho contra baselines( qualidade dos dados, qualidade do modelo)
+
 Core e responsabilidade de AI
     Determinismo nao 'e uma capacidade do GenAI
     AI nāo é responsavel por escabilidade
@@ -193,47 +189,48 @@ Core e responsabilidade de AI
             Vazamento de dados Sensiveis
         Vazamento de Prompt
         JailBreaking
-Melhores praticas de Seguranca
-    Avaliando a qualidade do dado
-        Acuracia do dado
-        Tempo de armazenamento do dado
-        Consistencia do dado
-        Monitoramento do Dado
-    Privacidade do Dado
-        Encryptar o dado
-        Obfuscando o dado
-        Tokenizacao para proteger o dado durante o precesamento e uso
-    Controle de Acesso ao dado
-        Compreensao a governanca do dado com politicas claras
-        roles baseadas em controle de acessos
-        Single-sign on, multifactor authentication
-        Monitoracao e logs dos acessos e atividades
-    Integridade dos dados
-        Dados completo e consistentes sem erros
-        Backup dos dados e estrategia de recuperacao
-        Auditacao dos dados
-        Monitoramente e testes de intregridades dos dados e controle de validacao
-Context Window
+
+## Melhores praticas de Seguranca
+###Avaliando a qualidade do dado
+* Acuracia do dado
+* Tempo de armazenamento do dado
+* Consistencia do dado
+* Monitoramento do Dado
+###Privacidade do Dado
+* Encryptar o dado
+* Obfuscando o dado
+* Tokenizacao para proteger o dado durante o precesamento e uso
+###Controle de Acesso ao dado
+* Compreensao a governanca do dado com politicas claras
+* Roles baseadas em controle de acessos
+* Single-sign on, multifactor authentication
+* Monitoracao e logs dos acessos e atividades
+###Integridade dos dados
+* Dados completo e consistentes sem erros
+* Backup dos dados e estrategia de recuperacao
+* Auditacao dos dados
+* Monitoramente e testes de intregridades dos dados e controle de validacao
+
+## Context Window
     Uma janela de contexto em modelos de linguagem de grande escala (LLMs) refere-se ao número máximo de tokens que um modelo pode processar em uma única entrada. 
     Tokens são unidades de texto, como palavras ou subpalavras, que são codificadas e interpretadas pelo modelo durante o treinamento e a inferênciax
-Continued Pre Training
-    Provem de dados (unlabeled) nao tagueados para continuar um treino
-    Deixa o modelo mais esperto em um especifico dominio
-    Ideal para industrias com a suas proprias terminologias
-Regression Metrics
-    MAE - Mean Absolute Error (Entre Valores previstos e Reais)
-    MAPE - Mean Absolute Percentage Error
-    RMSE - Root Mean Square Error
-    R2 - Explica a variancia do Modelo R2 perto 1 mean predictions are good
-LLM x Foundation Models
-    Foundation Models provide a broad base with generalized capabilities that can be applied to various tasks such as natural language processing (NLP), question answering, 
-    and image classification. The size and general-purpose nature of FMs make them different from traditional ML models, which typically perform specific tasks, like 
-    analyzing text for sentiment, classifying images, and forecasting trends.
+
+### Continued Pre Training
+* Provem de dados (unlabeled) nao tagueados para continuar um treino
+* Deixa o modelo mais esperto em um especifico dominio
+* Ideal para industrias com a suas proprias terminologias
+### Regression Metrics
+* MAE - Mean Absolute Error (Entre Valores previstos e Reais)
+* MAPE - Mean Absolute Percentage Error
+* RMSE - Root Mean Square Error
+* R2 - Explica a variancia do Modelo R2 perto 1 mean predictions are good
+### LLM x Foundation Models
+Foundation Models provide a broad base with generalized capabilities that can be applied to various tasks such as natural language processing (NLP), question answering and image classification. The size and general-purpose nature of FMs make them different from traditional ML models, which typically perform specific tasks, like analyzing text for sentiment, classifying images, and forecasting trends.
     Generally, an FM uses learned patterns and relationships to predict the next item in a sequence. For example, with image generation, the model analyzes the image and 
     creates a sharper, more clearly defined version of the image. Similarly, with text, the model predicts the next word in a string of text based on the previous words 
     and their context. It then selects the next word using probability distribution techniques.
     In contrast, Large Language Models are specifically designed for tasks involving the understanding and generation of human language, making them more specialized. 
-    LLMs are specifically focused on language-based tasks such as summarization, text generation, classification, open-ended conversation, and information extraction.
+    LLMs specifically focus on language-based tasks such as summarization, text generation, classification, open-ended conversation, and information extraction.
 
 Conceito	Definição
 Token	    Unidade básica do texto (palavra, subword ou caractere).
