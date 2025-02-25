@@ -10,12 +10,14 @@ Voce so pode customizar modelos no modo provisioned throughput mode
 ### BedRock Agents
     Criar agentes que podem chamar APIs e executar ações.
     Pode chamar API`s ou Base de Dados
-O que 'e Prompting
+
+**O que é Prompting**
 Prompting é o processo de criar instruções ou perguntas (chamadas de prompts) para que uma inteligência artificial, como pergunta ou comandos
 
-mais temperatura no prompt mais criativo
-top P % de palavras baseada em probabilidades
-top k quantas palavras sera considerada para escolher a proxima palavra
+### Configuracoes Possiveis
+* Mais temperatura no prompt mais criativo
+* Top P % de palavras baseada em probabilidades
+* Top k quantas palavras sera considerada para escolher a proxima palavra
 
 ## Tecnicas de prompt
 ### Zero-Shot Prompting
@@ -45,18 +47,21 @@ Plugins para terceiros
 Login via IAM Center
 Admin Controls == GuardRails BedRock
 
-Amazon Q Developer
+### Amazon Q Developer
     Responde perguntas sobre a sua conta AWS como quantidade e onde estao determinados recursos
     Sugere comandos CLI, resolucao de erros e Throblooshoting
 
-GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
-BERT (Bidirecional Encoder Representations from Transformers) - similar a intencao para o GPT, mas ele le textos em duas direcoes
-RNN (Recurent Neural Network) - sequencial de dados significativos como time-serials ou textos usuais em reconhecimento de fala, ou predicao de tempo
-ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial
-SM (Support Vector Machine) - ML algoritmo para classificacao e regressao.
-WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas
-GAN(Generative Adversarial NetWork) - modelo usado para gerar dados sinteticos como imagens, videos ou sons que assemelham-se a treinamento de dados. Util para argumentacao de 
-dados 
+### Métricas de Avaliacao de FM(Foundation Model)
+* GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
+* BERT (Bidirecional Encoder Representations from Transformers) - Para comparar a contextualizacao incorporacoes de ambos textos e calcula a semelhanca de cosseno entre eles
+> * Similiar e semantico gerado por texto
+  * Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) 
+  * Capaz de capturar mais nunaces entre textos
+* RNN (Recurent Neural Network) - sequencial de dados significativos como time-serials ou textos usuais em reconhecimento de fala, ou predicao de tempo
+* ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial
+* SM (Support Vector Machine) - ML algoritmo para classificacao e regressao.
+* WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas
+* GAN(Generative Adversarial NetWork) - modelo usado para gerar dados sinteticos como imagens, videos ou sons que assemelham-se a treinamento de dados. Util para argumentacao de dados .
 
 Dados Tagueados 
 Labeled
@@ -70,20 +75,18 @@ Unlabeled Tag
         Unsupervised Learning onde o modelo tenta encontrar padrões nos dados, como agrupamento de clientes (clustering) ou redução de dimensionalidade.
         Semi - supervised onde há uma pequena parte dos dados rotulados e o modelo tenta inferir os rótulos para o restante.
 
-🔥 Resumo Rápido
-Tipo de Aprendizado	Precisa de label?	                    O que faz?
-Supervised	        ✅ Sim	                               Aprende padrões a partir de dados rotulados
-Unsupervised	    ❌ Não	                               Encontra padrões ocultos e grupos nos dados
-Self-Supervised	    ⚠️ Não (gera seus próprios rótulos)	     Aprende representações úteis para outras tarefas
+Resumo Rápido
+| Tipo de Aprendizado | Precisa de label? | O que faz?                                     |
+|---------------------|-------------------|------------------------------------------------|
+| Supervised          | ✅ Sim            | Aprende padrões a partir de dados rotulados    |
+| Unsupervised        | ❌ Não            | Encontra padrões ocultos e grupos nos dados    |
+| Self-Supervised     | ⚠️ Não (gera seus próprios rótulos) | Aprende representações úteis para outras tarefas |
 
 👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, 
 mas cria seus próprios rótulos internamente. 🚀
 
 BERTScore
-    - Similiar e semantico gerado por texto
-    - Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) para comparar a contextualizacao incorporacoes de ambos textos e calcula a 
-      semelhanca de cosseno entre eles
-    - Capaz de capturar mais nunaces entre textos
+    
 
 BLEU: Bilingual Evaluation Understudy
     - Avaliar a qualidade de geracao de textos, especiais para traducoes
