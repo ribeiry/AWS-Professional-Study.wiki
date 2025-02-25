@@ -18,17 +18,22 @@ top P % de palavras baseada em probabilidades
 top k quantas palavras sera considerada para escolher a proxima palavra
 
 ## Tecnicas de prompt
- **-Zero-Shot Prompting**
-    é uma técnica usada em interações com modelos de inteligência artificial onde você pede que o modelo realize uma tarefa sem fornecer exemplos ou instruções específicas sobre como a tarefa deve ser feita. 
-    A IA deve entender e resolver a tarefa apenas com base no contexto fornecido pelo prompt.
-**-Fews-Shot Prompting**
-    é uma técnica de interação com modelos de IA onde você fornece alguns exemplos (shots) de como realizar uma tarefa dentro do próprio prompt. Esses exemplos ajudam a IA a entender melhor o que você espera como resposta.
-**-Chain of Thought Prompting**
-    é uma técnica de prompting que incentiva o modelo de IA a explicar seu raciocínio passo a passo antes de fornecer uma resposta final. Essa abordagem ajuda a IA a lidar melhor com tarefas complexas que 
-    exigem várias etapas de raciocínio lógico ou matemático.
-**-Retrieval - Argumented Generation (RAG)**
-   é uma técnica que combina busca de informações externas com a geração de texto por modelos de IA. Essa abordagem melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento 
-   atualizado ou especializado.
+### Zero-Shot Prompting
+* Técnica de interação com modelos de IA onde você pede que o modelo realize uma tarefa sem fornecer exemplos ou instruções específicas.
+* A IA deve entender e resolver a tarefa apenas com base no contexto fornecido pelo prompt.
+* Útil para tarefas onde o modelo já possui conhecimento implícito.
+### Few-Shot Prompting
+* Técnica de interação com modelos de IA onde você fornece alguns exemplos (shots) de como realizar uma tarefa dentro do próprio prompt.
+* Esses exemplos ajudam a IA a entender melhor o que você espera como resposta.
+* Melhora a precisão e a relevância das respostas, especialmente para tarefas complexas.
+### Chain of Thought Prompting
+* Técnica de prompting que incentiva o modelo de IA a explicar seu raciocínio passo a passo antes de fornecer uma resposta final.
+* Ajuda a IA a lidar melhor com tarefas complexas que exigem várias etapas de raciocínio lógico ou matemático.
+* Melhora a capacidade do modelo de resolver problemas que exigem raciocínio sequencial.
+### Retrieval-Augmented Generation (RAG)
+* Técnica que combina busca de informações externas com a geração de texto por modelos de IA.
+* Melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento atualizado ou especializado.
+* Permite que o modelo acesse informações externas para complementar seu conhecimento interno.
 
  Amazon Q é construido BedRock, voce pode escolher o FM
  Amazon Q 'e construido com o conhecimento dos seus dados da sua companhia
