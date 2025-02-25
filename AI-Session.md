@@ -4,6 +4,23 @@ são as unidades básicas de texto que os modelos de IA processam. Eles podem se
 * Cálculo de custo: Muitos serviços de IA cobram com base no número de tokens.
 * Limite de entrada/saída: Os modelos têm limites no número de tokens que podem processar por vez.
 
+## Context Window
+Uma janela de contexto em modelos de linguagem de grande escala (LLMs) refere-se ao número máximo de tokens que um modelo pode processar em uma única entrada. 
+Tokens são unidades de texto, como palavras ou subpalavras, que são codificadas e interpretadas pelo modelo durante o treinamento e a inferênciax
+
+| Conceito   | Definição |
+|------------|-----------|
+| **Token**  | Unidade básica do texto (palavra, subword ou caractere). |
+| **Embedding** | Representação numérica (vetor) de um token para processamento matemático. |
+
+
+
+Exemplo de embedding
+"gato" -> [0.1, 0.8, -0.5, 0.3]
+"cachorro" -> [0.2, 0.7, -0.4, 0.4]
+"computador" -> [0.9, -0.2, 0.3, 0.1]
+
+
 ## BedRock
 Voce so pode customizar modelos no modo provisioned throughput mode
     Não é possível RHLF no Amazon Bedrock
@@ -212,9 +229,7 @@ Core e responsabilidade de AI
 * Auditacao dos dados
 * Monitoramente e testes de intregridades dos dados e controle de validacao
 
-## Context Window
-    Uma janela de contexto em modelos de linguagem de grande escala (LLMs) refere-se ao número máximo de tokens que um modelo pode processar em uma única entrada. 
-    Tokens são unidades de texto, como palavras ou subpalavras, que são codificadas e interpretadas pelo modelo durante o treinamento e a inferênciax
+
 
 ### Continued Pre Training
 * Provem de dados (unlabeled) nao tagueados para continuar um treino
@@ -233,40 +248,48 @@ Foundation Models provide a broad base with generalized capabilities that can be
     In contrast, Large Language Models are specifically designed for tasks involving the understanding and generation of human language, making them more specialized. 
     LLMs specifically focus on language-based tasks such as summarization, text generation, classification, open-ended conversation, and information extraction.
 
-Conceito	Definição
-Token	    Unidade básica do texto (palavra, subword ou caractere).
-Embedding	Representação numérica (vetor) de um token para processamento matemático.
+## Tipos de Modelo
 
-Exemplo de embedding
-"gato" -> [0.1, 0.8, -0.5, 0.3]
-"cachorro" -> [0.2, 0.7, -0.4, 0.4]
-"computador" -> [0.9, -0.2, 0.3, 0.1]
 
-Underfitting = Modelo performa mal no dado de treinamento e em dados novos nunca vistos antes. Possui High BIAs
-Como evitar : Escolher um modelo mais adequado ao cenário desejado
+| Característica  | Modelo Determinístico                        | Modelo Probabilístico                        |
+|----------------|--------------------------------------------|--------------------------------------------|
+| **Saída**      | Sempre a mesma para a mesma entrada       | Pode variar com base em distribuições     |
+| **Incerteza**  | Não considera incerteza                   | Lida com incerteza e ruído                |
+| **Exemplo**    | Regressão linear fixa 𝑦=3𝑥+2              | Classificação com probabilidades (70% gato, 30% cachorro) |
+| **Aplicações** | Cálculos físicos, regras fixas            | IA, reconhecimento de padrões, estatística |
 
-Overfitting = Performa bem no dado de treinamento, mas mal em dados novos e nunca vistos antes. High Variance
-Como evitar : Ter maior quantidade e variados datasets de treinamento
+📌 Quando usar cada um?
+* Modelos determinísticos → Quando os processos são bem definidos e previsíveis.
+* Modelos probabilísticos → Quando há incerteza e precisamos considerar variações nos dados.
+🚀 Conclusão: 
+Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajudam a lidar com incertezas do mundo real, enquanto os determinísticos são úteis quando as regras são fixas e previsíveis.
+
+## Model FIT
+
+
+### Underfitting 
+Modelo performa mal no dado de treinamento e em dados novos nunca vistos antes. Possui High BIAs
+
+### Como evitar 
+Escolher um modelo mais adequado ao cenário desejado
+
+### Overfitting 
+Performa bem no dado de treinamento, mas mal em dados novos e nunca vistos antes. High Variance
+
+### Como evitar 
+Ter maior quantidade e variados datasets de treinamento
+
+
+### Etapas de um FM
 
 Resumo das diferenças:
 
-Etapa	        Função	                    Ajuste de Parâmetros?	            Uso
-Treinamento	    Ensinar o modelo	        Sim	                                Maior parte dos dados
-Validação	    Ajustar hiperparâmetros	    Sim	                                Pequena parte dos dados
-Teste	        Avaliação final	            Não	                                Apenas para medir a performance
+| Etapa       | Função                   | Ajuste de Parâmetros? | Uso                         |
+|------------|--------------------------|----------------------|----------------------------|
+| **Treinamento** | Ensinar o modelo         | ✅ Sim                | Maior parte dos dados      |
+| **Validação**   | Ajustar hiperparâmetros  | ✅ Sim                | Pequena parte dos dados    |
+| **Teste**       | Avaliação final          | ❌ Não                | Apenas para medir a performance |
 
-
-Característica	Modelo Determinístico	                Modelo Probabilístico
-Saída	        Sempre a mesma para a mesma entrada	    Pode variar com base em distribuições
-Incerteza	    Não considera incerteza	                Lida com incerteza e ruído
-Exemplo	        Regressão linear fixa 𝑦=3𝑥+2            Classificação com probabilidades (70% gato, 30% cachorro)
-Aplicações	    Cálculos físicos, regras fixas	        IA, reconhecimento de padrões, estatística
-
-📌 Quando usar cada um?
-Modelos determinísticos → Quando os processos são bem definidos e previsíveis.
-Modelos probabilísticos → Quando há incerteza e precisamos considerar variações nos dados.
-🚀 Conclusão: Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajudam a lidar com incertezas do mundo real, enquanto os 
-determinísticos são úteis quando as regras são fixas e previsíveis.
 
 ## AWS AI Service Cards
 Form of responsible AI documentation
