@@ -191,21 +191,21 @@ Core e responsabilidade de AI
         JailBreaking
 
 ## Melhores praticas de Seguranca
-###Avaliando a qualidade do dado
+### Avaliando a qualidade do dado
 * Acuracia do dado
 * Tempo de armazenamento do dado
 * Consistencia do dado
 * Monitoramento do Dado
-###Privacidade do Dado
+### Privacidade do Dado
 * Encryptar o dado
 * Obfuscando o dado
 * Tokenizacao para proteger o dado durante o precesamento e uso
-###Controle de Acesso ao dado
+### Controle de Acesso ao dado
 * Compreensao a governanca do dado com politicas claras
 * Roles baseadas em controle de acessos
 * Single-sign on, multifactor authentication
 * Monitoracao e logs dos acessos e atividades
-###Integridade dos dados
+### Integridade dos dados
 * Dados completo e consistentes sem erros
 * Backup dos dados e estrategia de recuperacao
 * Auditacao dos dados
