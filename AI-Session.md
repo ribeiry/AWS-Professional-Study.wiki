@@ -267,13 +267,13 @@ Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajud
 ## Model FIT
 
 
-### Underfitting 
+#### Underfitting 
 Modelo performa mal no dado de treinamento e em dados novos nunca vistos antes. Possui High BIAs
 
-### Como evitar 
+#### Como evitar 
 Escolher um modelo mais adequado ao cenário desejado
 
-### Overfitting 
+#### Overfitting 
 Performa bem no dado de treinamento, mas mal em dados novos e nunca vistos antes. High Variance
 
 ### Como evitar 
