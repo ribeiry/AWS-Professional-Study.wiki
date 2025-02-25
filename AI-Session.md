@@ -1,8 +1,8 @@
-Tokens 
+## Tokens 
 são as unidades básicas de texto que os modelos de IA processam. Eles podem ser palavras inteiras, partes de palavras ou até caracteres, dependendo do contexto.
-Usado para 
-Cálculo de custo: Muitos serviços de IA cobram com base no número de tokens.
-Limite de entrada/saída: Os modelos têm limites no número de tokens que podem processar por vez.
+### Usado para:
+* Cálculo de custo: Muitos serviços de IA cobram com base no número de tokens.
+* Limite de entrada/saída: Os modelos têm limites no número de tokens que podem processar por vez.
 
 ## BedRock
 Voce so pode customizar modelos no modo provisioned throughput mode
@@ -37,15 +37,16 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 * Melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento atualizado ou especializado.
 * Permite que o modelo acesse informações externas para complementar seu conhecimento interno.
 
- Amazon Q é construido BedRock, voce pode escolher o FM
- Amazon Q 'e construido com o conhecimento dos seus dados da sua companhia
- Data conectors (Totalmente gerenciado pelo RAG)
-    +40 fontes de dados enterprise (Sharepoint, S3, RDS, Aurora)
-Plugins para terceiros
-    Jira, SalesForces,ZenDesk ,ServiceNow
-    Custom Plugins via API
-Login via IAM Center
-Admin Controls == GuardRails BedRock
+## Amazon Q
+*  Amazon Q é construido BedRock, voce pode escolher o FM
+*  Amazon Q é construido com o conhecimento dos seus dados da sua companhia
+*  Data conectors (Totalmente gerenciado pelo RAG)
+> *  +40 fontes de dados enterprise (Sharepoint, S3, RDS, Aurora)
+* Plugins para terceiros
+> * Jira, SalesForces,ZenDesk ,ServiceNow
+> * Custom Plugins via API
+* Login via IAM Center
+* Admin Controls == GuardRails BedRock
 
 ### Amazon Q Developer
     Responde perguntas sobre a sua conta AWS como quantidade e onde estao determinados recursos
@@ -89,14 +90,14 @@ Resumo Rápido
 👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
 
 
-Comprehend - 
+### Comprehend
 
-    Usa tokens para cobrar
-    Organiza DOcumentos em categorias
-    Suporta diferentes tipos de documentos
-    Analise sync e async de documentos
-    Named Entity Recognization (NER)
-        Extrai e predefine o proposito do documento
+* Usa tokens para cobrar
+* Organiza DOcumentos em categorias
+* Suporta diferentes tipos de documentos
+* Analise sync e async de documentos
+* Named Entity Recognization (NER)
+* Extrai e predefine o proposito do documento
 
 ### AWS Artifact – Third-Party Reports
 • On-demand access to security compliance reports of Independent Software Vendors (ISVs)
@@ -267,14 +268,14 @@ Modelos probabilísticos → Quando há incerteza e precisamos considerar varia�
 🚀 Conclusão: Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajudam a lidar com incertezas do mundo real, enquanto os 
 determinísticos são úteis quando as regras são fixas e previsíveis.
 
-AWS AI Service Cards
+## AWS AI Service Cards
 Form of responsible AI documentation
-• Help understand the service and its features
-• Find intended use cases and limitations
-• Responsible AI design choices
-• Deployment and performance optimization best practices
+* Help understand the service and its features
+* Find intended use cases and limitations
+* Responsible AI design choices
+* Deployment and performance optimization best practices
 
-Security Scoping Matrix
+## Security Scoping Matrix
 
 O AI Security Scoping Matrix é uma estrutura desenvolvida pelo MITRE para ajudar a definir os requisitos de segurança em sistemas de inteligência artificial (IA). 
 Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças específicas que podem afetar modelos de Machine Learning (ML) e IA ao longo do ciclo de vida.
@@ -284,15 +285,6 @@ Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças esp
 2️⃣ Defina controles de mitigação para cada risco.
 3️⃣ Implemente monitoramento contínuo para detectar novas ameaças.
 4️⃣ Eduque sua equipe sobre boas práticas de segurança em IA.
-
-<h2> <strong>Resumo Rápido: Fine-Tuning vs Continued Pretraining</strong></h2>
-
-Critério | Fine-Tuning | Continued Pretraining
--- | -- | --
-Objetivo | Adaptar um modelo para uma tarefa específica | Expandir o conhecimento do modelo para um novo domínio
-Uso de dados | Pequeno volume de dados especializados | Grande volume de dados no novo domínio
-Treinamento | Camadas superiores ou selecionadas | Modelo inteiro
-Exemplo | Ajustar um modelo de IA para atendimento ao cliente | Ensinar um modelo geral sobre medicina
 
 
 | Critério             | Fine-Tuning (Ajuste Fino)                               | Continued Pretraining (Pré-treinamento Contínuo)                    |
