@@ -304,9 +304,13 @@ O AI Security Scoping Matrix é uma estrutura desenvolvida pelo MITRE para ajuda
 Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças específicas que podem afetar modelos de Machine Learning (ML) e IA ao longo do ciclo de vida.
 
 🎯 Como usar essa matriz?
+
 1️⃣ Identifique os riscos mais relevantes para sua aplicação de IA.
+
 2️⃣ Defina controles de mitigação para cada risco.
+
 3️⃣ Implemente monitoramento contínuo para detectar novas ameaças.
+
 4️⃣ Eduque sua equipe sobre boas práticas de segurança em IA.
 
 
