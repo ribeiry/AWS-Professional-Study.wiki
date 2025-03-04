@@ -313,20 +313,26 @@ Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças esp
 
 4️⃣ Eduque sua equipe sobre boas práticas de segurança em IA.
 
+🚀 Essa matriz ajuda a garantir que sua solução de IA seja segura desde a concepção até a implantação! Quer um exemplo mais detalhado para um caso específico?
 
-| Critério             | Fine-Tuning (Ajuste Fino)                               | Continued Pretraining (Pré-treinamento Contínuo)                    |
+### Fine-Tuning x Continued Pre-Training
+
+
+| Critério             | Fine-Tuning (Ajuste Fino)                               | Continued Pre-Training (Pré-treinamento Contínuo)                    |
 |----------------------|---------------------------------------------------------|-------------------------------------------------------------------|
 | **Objetivo** | Adaptar um modelo para uma tarefa específica.              | Expandir o conhecimento do modelo para um novo domínio.             |
 | **Uso de dados** | Pequeno volume de dados especializados.                 | Grande volume de dados no novo domínio.                            |
 | **Treinamento** | Camadas superiores ou selecionadas.                         | Modelo inteiro.                                                    |
 | **Exemplo** | Ajustar um modelo de IA para atendimento ao cliente.    | Ensinar um modelo geral sobre medicina.                            |
 
-🚀 Essa matriz ajuda a garantir que sua solução de IA seja segura desde a concepção até a implantação! Quer um exemplo mais detalhado para um caso específico?
+✅ Precisa que o modelo execute uma tarefa específica? → Fine-Tuning
+
+✅ Quer adaptar o modelo para um novo domínio/língua? → Continued Pretraining
+
 
 ============================================================================================================== 
 
-✅ Precisa que o modelo execute uma tarefa específica? → Fine-Tuning
-✅ Quer adaptar o modelo para um novo domínio/língua? → Continued Pretraining
+
 
 
 Precisa melhorar
