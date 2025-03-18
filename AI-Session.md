@@ -54,8 +54,6 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 * Melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento atualizado ou especializado.
 * Permite que o modelo acesse informações externas para complementar seu conhecimento interno.
 
-
-==========================================================================
 ## Amazon Q
 *  Amazon Q é construido BedRock, voce pode escolher o FM
 *  Amazon Q é construido com o conhecimento dos seus dados da sua companhia
