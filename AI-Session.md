@@ -296,6 +296,7 @@ Variance é o quanto a performace de um modelo muda se treinado em um dataset di
 High Variace é o quanto o modelo é muito sensitivo para mudanças no dado de treinamento. Esse é o caso de Overfiting.
 
 Reducingt the Variance :
+
 • Seleção de recursos (menos recursos mais importantes)
 • Dividir em conjuntos de dados de treinamento e teste várias vezes
 
