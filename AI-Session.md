@@ -472,3 +472,22 @@ Resumo Rápido
 | Self-Supervised     | ⚠️ Não (gera seus próprios rótulos) | Aprende representações úteis para outras tarefas |
 
 👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
+
+
+=========================================================
+## Feature Engineering
+
+O processo de usar domínio de conhecimento para selecionar e transformar dado bruto em features significativas
+Ajuda a melhorar a performace do modelo de ML
+Particularmente significativo para a aprendizagem supervisionada.
+
+### Técnicas :
+
+#### Feature Extraction 
+Extrai informações úteis do dado bruto
+
+#### Feature Seleção 
+Seleciona um subconjunto relevante de features, como escolher preditor importante em um modelo de regreção
+
+#### Feature de transformação 
+Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico tc.
