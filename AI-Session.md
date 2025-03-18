@@ -54,6 +54,8 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 * Melhora a precisão e relevância das respostas, especialmente para tarefas que exigem conhecimento atualizado ou especializado.
 * Permite que o modelo acesse informações externas para complementar seu conhecimento interno.
 
+
+==========================================================================
 ## Amazon Q
 *  Amazon Q é construido BedRock, voce pode escolher o FM
 *  Amazon Q é construido com o conhecimento dos seus dados da sua companhia
@@ -65,9 +67,44 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 * Login via IAM Center
 * Admin Controls == GuardRails BedRock
 
-### Amazon Q Developer
-    Responde perguntas sobre a sua conta AWS como quantidade e onde estao determinados recursos
-    Sugere comandos CLI, resolucao de erros e Throblooshoting
+### Tipos de Amazon Q
+
+#### Amazon Q Business - Assistent AI para a sua empresa 
+	Based on your company knowledge
+		Responde questões, prove sumários, gera conteúdo, automatiza tarefa, performa ações de rotina
+	Construído no Bedrock mas vc não pode escolher o FM.
+	
+	
+#### Amazon Q Business + IAM Identity Center :
+	Usuários podem ser autenticados através do IAM Identity Center
+	Usuários podem receber respostas de documentos apenas que eles tem acesso
+	IAM Identity Center pode ser configurado com um IDP externo.
+	
+#### Amazon Q Business - Admim Controls
+	Constrola e customiza respostas  para sua organização
+	Adm Controls == Guardrails
+	Bloqueia palavras ou topicos específicos
+	Responde apenas com informações internas
+	Controle global e controle de nível de tópicos
+	
+#### Amazon Q App
+	Create Gen AI-Powred apps without coding by using natural language
+	Leverages your companys internal data
+	Possibilita plugins
+	
+#### Amazon Q Developer 
+	Responde sobre documentação AWS
+	Responde questões sobre recursos na sua conta AWS
+	Suggest CLI
+	Ajuda a analisar, resolver erros, troubleshooting.
+	Extenção para IDE
+
+#### Amazon Q com outros produtos
+	QuickSight
+	EC2
+	ChatBot
+
+==========================================================================
 
 ### Métricas de Avaliacao de FM(Foundation Model)
 * GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
@@ -366,12 +403,14 @@ Vantagens: O PDP é fácil de entender e computacionalmente mais eficiente que o
 
 Desvantagens: O PDP não leva em conta interações complexas entre variáveis. Em modelos com fortes interações entre variáveis, o PDP pode ser enganoso, já que ele assume que as outras variáveis permanecem constantes.
 
-Resumo das Diferenças
+#### Resumo das Diferenças
 Shapley: Foca em explicações locais e individuais, atribuindo uma contribuição justa de cada variável para uma previsão específica. Considera interações entre as variáveis e é baseado na teoria dos jogos. No entanto, pode ser computacionalmente caro.
 
 PDP: Foca em explicações globais, mostrando como a previsão média do modelo muda à medida que uma variável é modificada, enquanto as outras são mantidas constantes. É intuitivo e computacionalmente mais eficiente, mas não leva em conta interações complexas entre variáveis.
 
 Ambos os métodos têm seu lugar dependendo do tipo de explicação que você busca: o Shapley é mais adequado para explicações locais e precisas, enquanto o PDP é útil para uma visão geral das tendências de uma variável no modelo.
 
+====================================
 
+## Tipos de Amazon Q
 
