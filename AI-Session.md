@@ -122,28 +122,7 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 > *  Considera ambas precisao e penaliza muito a breviadade
 > *  Avalia a combinacao de n-grams(1,2,3,4)
 
-Dados Tagueados 
-Labeled
-    Usado tags sao atribuidos por humanos em seus dados.
-    Usado em:
-        Supervised onde o modelo aprende de acordo com as tags atribuidada
-
-Unlabeled Tag
-    Usado em que nao possuem tags, modelo nao tem informacao explicita sobre a saida.
-    Usado em:
-        Unsupervised Learning onde o modelo tenta encontrar padrões nos dados, como agrupamento de clientes (clustering) ou redução de dimensionalidade.
-        Semi - supervised onde há uma pequena parte dos dados rotulados e o modelo tenta inferir os rótulos para o restante.
-
-Resumo Rápido
-| Tipo de Aprendizado | Precisa de label? | O que faz?                                     |
-|---------------------|-------------------|------------------------------------------------|
-| Supervised          | ✅ Sim            | Aprende padrões a partir de dados rotulados    |
-| Unsupervised        | ❌ Não            | Encontra padrões ocultos e grupos nos dados    |
-| Self-Supervised     | ⚠️ Não (gera seus próprios rótulos) | Aprende representações úteis para outras tarefas |
-
-👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
-
-
+===========================================================================
 ### Comprehend
 
 * Usa tokens para cobrar
@@ -412,5 +391,62 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 
 ====================================
 
-## Tipos de Amazon Q
+## Tipos de Aprendizado
 
+### Supervisioned Learning 
+- Aprendizado Supervisionado - Pode prever a saída para novos dados de entrada não vistos, dados rotulados de pré-visualizações.
+
+### Supervisioned Learging Classification
+- Usado para prever um valor numérico com base em dados de entrada
+- A variável de saída é contínua, o que significa que pode assumir qualquer valor dentro de um intervalo
+
+### Supervisioned Learging Classification
+- Usado para prever o rótulo categórico de dados de entrada. - A variável de saída é discreta, o que significa que ela se enquadra em uma categoria ou classe específica
+
+### Unsupervisioned Learning
+- O objetivo é descobrir padrões, estruturas ou relacionamentos inerentes dentro dos dados de entrada
+- A máquina deve descobrir e criar os grupos por conta própria, mas os humanos ainda atribuem rótulos
+- Técnicas comuns incluem agrupamento, aprendizado de regras de associação e detecção de anomalias
+
+### Self-Supervisioned Learging
+- Use uma pequena quantidade de dados rotulados e uma grande quantidade de dados não rotulados para treinar sistemas
+- O algoritmo parcialmente treinado então rotula os dados não rotulados
+- Isso é chamado de pseudo-rotulagem
+
+### RL - Reinforcement Learning
+
+- Um tipo de aprendizado de máquina no qual um agente aprende a tomar decisões realizando ações em um ambiente para maximizar recompensas cumulativas. 
+- Conceitos-chave
+- Agente – o aprendiz ou tomador de decisão
+- Ambiente – o sistema externo com o qual o agente interage
+- Ação – as escolhas feitas pelo agente
+- Recompensa – o feedback do ambiente com base nas ações do agente
+- Estado – o estado atual do ambiente
+- Política – a estratégia que o agente usa para determinar ações com base no estado
+
+### RLHF - Reinforcement Learning from Human Feedback
+- Use o feedback humano para ajudar os modelos de ML a aprenderem de forma mais eficiente 
+- No Aprendizado por Reforço, há uma função de recompensa
+
+
+
+Dados Tagueados 
+Labeled
+    Usado tags sao atribuidos por humanos em seus dados.
+    Usado em:
+        Supervised onde o modelo aprende de acordo com as tags atribuidada
+
+Unlabeled Tag
+    Usado em que nao possuem tags, modelo nao tem informacao explicita sobre a saida.
+    Usado em:
+        Unsupervised Learning onde o modelo tenta encontrar padrões nos dados, como agrupamento de clientes (clustering) ou redução de dimensionalidade.
+        Semi - supervised onde há uma pequena parte dos dados rotulados e o modelo tenta inferir os rótulos para o restante.
+
+Resumo Rápido
+| Tipo de Aprendizado | Precisa de label? | O que faz?                                     |
+|---------------------|-------------------|------------------------------------------------|
+| Supervised          | ✅ Sim            | Aprende padrões a partir de dados rotulados    |
+| Unsupervised        | ❌ Não            | Encontra padrões ocultos e grupos nos dados    |
+| Self-Supervised     | ⚠️ Não (gera seus próprios rótulos) | Aprende representações úteis para outras tarefas |
+
+👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
