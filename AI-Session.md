@@ -287,8 +287,9 @@ Modelos probabilísticos são essenciais para aprendizado de máquina, pois ajud
 Bias = Diferença ou erro entre o valor preditivo e o atual. Ocorre devido a escolha errada no processo de ML;
 High Bias = O modelo não corresponde de perto aos dados de treinamento. 
 
-• Exemplo: função de regressão linear em um conjunto de dados não linear
-• Considerado como subajuste
+• Exemplo: função de regressão linear em um conjunto de dados não linear;
+
+• Considerado como subajuste.
 
 ### Variance
 
@@ -297,8 +298,9 @@ High Variace é o quanto o modelo é muito sensitivo para mudanças no dado de t
 
 Reducingt the Variance :
 
-• Seleção de recursos (menos recursos mais importantes)
-• Dividir em conjuntos de dados de treinamento e teste várias vezes
+• Seleção de recursos (menos recursos mais importantes);
+
+• Dividir em conjuntos de dados de treinamento e teste várias vezes.
 
 #### Underfitting 
 Modelo performa mal no dado de treinamento e em dados novos nunca vistos antes. Possui High BIAs
