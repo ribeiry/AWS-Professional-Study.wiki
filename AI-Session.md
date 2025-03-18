@@ -343,4 +343,35 @@ Dados Estruturados
 
 
 ====================================
-Teste de edição
+
+## Shapley vs PDP
+
+No contexto de Inteligência Artificial, tanto Shapley quanto PDP (Partial Dependence Plot) são métodos usados para explicar modelos de machine learning, mas eles têm abordagens e objetivos diferentes.
+
+### Shapley (Shapley Values)
+Os Shapley values são uma técnica de explicação baseada em teoria dos jogos que visa atribuir uma contribuição justa de cada característica (ou variável) na previsão de um modelo. A ideia é calcular a média da contribuição marginal de cada variável em todas as possíveis ordens de entrada, considerando todas as combinações possíveis de características no modelo.
+
+Objetivo: A principal ideia do Shapley é atribuir um valor justo e individualizado para cada variável no contexto de uma previsão, considerando como a variável impacta o modelo quando ela está presente ou ausente, e levando em consideração as interações com outras variáveis.
+
+Vantagens: Fornece uma explicação local (para uma previsão específica) e é considerada uma das abordagens mais justas e teóricas para explicações, pois leva em conta todas as interações entre as variáveis de maneira equilibrada.
+
+Desvantagens: O cálculo de Shapley pode ser computacionalmente caro e exigir uma grande quantidade de tempo, especialmente para modelos complexos com muitas variáveis, devido à necessidade de explorar todas as combinações possíveis.
+
+### PDP (Partial Dependence Plot)
+O Partial Dependence Plot (PDP) é uma técnica para visualizar o efeito de uma ou mais variáveis independentes (ou características) sobre a previsão do modelo, mantendo as outras variáveis constantes. Essencialmente, o PDP mostra como a previsão do modelo muda à medida que uma variável específica é alterada, enquanto todas as outras variáveis são "fixadas" em um valor médio.
+
+Objetivo: O PDP tem como objetivo visualizar o efeito global de uma variável (ou de um conjunto de variáveis) no modelo, fornecendo uma explicação que pode ser mais intuitiva para a compreensão de tendências gerais. Ele é usado para entender como uma variável influencia a previsão média do modelo.
+
+Vantagens: O PDP é fácil de entender e computacionalmente mais eficiente que os Shapley values, fornecendo uma visão global do impacto das variáveis.
+
+Desvantagens: O PDP não leva em conta interações complexas entre variáveis. Em modelos com fortes interações entre variáveis, o PDP pode ser enganoso, já que ele assume que as outras variáveis permanecem constantes.
+
+Resumo das Diferenças
+Shapley: Foca em explicações locais e individuais, atribuindo uma contribuição justa de cada variável para uma previsão específica. Considera interações entre as variáveis e é baseado na teoria dos jogos. No entanto, pode ser computacionalmente caro.
+
+PDP: Foca em explicações globais, mostrando como a previsão média do modelo muda à medida que uma variável é modificada, enquanto as outras são mantidas constantes. É intuitivo e computacionalmente mais eficiente, mas não leva em conta interações complexas entre variáveis.
+
+Ambos os métodos têm seu lugar dependendo do tipo de explicação que você busca: o Shapley é mais adequado para explicações locais e precisas, enquanto o PDP é útil para uma visão geral das tendências de uma variável no modelo.
+
+
+
