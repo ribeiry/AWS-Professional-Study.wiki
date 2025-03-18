@@ -430,13 +430,14 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 
 
 
-Dados Tagueados 
-Labeled
+## Dados Tagueados 
+
+### Labeled
     Usado tags sao atribuidos por humanos em seus dados.
     Usado em:
         Supervised onde o modelo aprende de acordo com as tags atribuidada
 
-Unlabeled Tag
+### Unlabeled Tag
     Usado em que nao possuem tags, modelo nao tem informacao explicita sobre a saida.
     Usado em:
         Unsupervised Learning onde o modelo tenta encontrar padrões nos dados, como agrupamento de clientes (clustering) ou redução de dimensionalidade.
