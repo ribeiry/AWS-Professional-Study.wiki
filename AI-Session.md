@@ -102,8 +102,6 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 	EC2
 	ChatBot
 
-==========================================================================
-
 ### Métricas de Avaliacao de FM(Foundation Model)
 * GPT (Generative Pre-Trained Transformer) - gera texto humano ou codigo de computador de acordo com o input
 * BERT (Bidirecional Encoder Representations from Transformers) - Para comparar a contextualizacao incorporacoes de ambos textos e calcula a semelhanca de cosseno entre eles
@@ -447,8 +445,6 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 - Use o feedback humano para ajudar os modelos de ML a aprenderem de forma mais eficiente 
 - No Aprendizado por Reforço, há uma função de recompensa
 
-
-
 ## Dados Tagueados 
 
 ### Labeled
@@ -472,7 +468,6 @@ Resumo Rápido
 👉 Self-Supervised Learning é como um meio-termo entre supervisionado e não supervisionado: ele usa grandes quantidades de dados não rotulados, mas cria seus próprios rótulos internamente. 🚀
 
 
-=========================================================
 ## Feature Engineering
 
 O processo de usar domínio de conhecimento para selecionar e transformar dado bruto em features significativas
@@ -488,4 +483,4 @@ Extrai informações úteis do dado bruto
 Seleciona um subconjunto relevante de features, como escolher preditor importante em um modelo de regreção
 
 #### Feature de transformação 
-Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico tc.
+Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico etc.
