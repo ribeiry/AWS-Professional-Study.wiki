@@ -118,7 +118,6 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 > *  Considera ambas precisao e penaliza muito a breviadade
 > *  Avalia a combinacao de n-grams(1,2,3,4)
 
-===========================================================================
 ### Comprehend
 
 * Usa tokens para cobrar
@@ -374,8 +373,6 @@ Dados Estruturados
     https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/
 
 
-
-====================================
 
 ## Shapley vs PDP
 
