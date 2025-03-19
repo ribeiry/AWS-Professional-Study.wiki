@@ -469,6 +469,7 @@ Seleciona um subconjunto relevante de features, como escolher preditor important
 Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico etc.
 
 =======================
+
 Precisa melhorar
 
 Dados Estruturados
