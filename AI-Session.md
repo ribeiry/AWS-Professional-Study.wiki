@@ -362,18 +362,6 @@ Ele auxilia organizações a identificar riscos, vulnerabilidades e ameaças esp
 ✅ Quer adaptar o modelo para um novo domínio/língua? → Continued Pretraining
 
 
-============================================================================================================== 
-
-
-
-
-Precisa melhorar
-
-Dados Estruturados
-    https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/
-
-
-
 ## Shapley vs PDP
 
 No contexto de Inteligência Artificial, tanto Shapley quanto PDP (Partial Dependence Plot) são métodos usados para explicar modelos de machine learning, mas eles têm abordagens e objetivos diferentes.
@@ -402,8 +390,6 @@ Shapley: Foca em explicações locais e individuais, atribuindo uma contribuiç�
 PDP: Foca em explicações globais, mostrando como a previsão média do modelo muda à medida que uma variável é modificada, enquanto as outras são mantidas constantes. É intuitivo e computacionalmente mais eficiente, mas não leva em conta interações complexas entre variáveis.
 
 Ambos os métodos têm seu lugar dependendo do tipo de explicação que você busca: o Shapley é mais adequado para explicações locais e precisas, enquanto o PDP é útil para uma visão geral das tendências de uma variável no modelo.
-
-====================================
 
 ## Tipos de Aprendizado
 
@@ -481,3 +467,9 @@ Seleciona um subconjunto relevante de features, como escolher preditor important
 
 #### Feature de transformação 
 Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico etc.
+
+=======================
+Precisa melhorar
+
+Dados Estruturados
+    https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/
