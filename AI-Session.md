@@ -109,9 +109,9 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 > * Usa pré treino de modelos BERT(Bidirecional Encoder Representations from Transformers) 
 > * Capaz de capturar mais nunaces entre textos
 * RNN (Recurent Neural Network) - sequencial de dados significativos como time-serials ou textos usuais em reconhecimento de fala, ou predicao de tempo
-* ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial
+* ResNet (Residual Network) - Deep Convolutional Neural Network (CNN) usado para tarefas de reconhecimento de imagens, detecao de objetos ou reconhecimento facial (CNN = Imagens e videos para Canal de TV)
 * SM (Support Vector Machine) - ML algoritmo para classificacao e regressao.
-* WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas
+* WaveNet - Modelo para gerar um raw audio waveform, usado para falas Sinteticas (Wave = ondas, o som anda via ondas sonoras)
 * GAN(Generative Adversarial NetWork) - modelo usado para gerar dados sinteticos como imagens, videos ou sons que assemelham-se a treinamento de dados. Util para argumentacao de dados .
 * BLEU: Bilingual Evaluation Understudy
 > * Avaliar a qualidade de geracao de textos, especiais para traducoes
