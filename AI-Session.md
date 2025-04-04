@@ -138,7 +138,16 @@ habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce p
 ferramentas.
 
 ### Comprehend Medical
-Dados medicos de facil entendimento para qualquer pessoa
+Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estruturados em texto:
+
+* Anotacoes Fisicas
+* Resultados de tests
+* Notas de Case
+* Usa NLP para detectar e proteger PHI(Protected Health Information)
+* Armazena os dados em um S3
+* Analisa dados em real-time com o Kinesis Data FireHouse
+* Usa Amazon Transcribe para transcrever narrativas dentro do texto que pode ser analizado pelo Comprehend Medical
+
 
 ### Hardwares
 Instancias com GPU otimizadas familia P.... e G...
