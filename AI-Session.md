@@ -127,17 +127,8 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 * Named Entity Recognization (NER)
 * Extrai e predefine o proposito do documento
 
-### AWS Artifact – Third-Party Reports
-• On-demand access to security compliance reports of Independent Software Vendors (ISVs)
-• ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
-• Ability to receive notifications when newreports are available
 
-### ArgumentedAI
-Amazon A2I prove uma construcao por humanos de revisao de workflows para use cases de machine learning, como conteudo de moderacao e extracao de texto de documentos, podendo
-habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras 
-ferramentas.
-
-### Comprehend Medical
+#### Comprehend Medical
 Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estruturados em texto:
 
 * Anotacoes Fisicas
@@ -147,6 +138,16 @@ Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estrut
 * Armazena os dados em um S3
 * Analisa dados em real-time com o Kinesis Data FireHouse
 * Usa Amazon Transcribe para transcrever narrativas dentro do texto que pode ser analizado pelo Comprehend Medical
+
+### AWS Artifact – Third-Party Reports
+• On-demand access to security compliance reports of Independent Software Vendors (ISVs)
+• ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
+• Ability to receive notifications when newreports are available
+
+### ArgumentedAI
+Amazon A2I prove uma construcao por humanos de revisao de workflows para use cases de machine learning, como conteudo de moderacao e extracao de texto de documentos, podendo
+habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras 
+ferramentas.
 
 
 ### Hardwares
