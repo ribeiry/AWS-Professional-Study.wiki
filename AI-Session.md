@@ -167,9 +167,18 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 * Add Apps como docker, canvas e IR
 ### Sage Maker Data Wrangler
 * Suporta SQL
-* Prepara imagem e dados tabular
+* Ferramenta de qualidade dos Dados
+* Prepara imagem e dados tabular para o Machine Learning
+* Preparaçāo do dado, Transformacao e Features Engenieers
+* Unida interface para: 
+  1. Selecao dos dados
+  2. Limpeza de dados
+  3. Exploracao dos dados
+  4. Visualizacao dos dados
+  5. Processamento dos dados
 * Transforma dados
 > * Exemplo: data de nascimento em idade
+
 ### Sage Maker Clarify
 * Esta insights sobre o modelos
 * De acordo com fator humanos
