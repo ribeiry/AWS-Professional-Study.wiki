@@ -197,6 +197,8 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 > * Informacoes e insights para todos os modelos
 ### SageMaker Gerenciamento de Role
 * Defina roles para papeis
+### SageMaker Automatic Model Tunning
+* Tune Hyperparameters
 ### SageMaker Pipelines
 * Workflow que automatiza o processo de construcao, treinametno e deploy do modelo
 * CI/CD para ML Steps:
@@ -207,6 +209,8 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 > * Model - para criar ou registrar um Sage Maker model
 > * Clarify Check - perfomance ou rascunho contra baselines (preconceito nos dados, modelo dos dados)
 > * QualityCheck - performance do rascunho contra baselines( qualidade dos dados, qualidade do modelo)
+
+
 
 Core e responsabilidade de AI
     Determinismo nao 'e uma capacidade do GenAI
