@@ -197,7 +197,7 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 > * Informacoes e insights para todos os modelos
 ### SageMaker Gerenciamento de Role
 * Defina roles para papeis
-### SageMaker Automatic Model Tunning
+### SageMaker Automatic Model Tunning (AMT)
 * Tune Hyperparameters
 ### SageMaker Pipelines
 * Workflow que automatiza o processo de construcao, treinametno e deploy do modelo
