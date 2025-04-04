@@ -427,6 +427,10 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 ### Supervised Learning Classification
 - Usado para prever o rótulo categórico de dados de entrada. - A variável de saída é discreta, o que significa que ela se enquadra em uma categoria ou classe específica
 
+* Multi-Class Classification: Cada amostra pertence a uma única classe entre várias possíveis. Exemplo: classificar imagens de animais onde cada imagem pode ser "cachorro", "gato" ou "pássaro", mas nunca mais de um ao mesmo tempo.
+
+* Multi-Label Classification: Cada amostra pode pertencer a múltiplas classes simultaneamente. Exemplo: classificar gêneros musicais de uma música, onde uma mesma música pode ser "rock", "pop" e "alternativo" ao mesmo tempo.
+
 ### Unsupervisioned Learning
 - O objetivo é descobrir padrões, estruturas ou relacionamentos inerentes dentro dos dados de entrada
 - A máquina deve descobrir e criar os grupos por conta própria, mas os humanos ainda atribuem rótulos
