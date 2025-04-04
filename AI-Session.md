@@ -424,7 +424,7 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 - Usado para prever um valor numérico com base em dados de entrada
 - A variável de saída é contínua, o que significa que pode assumir qualquer valor dentro de um intervalo
 
-### Supervisioned Learging Classification
+### Supervised Learning Classification
 - Usado para prever o rótulo categórico de dados de entrada. - A variável de saída é discreta, o que significa que ela se enquadra em uma categoria ou classe específica
 
 ### Unsupervisioned Learning
@@ -451,6 +451,22 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 ### RLHF - Reinforcement Learning from Human Feedback
 - Use o feedback humano para ajudar os modelos de ML a aprenderem de forma mais eficiente 
 - No Aprendizado por Reforço, há uma função de recompensa
+
+### Data Lineage
+
+#### Fonte de Citacao
+* Atribuindo e conhecendo fonte de dados
+* Datasets, Databases e outras fontes
+* Licensas Relevantes, termos de uso ou permissoes
+
+#### Documentacao do Dado de Origem
+* Detalhes de colecao do processo
+* Metodo usado para limpeza e acuracia do dado
+* Pre-processamento e transformacao do dado
+
+#### Catalogos
+* Organizacao e documentacao de datasets
+* Ajuda a Transparencia, rastreabilidade e responsabilidade
 
 ## Dados Tagueados 
 
