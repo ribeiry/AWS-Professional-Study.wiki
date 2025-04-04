@@ -154,11 +154,12 @@ ferramentas.
 Instancias com GPU otimizadas familia P.... e G...
 
 ### AWS Trainium
-     reduz 50% de custo para treinar modelos
-     100B+ modelos de parametros suportados
+Reduz 50% de custo para treinar modelos
+100B+ modelos de parametros suportados
+Construido para performar para o DeepLearning
 ### AWS Inferentia
-     chip construido com alta perfromance e baixo cuto
-     4x throughput e 70% reducao de custo
+Chip construido com alta perfromance e baixo cuto para inferencias
+4x throughput e 70% reducao de custo
 
 ## Sage Maker AI
 * Cria Dominio
