@@ -118,6 +118,15 @@ Prompting é o processo de criar instruções ou perguntas (chamadas de prompts)
 > *  Considera ambas precisao e penaliza muito a breviadade
 > *  Avalia a combinacao de n-grams(1,2,3,4)
 
+### Prescritive Model | Descritivo Model | Preditive Model
+
+#### Prescritive Model 
+
+ Prescritive AI model prove recomendacoes que acoes ira tomar para determinada situacao, frequentemente usando a otimizacao ou fazendo a decisao de algoritimos.
+
+![4f49e813-7930-4267-86d6-caaaf37ea5e2](https://github.com/user-attachments/assets/501bd969-078d-40b9-90e3-717de23a44aa)
+
+
 ### Comprehend
 
 * Usa tokens para cobrar
