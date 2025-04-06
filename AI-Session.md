@@ -477,6 +477,16 @@ Ambos os métodos têm seu lugar dependendo do tipo de explicação que você bu
 - Use o feedback humano para ajudar os modelos de ML a aprenderem de forma mais eficiente 
 - No Aprendizado por Reforço, há uma função de recompensa
 
+### DeepRacer
+
+O AWS DeepRacer é um veiculo com WI-FI habilitado, um veiculo fisico que pode dirigir sozinho em uma pista fisica usando modelo Reinforcement Leraning.
+
+Você pode controlar o veiculo manualmente ou efetuar um deploy de um modelo para o veiculo para direcao autonoma.
+
+A autonomia roda um modelo de inferencia no modelo computacional do veiculo. Inferencia usa a imagens que sao capturadas da camera do veiculo em sua dianteira.
+
+Uma conexão WI-FI permite que o veiculo faça o download do software. A conexão também permite que o usuario acessa o console do dispositivo para operar o veiculo usando um computador ou um celular.
+
 ### Data Lineage
 
 #### Fonte de Citacao
