@@ -187,7 +187,14 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 * Ajuda a entender o modelo
 * Detector de preconceitos 
 ### Sage Maker Ground Truth
-* RLHF - Reinforcement Learning from Human Feedback (Reforco de aprendizado por feedback humano) (trabalha com labels)
+#### RLHF - Reinforcement Learning from Human Feedback (Reforco de aprendizado por feedback humano) (trabalha com labels)
+* Revisão, personalização e avaliação do modelo
+* Alinhamento do modelo às preferências humanas
+* Aprendizado por reforço onde o feedback humano é incluído na função de "recompensa"
+#### Feedback Humano para ML
+* Criação ou avaliação do seus modelos
+* Geração ou anotação de dados (criação de rótulos)
+* Revisores : Trabalhadores do Amazon Mechanical Turk, seus funcionários ou fornecedores terceirizados
 ### Sage Maker Ground Truth Plus 
 * Usa forca de trabalho para colocar labels nos dados
 ### Sage Maker - Governance
