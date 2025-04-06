@@ -144,10 +144,10 @@ Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estrut
 • ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
 • Ability to receive notifications when newreports are available
 
-### ArgumentedAI
-Amazon A2I prove uma construcao por humanos de revisao de workflows para use cases de machine learning, como conteudo de moderacao e extracao de texto de documentos, podendo
-habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras 
-ferramentas.
+### AWS Argumented AI (A2I)
+* Objetivo Principal: O A2I é voltado para a validação humana de modelos de aprendizado de máquina. Ele é projetado para adicionar a intervenção humana em processos de ML para melhorar a precisão do modelo
+
+* Habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras ferramentas.
 
 
 ### Hardwares
@@ -197,6 +197,11 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 * Revisores : Trabalhadores do Amazon Mechanical Turk, seus funcionários ou fornecedores terceirizados
 ### Sage Maker Ground Truth Plus 
 * Usa forca de trabalho para colocar labels nos dados
+
+### Ground Truth vs AWS Augmented AI
+* Ground Truth é mais voltado para a criação de datasets rotulados que servirão de base para o treinamento desses modelos
+* AWS Augmented AI (A2I) é mais voltado para a validação das previsões feitas por modelos de aprendizado de máquina
+
 ### Sage Maker - Governance
 * Modelo de cards
 * Dashbords de Modelos
