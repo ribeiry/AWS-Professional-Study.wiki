@@ -512,6 +512,20 @@ Seleciona um subconjunto relevante de features, como escolher preditor important
 #### Feature de transformação 
 Tranformar dado para melhorar a performace do modelo, como normalizar dado numérico etc.
 
+________________________________________________________
+
+## Mechanical Turk
+
+Mercado de crowdsoruce para executar tarefas simples
+Força de trabalho virutal distribuída
+Exemplo : 
+Você tem um conjunto de 10mil imagens e quer rotular essas imagens...
+Você distribui a tarefa no Mechanical Turk e humanos marcarão essas imagens
+Você define a recompensa por imagen (por exemplo, US$ 0,10 por imagem)
+
+Caso de uso : Classificação de imagens, coletad de dados, processamento de negócio.
+
+
 =======================
 
 Precisa melhorar
