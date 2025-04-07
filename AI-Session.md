@@ -291,6 +291,27 @@ opposed to self-hosted)
 * Cataloging – organization and documentation of datasets
 > * Helpful for transparency, traceability and accountability
 
+### Model Evaluation – Regressions Metrics
+* MAE = Mean Absolute Error between predicted and actual values
+* MAPE = Mean Absolute Percentage Error
+* RMSE = Root mean squared error (RMSE)
+* R² (R Squared): explains variance in your model R² close to 1 means predictions are good
+
+### Monitoring AI systems
+
+* Performance Metrics
+> * Model Accuracy – ratio of positive predictions
+> * Precision – ratio of true positive predictions (correct vs. incorrect positive prediction)
+> * Recall – ratio of true positive predictions compare to actual positive
+> * F1-score – average of precision and recall (good balanced measure)
+> * Latency – time taken by the model to make a prediction
+* Infrastructure monitoring (catch bottlenecks and failures)
+> * Compute resources (CPU and GPU usage)
+> * Network performance
+> * Storage
+> * System Logs
+* Bias and Fairness, Compliance and Responsible AI
+
 ## Melhores praticas de Seguranca
 ### Avaliando a qualidade do dado
 * Acuracia do dado
