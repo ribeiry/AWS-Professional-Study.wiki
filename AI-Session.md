@@ -263,6 +263,21 @@ Core e responsabilidade de AI
         Vazamento de Prompt
         JailBreaking
 
+
+### Sage Maker Deploy
+
+*  Deploy with one click, automatic
+scaling, no servers to manage (as
+opposed to self-hosted)
+*  Managed solution: reduced overhead
+*  **Real-time**
+*  One prediction at a time
+*  **Serverless**
+*  Idle period between traffic spikes
+*  Can tolerate more latency (cold starts)
+
+
+
 ## Melhores praticas de Seguranca
 ### Avaliando a qualidade do dado
 * Acuracia do dado
