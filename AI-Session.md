@@ -153,10 +153,10 @@ Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estrut
 • ISV compliance reports will only be accessible to the AWS customers who have been granted access to AWS Marketplace Vendor Insights for a specific ISV
 • Ability to receive notifications when newreports are available
 
-### AWS Argumented AI (A2I)
+### AWS Augmented AI (A2I)
 * Objetivo Principal: O A2I é voltado para a validação humana de modelos de aprendizado de máquina. Ele é projetado para adicionar a intervenção humana em processos de ML para melhorar a precisão do modelo
 
-* Habilitar voce revisar predicoes do Amazon Rekognition e Amazon Textract. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras ferramentas.
+* Habilitar voce revisar predicoes do **Amazon Rekognition e Amazon Textract**. Voce pode tambem criar seu proprio workflow de revisao para modelos de ML usando SageMaker ou outras ferramentas.
 
 
 ### Hardwares
