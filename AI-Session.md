@@ -230,7 +230,16 @@ Chip construido com alta perfromance e baixo cuto para inferencias
 > * Model - para criar ou registrar um Sage Maker model
 > * Clarify Check - perfomance ou rascunho contra baselines (preconceito nos dados, modelo dos dados)
 > * QualityCheck - performance do rascunho contra baselines( qualidade dos dados, qualidade do modelo)
-
+### Sage Maker Deploy
+• Deploy with one click, automatic
+scaling, no servers to manage (as
+opposed to self-hosted)
+• Managed solution: reduced overhead
+• **Real-time**
+• One prediction at a time
+• **Serverless**
+• Idle period between traffic spikes
+• Can tolerate more latency (cold starts)
 
 
 Core e responsabilidade de AI
