@@ -276,7 +276,20 @@ opposed to self-hosted)
 *  Idle period between traffic spikes
 *  Can tolerate more latency (cold starts)
 
+## Governança
 
+### Linhagem do Dado
+Data Lineage
+* Source Citation
+**  Attributing and acknowledging the sources of the data
+** Datasets, databases, other sources
+** Relevant licenses, terms of use, or permissions
+* Documenting Data Origins
+** Details of the collection process
+** Methods used to clean and curate the data
+** Pre-processing and transformation to the data
+* Cataloging – organization and documentation of datasets
+** Helpful for transparency, traceability and accountability
 
 ## Melhores praticas de Seguranca
 ### Avaliando a qualidade do dado
