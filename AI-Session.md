@@ -15,6 +15,9 @@ Tokens são unidades de texto, como palavras ou subpalavras, que são codificada
 
 
 
+
+
+
 Exemplo de embedding
 "gato" -> [0.1, 0.8, -0.5, 0.3]
 "cachorro" -> [0.2, 0.7, -0.4, 0.4]
@@ -333,8 +336,13 @@ opposed to self-hosted)
 * Auditacao dos dados
 * Monitoramente e testes de intregridades dos dados e controle de validacao
 
+## Tipos de Modelo
+
+### Diffusion Models
+* IA generativa para imagem de alta qualidade a partir de um texto.
 
 
+## Aprendizagem de Modelo
 ### Continued Pre Training
 * Provem de dados (unlabeled) nao tagueados para continuar um treino
 * Deixa o modelo mais esperto em um especifico dominio
