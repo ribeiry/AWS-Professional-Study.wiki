@@ -166,12 +166,13 @@ Amazon Comprehend Medico detecta e retorna informacoes uteis em dados nao estrut
 Instancias com GPU otimizadas familia P.... e G...
 
 ### AWS Trainium
-Reduz 50% de custo para treinar modelos
-100B+ modelos de parametros suportados
-Construido para performar para o DeepLearning
+* Chip de ML desenvolvido para executar Deep Learning em mais de 100 bilhões de modelos de parâmetros
+* A instância Trn1 possui, por exemplo, 16 Aceleradores Trainium
+* Redução de 50% nos custos de treinamento de um modelo
 ### AWS Inferentia
-Chip construido com alta perfromance e baixo cuto para inferencias
-4x throughput e 70% reducao de custo
+* Chip de ML desenvolvido para fornecer inferência com alto desempenho e baixo custo
+* Instâncias Inf1 e Inf2 são alimentadas pela AWS Inferentia
+* Taxa de transferência de até 4x e redução de custos de 70%
 
 ## Sage Maker AI
 * Cria Dominio
